@@ -39,3 +39,5 @@ Testing evidence:
 No board, game engine, player/statistics logic, question bank, persistence implementation or PWA has been created. The 95% engine coverage target applies once the engine exists; the smoke-fixture coverage is not a measure of game-engine coverage.
 
 Phase 1 acceptance remains pending remote CI and Michel's review. Do not begin phase 2 (board/movement) without explicit approval. Before gameplay implementation, prepare executable tests from the approved topology and independently derived destinations.
+
+CI attempt 1 (f88b75c, run 48388474376): setup failed before dependency installation because GitHub Actions could not resolve the checkout commit SHA. Pinning explicit release tags instead and using Ubuntu 24.04 for a stable Playwright runner. Awaiting next run.
