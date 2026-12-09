@@ -15,6 +15,9 @@ export default defineConfig({
       provider: "v8",
       include: ["src/**/*.{ts,tsx}"],
       reporter: ["text", "lcov"],
+      thresholds: {
+        "src/engine/**/*.ts": { lines: 95, branches: 95, perFile: true },
+      },
     },
   },
 });

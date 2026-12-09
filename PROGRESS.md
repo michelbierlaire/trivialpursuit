@@ -43,3 +43,16 @@ Phase 1 acceptance remains pending Michel's review. Do not begin phase 2 (board/
 CI attempt 1 (f88b75c, run 48388474376): setup failed before dependency installation because GitHub Actions could not resolve the checkout commit SHA. Pinning explicit release tags instead and using Ubuntu 24.04 for a stable Playwright runner. The next run succeeded (see below).
 
 CI attempt 2 (f9c33be, GitHub Actions run 48388666433): SUCCESS. All workflow steps passed, including clean npm ci, typecheck, lint, formatting, Vitest (2/2), V8 coverage generation, Playwright browser installation, Chromium E2E (1/1) and iPad landscape WebKit E2E (1/1). The local browser-installation restriction did not affect the GitHub-hosted runner. Phase 1 technical checks are complete. Real iPad acceptance remains scheduled for the later UI/offline phases. No gameplay implementation authorized.
+
+
+## Phase 2 — Board and movement (2026-12-09)
+
+Michel authorized the next phase after the infrastructure checks. Scope: pure board, movement and injectable die logic only. No state machine, player profiles/statistics, UI, questions, storage, PWA or deployment.
+
+- RED: before creating any engine module, wrote the board, movement, random-source and rotation-property suites and their independent adjacency/boolean directed-edge oracle. `npm test` failed with four missing-module suites as expected; the two existing infrastructure tests passed.
+- GREEN: created the three pure TypeScript modules; all 379 tests passed, including 330 exact destination-set comparisons (all 55 vertices × six die values), six independent center destination cases, board topology/category/geometry checks, immutability, rotations (330 fast-check trials, seed 42), traversal of special cells, free initial direction, invalid inputs and unbiased die boundary cases. Typecheck, ESLint, Prettier and production build passed.
+- Coverage (V8 LCOV): board 76/76 lines and 56/56 branches; movement 13/13 lines and 11/11 branches; random 7/7 lines and 7/7 branches. Engine total: 96/96 lines and 74/74 branches (100% each). The neutral application shell is excluded from the 95% engine coverage gate.
+- Traceability: BRD-001 in `tests/unit/board.test.ts`; MOV-002–005 movement computation in `tests/unit/movement.test.ts`, `tests/property/movement.test.ts`, `tests/fixtures/board-oracle.ts` and `tests/unit/random.test.ts`. MOV-001 initialization and MOV-004 shared occupancy/MOV-005 destination selection remain to be checked at game-state/UI phases; endpoint-only effects themselves are phase 3 behavior.
+- Implementation contract: see ARCHITECTURE.md section 9. No rule decisions beyond the approved graph/movement and a rendering-independent radius (0.45) were needed. The application will provide the uniform random word source later.
+
+Phase 2 local verification complete. Next: GitHub CI verification and Michel's acceptance before beginning phase 3.

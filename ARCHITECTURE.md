@@ -130,3 +130,14 @@ Quality gates: all tests pass, TypeScript checks and lint/format checks pass, 10
 ## 8. Deployment and outstanding decisions
 
 Static GitHub Pages with GitHub Actions; build and test each change, deploy only explicit approved releases (including designated test builds). Verify platform setup/current tool versions at phase 1, and actual Safari behavior at phase 5. No repository settings changed in phase 0. Circular board geometry and its unchanged graph topology were approved on 2026-12-09. Movement clarifications (center traversal, endpoint-only effects, free initial direction each roll) were also approved on 2026-12-09. The initial test strategy and board/movement expected results were approved on 2026-12-09. Phase 1 still requires explicit authorization. Final approval still required for remaining transition details, contracts, licenses, and public name (name/content license may be deferred until publication).
+
+
+## 9. Phase 2 implementation contracts
+
+Implemented in `src/engine`, without React, browser APIs, storage or network dependencies:
+
+- `board.ts`: `createBoard(): Board` constructs frozen serializable vertices and undirected edges; `validateBoard(board)` rejects invalid IDs, kinds, categories, coordinates, duplicate/self-loop/unknown edges, unbalanced categories and disconnected graphs. `neighborsOf(board, id)` returns sorted neighboring IDs. Category IDs and vertex IDs match the specification. Edges encode symmetry by construction; the independent tests verify the exact canonical layout. Geometry uses center (0.5, 0.5) and radius 0.45, leaving an adjustable margin.
+- `movement.ts`: `legalDestinations(board, start, die)` implements recursive exact-depth non-backtracking walk enumeration. Results are distinct lexicographically sorted IDs. Invalid start IDs and noninteger/out-of-range die values throw. The supplied board is assumed valid. Intermediate cell types and occupancy are intentionally ignored.
+- `random.ts`: `rollDie(nextWord)` consumes an injected uniform unsigned 32-bit integer source. Rejection of the four excess values eliminates modulo bias; invalid source words throw. The application supplies the actual random source later, together with transactional handling of the result.
+
+The coverage workflow enforces 95% lines and branches for every engine file. The approved engine/board acceptance tests are independent of the production generator, with an explicit adjacency fixture and directed-edge dynamic-programming oracle. The state machine, profiles, event projections, persistence and presentation are not part of phase 2.
