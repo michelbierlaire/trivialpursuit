@@ -34,10 +34,12 @@ Testing evidence:
 - Reproducibility: clean npm ci succeeded (using the populated npm cache); typecheck, ESLint, Prettier, Vitest, Vite build and V8 coverage execution passed again.
 - Built preview: HTTP retrieval of the HTML and its bundled JavaScript succeeded.
 - Playwright discovered two test projects (Chromium and iPad landscape WebKit). Local browser download returned HTTP 403. An existing Chromium wrapper was also unusable because its executable was absent. No local browser test is claimed as passing.
-- GitHub Actions workflow configured for push, pull request and manual dispatch, with read-only workflow token, pinned actions, install/check/coverage and both Playwright tests. Await remote CI execution; no deployment configured.
+- GitHub Actions workflow configured for push, pull request and manual dispatch, with read-only workflow token, pinned actions, install/check/coverage and both Playwright tests. Remote CI execution is recorded below; no deployment configured.
 
 No board, game engine, player/statistics logic, question bank, persistence implementation or PWA has been created. The 95% engine coverage target applies once the engine exists; the smoke-fixture coverage is not a measure of game-engine coverage.
 
-Phase 1 acceptance remains pending remote CI and Michel's review. Do not begin phase 2 (board/movement) without explicit approval. Before gameplay implementation, prepare executable tests from the approved topology and independently derived destinations.
+Phase 1 acceptance remains pending Michel's review. Do not begin phase 2 (board/movement) without explicit approval. Before gameplay implementation, prepare executable tests from the approved topology and independently derived destinations.
 
-CI attempt 1 (f88b75c, run 48388474376): setup failed before dependency installation because GitHub Actions could not resolve the checkout commit SHA. Pinning explicit release tags instead and using Ubuntu 24.04 for a stable Playwright runner. Awaiting next run.
+CI attempt 1 (f88b75c, run 48388474376): setup failed before dependency installation because GitHub Actions could not resolve the checkout commit SHA. Pinning explicit release tags instead and using Ubuntu 24.04 for a stable Playwright runner. The next run succeeded (see below).
+
+CI attempt 2 (f9c33be, GitHub Actions run 48388666433): SUCCESS. All workflow steps passed, including clean npm ci, typecheck, lint, formatting, Vitest (2/2), V8 coverage generation, Playwright browser installation, Chromium E2E (1/1) and iPad landscape WebKit E2E (1/1). The local browser-installation restriction did not affect the GitHub-hosted runner. Phase 1 technical checks are complete. Real iPad acceptance remains scheduled for the later UI/offline phases. No gameplay implementation authorized.
