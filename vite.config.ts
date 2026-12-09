@@ -17,6 +17,8 @@ export default defineConfig({
       reporter: ["text", "lcov"],
       thresholds: {
         "src/engine/**/*.ts": { lines: 95, branches: 95, perFile: true },
+        "src/players/**/*.ts": { lines: 95, branches: 95, perFile: true },
+        "src/application/**/*.ts": { lines: 95, branches: 95, perFile: true },
       },
     },
   },

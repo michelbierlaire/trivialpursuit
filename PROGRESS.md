@@ -58,3 +58,26 @@ Michel authorized the next phase after the infrastructure checks. Scope: pure bo
 Phase 2 local verification complete. Next: GitHub CI verification and Michel's acceptance before beginning phase 3.
 
 CI (775558d, GitHub Actions run 48390584087): SUCCESS. Clean npm ci, all checks/build, engine coverage gate, browser installation and both Playwright smoke projects passed. The remote Git tree was verified equal to the locally tested staged tree. Physical iPad acceptance remains a later phase. Phase 2 technical verification complete; phase 3 awaits Michel's approval.
+
+
+## Phase 3 — Game engine, players and application contracts (2026-12-09)
+
+Michel authorized phase 3. Implemented pure game-state transitions, stable player profiles, event-based statistics, and narrow provider/repository contracts. No UI gameplay implementation, actual question bank, IndexedDB, offline caching or deployment.
+
+TDD evidence:
+- Initial RED: `tests/unit/game.test.ts` and `tests/unit/players.test.ts` failed with missing game/profile modules; all 379 previous tests passed. Initial GREEN: 419 tests passed.
+- Further RED: tests rejecting unsupported/invalid commands and malformed imported events failed; application suite failed because the provider contract module was missing. Implemented typed rejections, validation and provider resolution; GREEN 426.
+- Regression RED: a restored caller-owned state was frozen by a subsequent transition. Replaced in-place recursive freezing with immutable copying of non-frozen plain records/arrays; added provider failure regression. GREEN 428. No test expectations were weakened. Typecheck, lint, formatting, production build and coverage passed.
+- Exhaustive 64 final verdict sequences: every possible binary sequence of length six, tested to its independently counted stop (third correct/fourth incorrect), in a noncanonical category order; complete quick and classic games via legitimate moves. Tested final retry, fresh attempt ID, shared positions, reroll, traversal of special cells, already-owned stations, manual adjudication, source locks, reveal, stale revisions and abandonment. 100 generated replay/snapshot/conservation trials (fast-check seed 42).
+- Event projections independently checked predetermined counts, rates, guest exclusion, rename stability, loss/win/abandon history, duplicate delivery/JSON replay, import conflicts, malformed events, and chronological history.
+- Coverage from V8 LCOV: engine 228/228 lines (100%) and 266/266 branches (100%); game.ts 132/132 lines and 192/192 branches. Profiles 7/7 lines and 4/4 branches, statistics 76/76 lines and 84/87 branches (96.55%), application contracts 10/10 lines and 10/10 branches. Enforce a per-file 95% line/branch minimum across all three modules.
+
+| Requirement | Tests (under tests/) |
+|---|---|
+| MOV-001–005, RULE-001–007 | unit/game.test.ts; phase 2 board and movement tests. Display and touch acceptance remain phase 4. |
+| FINAL-001–006 | unit/game.test.ts: full quick/classic paths, all 64 outcomes, source/reveal, retry. |
+| Q-001–004 | unit/game.test.ts, unit/application.test.ts: source boundaries, physical vs digital requests, fixed/mixed difficulty validation, provider errors and revision binding. Digital bank selection/weights remain phase 6. |
+| PLR-001–004 | unit/game.test.ts, unit/players.test.ts, property/game.test.ts: identity, counts, projections, event merge/replay/conservation. Durable storage and import transactions remain phase 5. |
+| SAVE-001–003 | unit/game.test.ts, property/game.test.ts: pending snapshot JSON round-trip and deterministic continuation; actual storage and recovery remain phase 5. |
+
+Design choices detailed in ARCHITECTURE.md section 10: ordered participant list passed explicitly, started timestamp passed by caller, gamesPlayed counts all starts with separate finished/abandoned totals, source switching allowed before unresolved provider response but never afterward, final card IDs identify attempts. No rule or graphical design altered. Phase 3 local verification complete; remote CI and user acceptance pending. Phase 4 requires approval.
