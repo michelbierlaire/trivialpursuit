@@ -1,0 +1,91 @@
+# Software architecture
+
+Revision 1.3 — 2026-12-09 — proposed for final approval; no application code yet.
+
+## 1. Architecture decisions
+
+- TypeScript (strict, no unchecked indexed access), React, SVG, CSS and Vite; no backend and no runtime Python dependency.
+- Installable PWA hosted on public GitHub Pages; all runtime assets bundled locally, no CDN/font/API calls during play. Use a project-relative base path and a service worker scoped to the deployment subpath.
+- IndexedDB for durable local application data, with an explicit schema and transactions.
+- JSON question packs and JSON Schema validation (Ajv or equivalent). No remote AI generation or account.
+- Vitest + coverage, fast-check, React Testing Library, Playwright (Chromium and WebKit), ESLint, Prettier. Select compatible stable versions at infrastructure stage, pin a supported Node LTS via a version file, commit the package lock, and install in CI with npm ci. Exact versions will be selected and verified then, not guessed now.
+- Source code and technical documentation in English; UI, questions and user manual in French.
+- Public source repository: michelbierlaire/trivialpursuit. MIT proposed for original software, separate content license pending approval. Original game identity and assets.
+
+## 2. Modules and dependencies
+
+```mermaid
+flowchart TD
+ UI[React UI] --> APP[Application controller]
+ APP --> ENG[Pure engine]
+ APP --> Q[Question providers]
+ APP --> DB[Persistence ports]
+ Q --> BANK[Question packs]
+ DB --> IDB[IndexedDB adapter]
+ PWA[Offline shell] --> UI
+```
+
+Engine has no React, DOM, storage, clock, network, or question-bank dependencies. It exposes pure functions on immutable serializable data. Application controller orchestrates random draws, providers and transactional persistence; UI dispatches explicit commands and renders read-only derived state. Providers and persistence implement narrow interfaces and can be replaced by in-memory test doubles.
+
+Proposed folders: src/engine (board, movement, rules, state, random contracts), src/application, src/questions (schema, provider, digital, physical, selection), src/storage, src/components, src/screens, src/styles, data/questions, tests/unit, tests/property, tests/integration, tests/e2e, scripts, public, docs and .github/workflows. Do not scaffold anything until phase 1 approval.
+
+## 3. Domain model and interfaces (conceptual, not code)
+
+| Element | Contract |
+|---|---|
+| Board | Immutable vertex IDs, undirected edges, kind (center/ordinary/mastery/reroll), category where applicable, normalized coordinates. Validate IDs, symmetric adjacency, no self-loops or duplicate edges, connectivity and balanced categories. |
+| Movement | Given board, start ID and die value 1–6, return unique legal destination IDs in deterministic order. Enumerate all depth-d non-backtracking walks, retaining previous vertex; no shortest-path assumption. Arrival effects apply only at destination. |
+| Player | Stable ID, display name, pawn style, vertex ID and set of earned category IDs. |
+| GameConfig | Mode, difficulty, players and order; stable IDs and schema version. |
+| GameState | Active player, phase, positions, earned rewards, die if relevant, pending category/question/card snapshots, question source, final eligibility restriction, final results, winner, revision. |
+| Command / transition | Accept an explicit action and expected revision, validate phase and preconditions, produce new state or typed rejection; invalid actions leave prior state intact. Random/provider results supplied as explicit inputs. |
+| RandomSource | Injectable unbiased integer draw and deterministic seeded/scripted test doubles. Random outcomes persisted with their transition (no reroll on reload). |
+| QuestionProvider | Resolve single question or complete six-category final card for a category/difficulty request, or return physical-card instructions. No provider determines scoring. |
+| Repository | Read/write validated versioned snapshots and question history, export/import, migrate, return explicit failure. |
+
+Canonical board definition follows SPECIFICATION.md. Vertex geometry is data; SVG must not define movement rules. A depth-first enumeration suffices for d ≤ 6; deduplicate only terminal destinations, not intermediate vertices. Use an independent walk enumerator as test oracle.
+
+## 4. Finite-state machine
+
+Phases: setup, await-roll, await-destination, await-category, await-question (provider resolution), await-reveal (digital only), await-verdict, final-await-category, final-await-reveal, final-await-verdict, game-over. Physical prompts bypass reveal. Explicit errors in provider or storage are application-level recoverable states, not turn outcomes.
+
+- Roll: record face and legal destinations. Destination selection updates position and branches to reroll, category choice, single question or final card according to rules.
+- Regular verdict: on correct answer grant missing mastery reward only on the corresponding station; quick victory takes precedence; otherwise await-roll. Incorrect: advance active player.
+- Final: reserve a single card with one question per category (physical prompt represents one real card). Select any remaining category, record each verdict once, return to remaining categories until three correct or four incorrect. On failure, record center re-entry restriction and advance player; on success, game-over.
+- Source switches only at safe boundaries (not mid-question or final card). No undo. Every command validates revision to reject duplicate/stale interactions.
+- Persist exact pending question content and phase; no reselect on reload or bank update. Protect commands while a persistence transaction is in progress. Never silently continue on failed storage.
+
+## 5. Data contracts
+
+Question pack: schema version, pack ID/version, title, language, license/provenance, questions. Question: globally stable ID, category enum, difficulty 1/2/3, prompt, canonical answer, accepted variants, optional explanation, source references (URL, title/publisher, access or verification date), tags, language, rights/provenance status. Validate every field, category/difficulty balance for official packs, stable IDs, normalized duplicate fingerprints and source presence. Semantic duplicates and factual accuracy require editorial review. Imported packs cannot overwrite IDs with different content without an explicit compatible pack-update procedure; reject conflicting imports atomically.
+
+Selection: filter category/difficulty, exclude blocked questions, prefer globally unseen items; otherwise use oldest seen. Mixed mode selects among available eligible difficulty groups using 30/40/30 weights, renormalized for availability (without repeating while an unseen eligible question exists). Reserve the six digital final questions atomically and record each as used when displayed; unused reservations released when final ends. A discarded regular question is not silently replaced. Keep a monotonic local sequence for usage ordering, not wall-clock ordering.
+
+Persistence: separate IndexedDB object stores for games, preferences, question packs, usage, reports and metadata; atomic transactions for game state + question usage. Stable primary keys, snapshot format version and bank version. Exports contain relevant stores, schema version and export metadata; validate and migrate before replacing/importing; preserve prior data on failure. No loss on refresh or application update. Unsupported future versions rejected with a clear explanation. Browser eviction remains possible: user-controlled export recommended.
+
+## 6. Presentation and offline design
+
+- Original hexagonal board geometry, symbols and typography; players use distinct pawn styles and six independent mastery indicators. Screen adapts to landscape and portrait; touch targets large enough, overlapping legal positions accessible via a list alternative. Color alone is not sufficient.
+- Question and final-card dialogs prevent accidental interaction with the board. Reveal only requested answer. Accessible controls, focus management, reduced motion and adjustable text size. Sounds optional, bundled locally if added.
+- Manifest, icons, service worker, versioned app shell and official bank cache. Precache required assets; app reports offline-ready only after verified caching. Cache cleanup only after replacement is ready; retain current version during active play and offer update at safe boundary. No claim of offline support until real iPad mode-airplane acceptance.
+- No external runtime dependencies or analytics; source references displayed offline as text, links optional when connected. Data export/import remains local.
+
+## 7. Testing methodology (mandatory TDD)
+
+For every behavior: derive acceptance tests from requirements; write tests first; run and observe RED for intended reason; implement minimal behavior; run GREEN including regression suite; refactor; rerun. Do not weaken tests to accommodate implementation. Document justified changes to tests/specs. Record test-first evidence in phase logs (test IDs, red result, green result, relevant commits). Prefer small coherent changes; broken intermediate commits need not be merged into main.
+
+| Layer | Tool and objective |
+|---|---|
+| Unit | Vitest: deterministic board, walks, rules and transitions, rejection paths, selection and serialization. |
+| Property | fast-check: independently checked reachability, invariants, state conservation, deterministic replay, round trips; persist failing seeds. |
+| Integration | Vitest with test doubles and IndexedDB test adapter; full simulations and transaction failure paths. |
+| UI | React Testing Library plus Playwright: semantic actions, accessibility and visual states. |
+| E2E | Playwright Chromium/WebKit: complete games, storage restoration, offline cache and update scenarios. Real iPad manual acceptance is distinct. |
+
+Exhaustively verify every (vertex,die) pair (55×6 = 330) against an independent walk oracle, all 64 length-six binary final sequences with early stopping, category uniqueness/order and failure restrictions. Include invalid transitions and duplicate commands. Compare expected results derived from the specification, not implementation.
+
+Quality gates: all tests pass, TypeScript checks and lint/format checks pass, 100% of behavior requirements have mapped acceptance tests (manual where genuinely device-dependent), at least 95% line and branch coverage for the engine. Coverage is complementary to test quality. CI must gate stable releases; no automated publication of incomplete work.
+
+## 8. Deployment and outstanding decisions
+
+Static GitHub Pages with GitHub Actions; build and test each change, deploy only explicit approved releases (including designated test builds). Verify platform setup/current tool versions at phase 1, and actual Safari behavior at phase 5. No repository settings changed in phase 0. Final approval still required for board geometry, contracts, licenses, and public name (name/content license may be deferred until publication).
