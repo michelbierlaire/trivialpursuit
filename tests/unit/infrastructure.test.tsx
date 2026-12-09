@@ -354,7 +354,7 @@ test("a failed save cannot commit a roll twice and retry preserves the original 
   await screen.findByText("Enregistrement impossible");
   expect(rolls).toBe(1);
   expect(screen.getByTestId("die").textContent).toBe("—");
-  click("Réessayer");
+  fireEvent.click(await screen.findByRole("button", { name: "Réessayer" }));
   await waitFor(() => expect(screen.getByTestId("die").textContent).toBe("4"));
   expect(rolls).toBe(1);
   expect(attempts).toBe(2);
