@@ -1,6 +1,6 @@
 # Spécification fonctionnelle — trivialpursuit
 
-Version 1.3 — 9 décembre 2026 — soumise à validation finale (étape 0).
+Version 1.4 — 9 décembre 2026 — soumise à validation finale (étape 0).
 
 Ce document est la référence des exigences. Les choix déjà validés par Michel sont distingués des précisions de conception proposées pour clôturer l'étape 0. Aucun code applicatif n'est autorisé avant validation. Le nom du dépôt est `trivialpursuit`; le jeu aura une identité et un nom publics originaux, sans affiliation à Hasbro. Il s'agit d'un jeu indépendant de culture générale, avec ses propres plateau, graphismes et questions.
 
@@ -22,21 +22,21 @@ Ce document est la référence des exigences. Les choix déjà validés par Mich
 | science | Sciences et nature | Vert | Feuille |
 | sports | Sports et loisirs | Orange | Trophée |
 
-**BRD-001** — Plateau original symétrique à six branches reliant une boucle extérieure à un centre, avec six stations de maîtrise (une par catégorie), cases ordinaires et cases Relancer. Les six récompenses de couleur sont appelées quartiers dans cette spécification. La topologie proposée ci-dessous n'est pas une reproduction du plateau commercial.
+**BRD-001** — Plateau original symétrique à six branches reliant une boucle extérieure à un centre, avec six stations de maîtrise (une par catégorie), cases ordinaires et cases Relancer. Les six récompenses de couleur sont appelées quartiers dans cette spécification. La topologie originale ci-dessous et sa présentation circulaire sont validées par Michel le 9 décembre 2026.
 
-### Topologie proposée pour approbation
+### Topologie validée
 
-Hexagone extérieur à six sommets, avec 36 cases périphériques et six branches de quatre arêtes chacune. 55 sommets au total et 60 arêtes. Les indices de catégorie sont 0 à 5 dans l'ordre du tableau.
+Anneau circulaire de 36 cases périphériques et six branches de quatre arêtes chacune. Les stations sont régulièrement espacées sur la circonférence. 55 sommets au total et 60 arêtes. Les indices de catégorie sont 0 à 5 dans l'ordre du tableau.
 
 - Centre unique C.
 - Périphérie : R0 à R35. Une arête relie Rk à R((k+1) mod 36), pour tout k.
 - Pour chaque i de 0 à 5, le sommet R(6i) est la station de maîtrise de catégorie i.
 - Chaque branche i est la chaîne C — S(i,1) — S(i,2) — S(i,3) — R(6i).
-- Pour chaque côté i et décalage k de 1 à 5, R(6i+k) est une case Relancer si k=3 ; sinon une case ordinaire de catégorie (i+k) mod 6.
+- Pour chaque secteur i et décalage k de 1 à 5, R(6i+k) est une case Relancer si k=3 ; sinon une case ordinaire de catégorie (i+k) mod 6.
 - S(i,j), j=1,2,3, est une case ordinaire de catégorie (i+j+2) mod 6.
 - Aucun autre sommet ni arête. 42 cases ordinaires (7 par catégorie), 6 stations de maîtrise, 6 cases Relancer et 1 centre.
 
-Les six sommets du polygone sont orientés à partir du haut, dans le sens horaire. Les positions des cases périphériques sont obtenues par interpolation linéaire sur chaque côté, celles des branches par interpolation depuis le centre. Les coordonnées sont normalisées, indépendantes de la taille d'écran. Les cases portent une identité visuelle originale ; les stations portent une marque spécifique. Les dimensions, symboles définitifs et finitions sont ajustables à l'étape UX.
+Les centres des cases périphériques Rk sont régulièrement espacés sur un cercle : angle -90° + 10° × k, dans le sens horaire, en coordonnées écran. Les trois cases intérieures de chaque branche sont régulièrement espacées entre C et la station correspondante. Les coordonnées sont normalisées, indépendantes de la taille d'écran. La présentation validée est une roue aux cases périphériques jointives en secteurs annulaires, six branches radiales, fond ivoire et bordures dorées, avec une marque spécifique pour les stations et les relances. Les graphismes restent originaux ; les dimensions, symboles définitifs et finitions sont ajustables à l'étape UX.
 
 ## 3. Règles communes (validées)
 
@@ -96,4 +96,4 @@ La version 1.0 exige : parties complètes classique (physique et numérique) et 
 
 ## 8. Décisions restantes
 
-Pour validation finale : topologie originale ci-dessus, précisions sur les transitions et l'épuisement des questions, architecture et plan TDD. Nom public à choisir avant publication. Licence MIT proposée pour le code, licence distincte pour la banque originale à arrêter après examen des sources et des contributions ; aucune licence commerciale ni droit de redistribution supposé pour des contenus tiers. Pas de publication de jeu avant validation.
+Pour validation finale : précisions sur les transitions et l'épuisement des questions, architecture et plan TDD. Nom public à choisir avant publication. Licence MIT proposée pour le code, licence distincte pour la banque originale à arrêter après examen des sources et des contributions ; aucune licence commerciale ni droit de redistribution supposé pour des contenus tiers. Pas de publication de jeu avant validation.

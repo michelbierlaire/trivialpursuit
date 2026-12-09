@@ -1,6 +1,6 @@
 # Software architecture
 
-Revision 1.3 — 2026-12-09 — proposed for final approval; no application code yet.
+Revision 1.4 — 2026-12-09 — proposed for final approval; no application code yet.
 
 ## 1. Architecture decisions
 
@@ -65,7 +65,7 @@ Persistence: separate IndexedDB object stores for games, preferences, question p
 
 ## 6. Presentation and offline design
 
-- Original hexagonal board geometry, symbols and typography; players use distinct pawn styles and six independent mastery indicators. Screen adapts to landscape and portrait; touch targets large enough, overlapping legal positions accessible via a list alternative. Color alone is not sufficient.
+- Approved original circular board geometry, with annular-sector outer cells and six radial branches, symbols and typography; players use distinct pawn styles and six independent mastery indicators. Screen adapts to landscape and portrait; touch targets large enough, overlapping legal positions accessible via a list alternative. Color alone is not sufficient.
 - Question and final-card dialogs prevent accidental interaction with the board. Reveal only requested answer. Accessible controls, focus management, reduced motion and adjustable text size. Sounds optional, bundled locally if added.
 - Manifest, icons, service worker, versioned app shell and official bank cache. Precache required assets; app reports offline-ready only after verified caching. Cache cleanup only after replacement is ready; retain current version during active play and offer update at safe boundary. No claim of offline support until real iPad mode-airplane acceptance.
 - No external runtime dependencies or analytics; source references displayed offline as text, links optional when connected. Data export/import remains local.
@@ -88,4 +88,4 @@ Quality gates: all tests pass, TypeScript checks and lint/format checks pass, 10
 
 ## 8. Deployment and outstanding decisions
 
-Static GitHub Pages with GitHub Actions; build and test each change, deploy only explicit approved releases (including designated test builds). Verify platform setup/current tool versions at phase 1, and actual Safari behavior at phase 5. No repository settings changed in phase 0. Final approval still required for board geometry, contracts, licenses, and public name (name/content license may be deferred until publication).
+Static GitHub Pages with GitHub Actions; build and test each change, deploy only explicit approved releases (including designated test builds). Verify platform setup/current tool versions at phase 1, and actual Safari behavior at phase 5. No repository settings changed in phase 0. Circular board geometry and its unchanged graph topology were approved on 2026-12-09. Final approval still required for movement details, contracts, licenses, and public name (name/content license may be deferred until publication).
