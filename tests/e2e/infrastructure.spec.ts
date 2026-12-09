@@ -1,9 +1,116 @@
 import { expect, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
 
-test("the built infrastructure placeholder loads", async ({ page }) => {
+async function setup(page: Page, words: number[], mode = "classic") {
+  await page.addInitScript((values) => {
+    const original = crypto.getRandomValues.bind(crypto);
+    Object.defineProperty(crypto, "getRandomValues", {
+      value: (array: Uint32Array<ArrayBuffer>) => {
+        if (array instanceof Uint32Array && array.length === 1) {
+          array[0] = values.shift() ?? 0;
+          return array;
+        }
+        return original(array);
+      },
+    });
+  }, words);
   await page.goto("/");
   await expect(
     page.getByRole("heading", { name: "Culture générale" }),
   ).toBeVisible();
-  await expect(page.getByText("Infrastructure de développement")).toBeVisible();
+  await page.getByLabel("Mode de jeu").selectOption(mode);
+  await page.getByLabel("Nombre de joueurs").selectOption("1");
+  await page.getByLabel("Nom du joueur 1").fill("Camille");
+  await page.getByLabel("Profil du joueur 1").selectOption("new");
+  await page.getByRole("button", { name: "Commencer la partie" }).click();
+  await expect(page.getByTestId("board")).toBeVisible();
+  await expect(page.locator("[data-cell]")).toHaveCount(55);
+}
+async function move(page: Page, id: string, board = false) {
+  await page.getByRole("button", { name: /Lancer le dé/ }).click();
+  const escaped = id.replace(/[()]/g, "\\$&");
+  await page
+    .getByRole("button", {
+      name: new RegExp("^" + (board ? "Case " : "Aller à ") + escaped + " —"),
+    })
+    .click();
+}
+async function verdict(page: Page, correct: boolean) {
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await dialog
+    .getByRole("button", {
+      name: correct ? "Bonne réponse" : "Mauvaise réponse",
+      exact: true,
+    })
+    .click();
+}
+test("complete classic game on a real browser with a physical final card", async ({
+  page,
+}) => {
+  await setup(page, [3, 5, 5, 5, 5, 5, 3]);
+  for (let i = 0; i < 6; i++) {
+    await move(page, "R" + 6 * i, i === 0);
+    await verdict(page, true);
+  }
+  await expect(page.getByTestId("player-a0")).toContainText("6/6");
+  await move(page, "C");
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText(/même carte physique/);
+  for (const [cat, correct] of [
+    ["Sports et loisirs", true],
+    ["Histoire", false],
+    ["Sciences et nature", true],
+    ["Arts et littérature", true],
+  ] as const) {
+    await dialog.getByRole("button", { name: cat, exact: true }).click();
+    await verdict(page, correct);
+  }
+  await expect(page.getByRole("heading", { name: "Victoire !" })).toBeVisible();
+  await expect(page.getByText("Camille remporte la partie.")).toBeVisible();
+  await page.getByRole("button", { name: "Profils et statistiques" }).click();
+  await expect(page.getByRole("dialog").getByText("1 victoire")).toBeVisible();
+  await page.getByRole("button", { name: "Fermer" }).click();
+  await page.getByRole("button", { name: "Nouvelle partie" }).click();
+  await expect(
+    page
+      .getByLabel("Profil du joueur 1")
+      .locator("option", { hasText: "Camille" }),
+  ).toHaveCount(1);
+});
+test("complete quick game with no final trial", async ({ page }) => {
+  await setup(page, [3, 5, 5, 5, 5, 5], "quick");
+  for (let i = 0; i < 6; i++) {
+    await move(page, "R" + 6 * i);
+    await verdict(page, true);
+  }
+  await expect(page.getByRole("heading", { name: "Victoire !" })).toBeVisible();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+test("landscape and portrait layouts, accessible destination list and blocked background", async ({
+  page,
+}, testInfo) => {
+  await setup(page, [0]);
+  await page.screenshot({
+    path: "test-results/preview-" + testInfo.project.name + "-board.png",
+  });
+  const fit = () =>
+    page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth + 1,
+    );
+  expect(await fit()).toBe(true);
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await expect(page.getByTestId("board")).toBeVisible();
+  expect(await fit()).toBe(true);
+  await page.getByRole("button", { name: /Lancer le dé/ }).click();
+  await expect(page.getByRole("button", { name: /^Aller à / })).toHaveCount(6);
+  await page.getByRole("button", { name: /^Aller à S\(0,1\) —/ }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.locator(".game-layout")).toHaveAttribute("inert", "");
+  await verdict(page, false);
+  await expect(
+    page.getByRole("button", { name: /Lancer le dé/ }),
+  ).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await fit()).toBe(true);
 });

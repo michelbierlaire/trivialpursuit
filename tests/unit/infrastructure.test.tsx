@@ -1,12 +1,316 @@
 // @vitest-environment jsdom
-import { render, screen } from "@testing-library/react";
-import { expect, test } from "vitest";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
+import { afterEach, expect, test } from "vitest";
 import { App } from "../../src/App";
 
-test("the infrastructure placeholder renders in React", () => {
-  render(<App />);
+afterEach(cleanup);
+const click = (name: string | RegExp) =>
+  fireEvent.click(screen.getByRole("button", { name }));
+const select = (name: string, value: string) =>
+  fireEvent.change(screen.getByLabelText(name), { target: { value } });
+const change = (name: string, value: string) =>
+  fireEvent.change(screen.getByLabelText(name), { target: { value } });
+const begin = () => click("Commencer la partie");
+function renderGame(words: number[] = [3, 5, 5, 5, 5, 5, 3]) {
+  let nextId = 0;
+  render(
+    <App
+      randomSource={() => words.shift() ?? 0}
+      idSource={() => "id-" + ++nextId}
+    />,
+  );
+}
+function land(id: string) {
+  click(/Lancer le dé/);
+  click(new RegExp("^Aller à " + id.replace(/[()]/g, "\\$&") + " —"));
+}
+function answer(correct: boolean) {
+  const dialog = screen.getByRole("dialog");
+  fireEvent.click(
+    within(dialog).getByRole("button", {
+      name: correct ? "Bonne réponse" : "Mauvaise réponse",
+    }),
+  );
+}
+
+test("French setup offers 1–6 players, physical cards only, modes, difficulty and ordering", () => {
+  renderGame();
   expect(
     screen.getByRole("heading", { name: "Culture générale" }),
   ).toBeTruthy();
-  expect(screen.getByText("Infrastructure de développement")).toBeTruthy();
+  expect(screen.getByText(/Prototype.*mémoire/i)).toBeTruthy();
+  select("Nombre de joueurs", "6");
+  for (let i = 1; i <= 6; i++)
+    expect(screen.getByLabelText("Nom du joueur " + i)).toBeTruthy();
+  select("Nombre de joueurs", "1");
+  expect(screen.queryByLabelText("Nom du joueur 2")).toBeNull();
+  select("Mode de jeu", "quick");
+  select("Difficulté", "3");
+  select("Ordre de jeu", "manual");
+  expect(screen.getByText("Source · Cartes physiques")).toBeTruthy();
+  begin();
+  expect(screen.getByRole("heading", { name: "Plateau de jeu" })).toBeTruthy();
+  expect(screen.getByTestId("player-a0").textContent).toContain("Joueur 1");
+  expect(screen.getByText("Mode rapide")).toBeTruthy();
+  expect(screen.getByText(/Pas de sauvegarde/)).toBeTruthy();
+});
+
+test("manual player order, distinct pawns and validation of names", () => {
+  renderGame();
+  change("Nom du joueur 1", " ");
+  begin();
+  expect(screen.getByRole("alert").textContent).toMatch(/nom/i);
+  change("Nom du joueur 1", "Alice");
+  change("Nom du joueur 2", "Bob");
+  click("Monter le joueur 2");
+  expect(
+    (screen.getByLabelText("Nom du joueur 1") as HTMLInputElement).value,
+  ).toBe("Bob");
+  begin();
+  expect(screen.getByTestId("active-player").textContent).toContain("Bob");
+  expect(screen.getByTestId("player-a0").textContent).toContain("Bob");
+  expect(screen.getByTestId("player-a1").textContent).toContain("Alice");
+});
+
+test("random ordering is supplied by the injected random source", () => {
+  renderGame([0]);
+  change("Nom du joueur 1", "Alice");
+  change("Nom du joueur 2", "Bob");
+  select("Ordre de jeu", "random");
+  begin();
+  expect(screen.getByTestId("active-player").textContent).toContain("Bob");
+});
+
+test("legal destinations, shared cells and oral adjudication without an answer display", () => {
+  renderGame([0, 0, 0]);
+  change("Nom du joueur 1", "Alice");
+  change("Nom du joueur 2", "Bob");
+  begin();
+  expect(screen.getAllByTestId("pawn")).toHaveLength(2);
+  click(/Lancer le dé/);
+  expect(screen.getByTestId("die").textContent).toContain("1");
+  expect(screen.getAllByRole("button", { name: /^Aller à / })).toHaveLength(6);
+  expect(screen.getAllByRole("button", { name: /^Case / })).toHaveLength(6);
+  click(/^Case S\(0,1\) —/);
+  const modal = screen.getByRole("dialog");
+  expect(
+    within(modal).getByRole("heading", { name: "Arts et littérature" }),
+  ).toBeTruthy();
+  expect(within(modal).getByText(/lire.*carte physique/i)).toBeTruthy();
+  expect(within(modal).queryByRole("button", { name: /révéler/i })).toBeNull();
+  answer(false);
+  expect(screen.getByTestId("active-player").textContent).toContain("Bob");
+  land("S(0,1)");
+  answer(true);
+  expect(screen.getByTestId("active-player").textContent).toContain("Bob");
+  expect(
+    screen.getAllByTestId("pawn").map((p) => p.getAttribute("data-position")),
+  ).toEqual(["S(0,1)", "S(0,1)"]);
+  expect(screen.getByTestId("player-a1").textContent).toContain("1/1");
+});
+
+test("center category selection, station award and reroll", () => {
+  renderGame([3, 2, 2, 3]);
+  begin();
+  land("R0");
+  expect(screen.getByRole("dialog").textContent).toContain("quartier");
+  answer(true);
+  expect(screen.getByTestId("player-a0").textContent).toContain("1/6");
+  land("R3");
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(screen.getByText(/Relance !/)).toBeTruthy();
+  land("R0");
+  expect(screen.getByRole("dialog").textContent).not.toContain(
+    "Gagner un quartier",
+  );
+  answer(true);
+  land("C");
+  expect(
+    screen.getByRole("heading", { name: "Choisir une catégorie" }),
+  ).toBeTruthy();
+  click("Histoire");
+  answer(false);
+  expect(screen.getByTestId("active-player").textContent).toContain("Joueur 2");
+});
+
+test("complete classic game with final-card categories in an arbitrary order", () => {
+  renderGame();
+  begin();
+  for (let i = 0; i < 6; i++) {
+    land("R" + 6 * i);
+    answer(true);
+  }
+  expect(screen.getByTestId("player-a0").textContent).toContain("6/6");
+  land("C");
+  expect(screen.getByRole("heading", { name: "Épreuve finale" })).toBeTruthy();
+  expect(screen.getByRole("dialog").textContent).toMatch(
+    /même carte physique/i,
+  );
+  click("Sports et loisirs");
+  answer(true);
+  expect(
+    (
+      screen.getByRole("button", {
+        name: /Sports et loisirs — Réussie/,
+      }) as HTMLButtonElement
+    ).disabled,
+  ).toBe(true);
+  click("Histoire");
+  answer(false);
+  expect(
+    (
+      screen.getByRole("button", {
+        name: /Histoire — Échouée/,
+      }) as HTMLButtonElement
+    ).disabled,
+  ).toBe(true);
+  click("Sciences et nature");
+  answer(true);
+  click("Arts et littérature");
+  answer(true);
+  expect(screen.getByRole("heading", { name: "Victoire !" })).toBeTruthy();
+  expect(screen.getByText(/Joueur 1 remporte la partie/)).toBeTruthy();
+  expect(screen.queryByRole("button", { name: /Lancer le dé/ })).toBeNull();
+});
+
+test("failed final ends turn, retains six quarters and displays leave-center restriction", () => {
+  renderGame();
+  begin();
+  for (let i = 0; i < 6; i++) {
+    land("R" + 6 * i);
+    answer(true);
+  }
+  land("C");
+  for (const category of [
+    "Sports et loisirs",
+    "Histoire",
+    "Sciences et nature",
+    "Arts et littérature",
+  ]) {
+    click(category);
+    answer(false);
+  }
+  expect(screen.getByTestId("active-player").textContent).toContain("Joueur 2");
+  expect(screen.getByTestId("player-a0").textContent).toContain("6/6");
+  expect(screen.getByText(/doit quitter le centre/i)).toBeTruthy();
+});
+
+test("quick victory and session profile statistics, rename and use existing profile in next game", () => {
+  renderGame();
+  change("Nom du joueur 1", "Alice");
+  select("Profil du joueur 1", "new");
+  select("Mode de jeu", "quick");
+  begin();
+  for (let i = 0; i < 6; i++) {
+    land("R" + 6 * i);
+    answer(true);
+  }
+  expect(screen.getByRole("heading", { name: "Victoire !" })).toBeTruthy();
+  click("Profils et statistiques");
+  const dialog = screen.getByRole("dialog");
+  expect(
+    within(dialog).getByText("Réponses justes").parentElement?.textContent,
+  ).toContain("6/6");
+  expect(
+    within(dialog).getByText("Taux global").parentElement?.textContent,
+  ).toMatch(/100\s?%/);
+  expect(within(dialog).getByText("1 victoire")).toBeTruthy();
+  fireEvent.change(within(dialog).getByLabelText("Nom du profil"), {
+    target: { value: "Alicia" },
+  });
+  fireEvent.click(within(dialog).getByRole("button", { name: "Renommer" }));
+  expect(within(dialog).getByText("Alicia")).toBeTruthy();
+  click("Fermer");
+  click("Nouvelle partie");
+  const profileSelect = screen.getByLabelText(
+    "Profil du joueur 1",
+  ) as HTMLSelectElement;
+  const existing = [...profileSelect.options].find(
+    (o) => o.textContent === "Alicia",
+  );
+  expect(existing).toBeTruthy();
+  select("Profil du joueur 1", existing!.value);
+  expect(
+    (screen.getByLabelText("Nom du joueur 1") as HTMLInputElement).value,
+  ).toBe("Alicia");
+});
+
+test("rules dialog and abandonment require explicit confirmation", () => {
+  renderGame();
+  begin();
+  click("Règles");
+  expect(screen.getByRole("dialog").textContent).toMatch(
+    /trois bonnes réponses/i,
+  );
+  click("Fermer");
+  click("Abandonner la partie");
+  expect(screen.getByRole("dialog").textContent).toMatch(/abandonner/i);
+  click("Continuer la partie");
+  expect(screen.getByRole("button", { name: /Lancer le dé/ })).toBeTruthy();
+  click("Abandonner la partie");
+  click("Confirmer l’abandon");
+  expect(
+    screen.getByRole("heading", { name: "Partie abandonnée" }),
+  ).toBeTruthy();
+});
+
+test("text size is adjustable and the board offers keyboard destinations", () => {
+  renderGame([0]);
+  const size = screen.getByRole("button", { name: "Agrandir le texte" });
+  expect(size.getAttribute("aria-pressed")).toBe("false");
+  fireEvent.click(size);
+  expect(
+    screen
+      .getByRole("button", { name: "Réduire le texte" })
+      .getAttribute("aria-pressed"),
+  ).toBe("true");
+  expect(
+    document.querySelector(".app-shell")?.getAttribute("data-text-size"),
+  ).toBe("large");
+  begin();
+  click(/Lancer le dé/);
+  const cell = screen.getByRole("button", { name: /^Case S\(0,1\) —/ });
+  fireEvent.keyDown(cell, { key: "Enter" });
+  expect(screen.getByRole("dialog")).toBeTruthy();
+});
+
+test("statistics display source and unknown difficulty; duplicate existing profiles are rejected", () => {
+  renderGame([0]);
+  click("Profils et statistiques");
+  expect(screen.getByText(/Aucun profil permanent/)).toBeTruthy();
+  click("Fermer");
+  change("Nom du joueur 1", "Alice");
+  select("Profil du joueur 1", "new");
+  begin();
+  land("S(0,1)");
+  answer(true);
+  click("Profils et statistiques");
+  const dialog = screen.getByRole("dialog");
+  expect(
+    within(dialog).getByRole("heading", { name: "Par source" }),
+  ).toBeTruthy();
+  expect(within(dialog).getByTestId("source-physical").textContent).toMatch(
+    /1\/1.*100\s?%/,
+  );
+  expect(within(dialog).getByTestId("difficulty-1").textContent).toMatch(
+    /0\/0.*—/,
+  );
+  click("Fermer");
+  click("Abandonner la partie");
+  click("Confirmer l’abandon");
+  click("Nouvelle partie");
+  const id = [
+    ...(screen.getByLabelText("Profil du joueur 1") as HTMLSelectElement)
+      .options,
+  ].find((o) => o.textContent === "Alice")!.value;
+  select("Profil du joueur 1", id);
+  select("Profil du joueur 2", id);
+  begin();
+  expect(screen.getByRole("alert").textContent).toMatch(/une fois/);
 });

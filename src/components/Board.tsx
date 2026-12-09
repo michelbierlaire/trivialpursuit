@@ -1,0 +1,262 @@
+import { useId } from "react";
+import type { Board as BoardData, Vertex, VertexId } from "../engine/board";
+import type { Player } from "../engine/game";
+import { categoryInfo, cellLabel, pawnColors } from "./categories";
+
+const SIZE = 1000;
+const C = SIZE / 2;
+function point(radius: number, angle: number): [number, number] {
+  const a = (angle * Math.PI) / 180;
+  return [C + radius * Math.cos(a), C + radius * Math.sin(a)];
+}
+function sector(index: number): string {
+  const angle = -90 + 10 * index;
+  const a = point(494, angle - 5),
+    b = point(494, angle + 5),
+    c = point(406, angle + 5),
+    d = point(406, angle - 5);
+  return `M ${a.join(" ")} A 494 494 0 0 1 ${b.join(" ")} L ${c.join(" ")} A 406 406 0 0 0 ${d.join(" ")} Z`;
+}
+function paint(v: Vertex) {
+  return v.kind === "center" || v.kind === "reroll"
+    ? {
+        color: "#efe0bf",
+        ink: "#3a4c47",
+        symbol: v.kind === "center" ? "✧" : "↻",
+      }
+    : categoryInfo[v.category!];
+}
+export function Board({
+  board,
+  players,
+  activeIndex,
+  legal,
+  onMove,
+}: {
+  board: BoardData;
+  players: readonly Player[];
+  activeIndex: number;
+  legal: readonly VertexId[];
+  onMove: (id: VertexId) => void;
+}) {
+  const uid = useId();
+  const byId = new Map(board.vertices.map((v) => [v.id, v]));
+  return (
+    <svg
+      className="board-svg"
+      viewBox="0 0 1000 1000"
+      aria-labelledby={uid}
+      data-testid="board"
+    >
+      <title id={uid}>Plateau circulaire de culture générale, 55 cases</title>
+      <defs>
+        <radialGradient id={uid + "paper"}>
+          <stop stopColor="#fffaf0" />
+          <stop offset="1" stopColor="#dfcda6" />
+        </radialGradient>
+        <pattern
+          id={uid + "grain"}
+          width="16"
+          height="16"
+          patternUnits="userSpaceOnUse"
+        >
+          <path
+            d="M0 8H16 M8 0V16"
+            stroke="#896b35"
+            strokeWidth=".4"
+            opacity=".12"
+          />
+        </pattern>
+      </defs>
+      <circle cx={C} cy={C} r={498} fill="#52412b" />
+      <circle
+        cx={C}
+        cy={C}
+        r={493}
+        fill={`url(#${uid}paper)`}
+        stroke="#d2ae66"
+        strokeWidth="5"
+      />
+      <circle
+        cx={C}
+        cy={C}
+        r={400}
+        fill={`url(#${uid}grain)`}
+        stroke="#a38653"
+        strokeWidth="2"
+      />
+      <circle
+        cx={C}
+        cy={C}
+        r={385}
+        fill="none"
+        stroke="#a38653"
+        strokeDasharray="2 6"
+        strokeWidth="1.8"
+      />
+      {board.edges
+        .filter(([a, b]) => !a.startsWith("R") || !b.startsWith("R"))
+        .map(([a, b]) => {
+          const u = byId.get(a)!,
+            v = byId.get(b)!;
+          return (
+            <line
+              key={a + b}
+              x1={u.x * SIZE}
+              y1={u.y * SIZE}
+              x2={v.x * SIZE}
+              y2={v.y * SIZE}
+              stroke="#aa8d54"
+              strokeWidth="12"
+              strokeLinecap="round"
+            />
+          );
+        })}
+      {board.vertices.map((v) => {
+        const allowed = legal.includes(v.id),
+          p = paint(v),
+          x = v.x * SIZE,
+          y = v.y * SIZE;
+        const ring = v.id.startsWith("R");
+        const path = ring ? sector(Number(v.id.slice(1))) : undefined;
+        const cellProps = allowed
+          ? {
+              role: "button",
+              tabIndex: 0,
+              "aria-label": `Case ${v.id} — ${cellLabel(v)}`,
+              onClick: () => onMove(v.id),
+              onKeyDown: (e: React.KeyboardEvent) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  onMove(v.id);
+                }
+              },
+            }
+          : {};
+        return (
+          <g
+            key={v.id}
+            {...cellProps}
+            className={allowed ? "board-cell legal" : "board-cell"}
+            data-cell={v.id}
+          >
+            {ring ? (
+              <path
+                className="cell-shape"
+                d={path}
+                fill={p.color}
+                stroke="#59472d"
+                strokeWidth="3"
+              />
+            ) : v.kind === "center" ? (
+              <circle
+                className="cell-shape"
+                cx={x}
+                cy={y}
+                r={74}
+                fill={p.color}
+                stroke="#9a763c"
+                strokeWidth="6"
+              />
+            ) : (
+              <rect
+                className="cell-shape"
+                x={x - 38}
+                y={y - 38}
+                width="76"
+                height="76"
+                rx="19"
+                fill={p.color}
+                stroke="#8c7144"
+                strokeWidth="3"
+              />
+            )}
+            {v.kind === "mastery" && (
+              <circle
+                cx={x}
+                cy={y}
+                r="29"
+                fill="none"
+                stroke="#f7e2a3"
+                strokeWidth="4"
+              />
+            )}
+            <text
+              x={x}
+              y={y + (v.kind === "center" ? 11 : 8)}
+              textAnchor="middle"
+              fontSize={v.kind === "center" ? 45 : 25}
+              fontWeight="700"
+              fill={p.ink}
+              pointerEvents="none"
+            >
+              {p.symbol}
+            </text>
+            {v.kind === "center" && (
+              <text
+                x={x}
+                y={y + 38}
+                textAnchor="middle"
+                fill="#55442c"
+                fontSize="15"
+                letterSpacing="2"
+                pointerEvents="none"
+              >
+                CENTRE
+              </text>
+            )}
+            {allowed && (
+              <circle
+                className="legal-dot"
+                cx={x}
+                cy={y - 31}
+                r="8"
+                fill="#fff8da"
+                stroke="#244b3d"
+                strokeWidth="3"
+                pointerEvents="none"
+              />
+            )}
+          </g>
+        );
+      })}
+      {players.map((player, i) => {
+        const v = byId.get(player.position)!;
+        const colocated = players.filter((p) => p.position === player.position);
+        const n = colocated.findIndex((p) => p.id === player.id);
+        const angle = (2 * Math.PI * n) / colocated.length - Math.PI / 2;
+        const radius =
+          colocated.length === 1 ? 0 : colocated.length > 3 ? 27 : 21;
+        const x = v.x * SIZE + radius * Math.cos(angle),
+          y = v.y * SIZE + radius * Math.sin(angle);
+        return (
+          <g
+            key={player.id}
+            pointerEvents="none"
+            data-testid="pawn"
+            data-position={player.position}
+          >
+            <circle
+              cx={x}
+              cy={y}
+              r="17"
+              fill={pawnColors[i % 6]}
+              stroke={i === activeIndex ? "#fff2a1" : "#fffaf0"}
+              strokeWidth={i === activeIndex ? 6 : 3}
+            />
+            <text
+              x={x}
+              y={y + 6}
+              textAnchor="middle"
+              fontSize="18"
+              fontWeight="bold"
+              fill={i === 2 ? "#332916" : "white"}
+            >
+              {i + 1}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
