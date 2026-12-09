@@ -1,6 +1,6 @@
 # Development roadmap
 
-Revision 1.6 — 2026-12-09. Phase-by-phase authorization; each phase must be accepted before the next. No production code during phase 0. All application behavior follows test-first RED/GREEN/REFACTOR (see ARCHITECTURE.md), including regressions and acceptance tests. Tests must originate from requirements, not the implementation.
+Revision 1.7 — 2026-12-09. Phase-by-phase authorization; each phase must be accepted before the next. No production code during phase 0. All application behavior follows test-first RED/GREEN/REFACTOR (see ARCHITECTURE.md), including regressions and acceptance tests. Tests must originate from requirements, not the implementation.
 
 | Phase | Deliverable | Acceptance gate |
 |---|---|---|
@@ -16,7 +16,7 @@ Revision 1.6 — 2026-12-09. Phase-by-phase authorization; each phase must be ac
 
 ## Traceability plan
 
-Planned test suites (not created yet). Every individual ID in SPECIFICATION.md must have explicit test/acceptance evidence before release. Extend this matrix during test design, keeping identifiers stable.
+Initial board/movement and player/statistics test strategy approved on 2026-12-09; see ARCHITECTURE.md for the expected values. Planned test suites (not created yet). Every individual ID in SPECIFICATION.md must have explicit test/acceptance evidence before release. Extend this matrix during test design, keeping identifiers stable.
 
 | Requirements | Planned test or acceptance area |
 |---|---|

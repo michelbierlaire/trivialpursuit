@@ -1,6 +1,6 @@
 # Software architecture
 
-Revision 1.6 — 2026-12-09 — proposed for final approval; no application code yet.
+Revision 1.7 — 2026-12-09 — proposed for final approval; no application code yet.
 
 ## 1. Architecture decisions
 
@@ -46,7 +46,7 @@ Proposed folders: src/engine (board, movement, rules, state, random contracts), 
 | QuestionProvider | Resolve single question or complete six-category final card for a category/difficulty request, or return physical-card instructions. No provider determines scoring. |
 | Repository | Read/write validated versioned snapshots and question history, export/import, migrate, return explicit failure. |
 
-Canonical board definition follows SPECIFICATION.md. Vertex geometry is data; SVG must not define movement rules. A depth-first enumeration suffices for d ≤ 6; deduplicate only terminal destinations, not intermediate vertices. Use an independent walk enumerator as test oracle.
+Canonical board definition follows SPECIFICATION.md. Vertex geometry is data; SVG must not define movement rules. A depth-first enumeration suffices for d ≤ 6; deduplicate only terminal destinations, not intermediate vertices. Use an independently constructed directed-edge reachability oracle for movement tests.
 
 ## 4. Finite-state machine
 
@@ -93,8 +93,40 @@ For every behavior: derive acceptance tests from requirements; write tests first
 
 Exhaustively verify every (vertex,die) pair (55×6 = 330) against an independent walk oracle, all 64 length-six binary final sequences with early stopping, category uniqueness/order and failure restrictions. Include invalid transitions and duplicate commands. Compare expected results derived from the specification, not implementation.
 
+### Initial test specification (approved 2026-12-09)
+
+No test files are created during phase 0. The following expected results are derived directly from the approved board definition, independently of the production implementation.
+
+| Board invariant | Expected |
+|---|---:|
+| Vertices | 55 |
+| Undirected edges | 60 |
+| Ordinary vertices | 42 |
+| Mastery stations | 6 |
+| Reroll vertices | 6 |
+| Center vertices | 1 |
+| Center degree | 6 |
+| Mastery station degree | 3 |
+| All other vertex degrees | 2 |
+| Connected components | 1 |
+
+For starts at C, using the stable IDs from SPECIFICATION.md and i=0,…,5:
+
+| Die | Exact destination set | Cardinality |
+|---|---|---:|
+| 1 | S(i,1) | 6 |
+| 2 | S(i,2) | 6 |
+| 3 | S(i,3) | 6 |
+| 4 | R(6i) | 6 |
+| 5 | R((6i±1) mod 36) | 12 |
+| 6 | R((6i±2) mod 36) | 12 |
+
+Test all 330 start/die pairs using independent expected adjacency and a boolean directed-edge reachability oracle (proposed detailed design): initialize directed edges leaving the start, and propagate for the remaining steps by allowing (u,v) → (v,w) precisely when w≠u. Collect terminal heads. Compare exact sets, not just counts. Construct expected adjacency independently from the specification, without calling the production board generator. Preserve these fixtures alongside exhaustive and property tests.
+
+Initial player/statistics regression scenarios: a recorded verdict must be counted once after save/restore; a change of display name must leave the stable profile ID and prior history unchanged. Expand with predetermined expected counts, category rates, guests and final-card answers before implementation.
+
 Quality gates: all tests pass, TypeScript checks and lint/format checks pass, 100% of behavior requirements have mapped acceptance tests (manual where genuinely device-dependent), at least 95% line and branch coverage for the engine. Coverage is complementary to test quality. CI must gate stable releases; no automated publication of incomplete work.
 
 ## 8. Deployment and outstanding decisions
 
-Static GitHub Pages with GitHub Actions; build and test each change, deploy only explicit approved releases (including designated test builds). Verify platform setup/current tool versions at phase 1, and actual Safari behavior at phase 5. No repository settings changed in phase 0. Circular board geometry and its unchanged graph topology were approved on 2026-12-09. Movement clarifications (center traversal, endpoint-only effects, free initial direction each roll) were also approved on 2026-12-09. Final approval still required for remaining transition details, contracts, licenses, and public name (name/content license may be deferred until publication).
+Static GitHub Pages with GitHub Actions; build and test each change, deploy only explicit approved releases (including designated test builds). Verify platform setup/current tool versions at phase 1, and actual Safari behavior at phase 5. No repository settings changed in phase 0. Circular board geometry and its unchanged graph topology were approved on 2026-12-09. Movement clarifications (center traversal, endpoint-only effects, free initial direction each roll) were also approved on 2026-12-09. The initial test strategy and board/movement expected results were approved on 2026-12-09. Phase 1 still requires explicit authorization. Final approval still required for remaining transition details, contracts, licenses, and public name (name/content license may be deferred until publication).

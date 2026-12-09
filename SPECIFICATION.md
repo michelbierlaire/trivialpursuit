@@ -1,6 +1,6 @@
 # Spécification fonctionnelle — trivialpursuit
 
-Version 1.6 — 9 décembre 2026 — soumise à validation finale (étape 0).
+Version 1.7 — 9 décembre 2026 — soumise à validation finale (étape 0).
 
 Ce document est la référence des exigences. Les choix déjà validés par Michel sont distingués des précisions de conception proposées pour clôturer l'étape 0. Aucun code applicatif n'est autorisé avant validation. Le nom du dépôt est `trivialpursuit`; le jeu aura une identité et un nom publics originaux, sans affiliation à Hasbro. Il s'agit d'un jeu indépendant de culture générale, avec ses propres plateau, graphismes et questions.
 
@@ -107,4 +107,4 @@ La version 1.0 exige : parties complètes classique (physique et numérique) et 
 
 ## 8. Décisions restantes
 
-Pour validation finale : précisions restantes sur les transitions et l'épuisement des questions, architecture et plan TDD. Nom public à choisir avant publication. Licence MIT proposée pour le code, licence distincte pour la banque originale à arrêter après examen des sources et des contributions ; aucune licence commerciale ni droit de redistribution supposé pour des contenus tiers. Pas de publication de jeu avant validation.
+Pour validation finale : précisions restantes sur les transitions et l'épuisement des questions, architecture détaillée. La stratégie initiale de tests et le principe TDD sont validés ; voir ARCHITECTURE.md. Nom public à choisir avant publication. Licence MIT proposée pour le code, licence distincte pour la banque originale à arrêter après examen des sources et des contributions ; aucune licence commerciale ni droit de redistribution supposé pour des contenus tiers. Pas de publication de jeu avant validation.
