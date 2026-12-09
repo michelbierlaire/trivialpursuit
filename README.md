@@ -37,7 +37,7 @@ The board and legal destinations are tested against an independently constructed
 
 ## CI
 
-The workflow runs on pushes, pull requests and manual dispatch, with read-only repository permissions. It installs the locked dependencies, runs checks and coverage, and executes both browser projects. It does not publish the application or deploy any website. Successful phase-4 runs upload the static build and browser screenshot(s) as the `prototype-phase4` artifact (retained 14 days).
+The workflow runs on pushes, pull requests and manual dispatch, with read-only repository permissions. It installs the locked dependencies, runs checks and coverage, and executes both browser projects. It does not publish the application or deploy any website. After the local-style checks pass, CI uploads the static build as the `prototype-phase4` artifact; successful browser tests upload `prototype-phase4-screenshots` separately (retained 14 days).
 
 The code and content licenses are pending approval.
 
@@ -51,6 +51,6 @@ npm run build
 npm run preview -- --host 0.0.0.0
 ```
 
-In iPad Safari, open `http://<Mac-LAN-IP>:4173` (use the actual IP address shown in Mac network settings). Alternatively, download the CI artifact, extract it and serve its `dist` directory with a local HTTP server, for example `python3 -m http.server 4173 --bind 0.0.0.0`. Keep the server running and allow local-network access if prompted. Do not use an untrusted network. This is a temporary test of the physical-card interface, not an installation or offline acceptance test. Refreshing/closing the page loses all session data.
+In iPad Safari, open `http://<Mac-LAN-IP>:4173` (use the actual IP address shown in Mac network settings). Alternatively, download the CI artifact, extract it and serve the folder containing `index.html` with a local HTTP server, for example `python3 -m http.server 4173 --bind 0.0.0.0`. Keep the server running and allow local-network access if prompted. Do not use an untrusted network. This is a temporary test of the physical-card interface, not an installation or offline acceptance test. Refreshing/closing the page loses all session data.
 
 Manual acceptance: try a complete physical-card game, rotate the iPad, test shared cells and both the board and destination list, try enlarged text, inspect profile statistics, and check final-card success and failure. The deployment and persistence stage requires separate approval.

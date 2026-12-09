@@ -96,3 +96,5 @@ Michel authorized this stage. Designed an original tactile French interface with
 - Traceability: APP-001, APP-003–004, UX-001–003 and phase-4 portions of MOV/RULE/FINAL/Q-002/PLR in `tests/unit/infrastructure.test.tsx` and `tests/e2e/infrastructure.spec.ts`. Actual iPad testing, durable statistics, offline, digital question selection and source switch UI remain later gates; the source-switch rule is already engine-tested.
 
 Local verification complete. CI and physical iPad acceptance pending; README.md documents a LAN test method. No phase 5 work started.
+
+CI attempt 1 (f2bf047, run 48397117342): clean install, all checks/build and coverage succeeded; the browser installation step remained in progress for an extended period without available logs. Separate the build artifact from browser execution and bound the browser installation step to six minutes, so a working local-tested build remains downloadable independently of the browser runner. No application code changed in this retry.

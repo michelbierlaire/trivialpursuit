@@ -24,14 +24,18 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run test:coverage
-      - run: npx playwright install --with-deps chromium webkit
-      - run: npm run test:e2e
-
       - uses: actions/upload-artifact@v7.0.0
         with:
           name: prototype-phase4
-          path: |
-            dist/
-            test-results/preview-*.png
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
+      - run: npx playwright install --with-deps chromium webkit
+        timeout-minutes: 6
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v7.0.0
+        with:
+          name: prototype-phase4-screenshots
+          path: test-results/preview-*.png
           if-no-files-found: error
           retention-days: 14
