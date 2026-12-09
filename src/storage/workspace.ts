@@ -1,0 +1,216 @@
+import { categories, createBoard } from "../engine/board";
+import { createGame } from "../engine/game";
+import type { GameState, GameEvent } from "../engine/game";
+import { legalDestinations } from "../engine/movement";
+import type { PlayerProfile } from "../players/profiles";
+import { mergeEvents, projectStatistics } from "../players/statistics";
+
+export interface Workspace {
+  readonly schemaVersion: 1;
+  readonly revision: number;
+  readonly activeGameId: string | null;
+  readonly games: readonly GameState[];
+  readonly events: readonly GameEvent[];
+  readonly profiles: readonly PlayerProfile[];
+  readonly preferences: { readonly largeText: boolean };
+  readonly notice: string;
+}
+export const emptyWorkspace = (): Workspace => ({
+  schemaVersion: 1,
+  revision: 0,
+  activeGameId: null,
+  games: [],
+  events: [],
+  profiles: [],
+  preferences: { largeText: false },
+  notice: "",
+});
+export const activeGame = (w: Workspace): GameState | null =>
+  w.games.find((g) => g.id === w.activeGameId) ?? null;
+export function withGame(
+  w: Workspace,
+  g: GameState,
+  events: readonly GameEvent[],
+): Workspace {
+  return {
+    ...w,
+    activeGameId: g.id,
+    games: w.games.some((x) => x.id === g.id)
+      ? w.games.map((x) => (x.id === g.id ? g : x))
+      : [...w.games, g],
+    events: mergeEvents(w.events, events),
+  };
+}
+export function removeGame(w: Workspace, id: string): Workspace {
+  return {
+    ...w,
+    games: w.games.filter((g) => g.id !== id),
+    events: w.events.filter((e) => e.gameId !== id),
+    ...(w.activeGameId === id ? { activeGameId: null, notice: "" } : {}),
+  };
+}
+const board = createBoard();
+function requireValid(condition: unknown): asserts condition {
+  if (!condition) throw Error("Sauvegarde invalide ou incompatible");
+}
+const nonblank = (v: unknown): v is string =>
+  typeof v === "string" && v.trim().length > 0;
+const integer = (v: unknown): v is number =>
+  typeof v === "number" && Number.isSafeInteger(v) && v >= 0;
+const unique = (v: readonly unknown[]) => new Set(v).size === v.length;
+export function validateWorkspace(value: unknown): Workspace {
+  requireValid(value !== null && typeof value === "object");
+  const w = value as Workspace;
+  requireValid(
+    w.schemaVersion === 1 &&
+      integer(w.revision) &&
+      Array.isArray(w.games) &&
+      Array.isArray(w.events) &&
+      Array.isArray(w.profiles) &&
+      typeof w.preferences?.largeText === "boolean" &&
+      typeof w.notice === "string",
+  );
+  requireValid(
+    w.profiles.every(
+      (p) =>
+        nonblank(p.id) &&
+        nonblank(p.name) &&
+        (p.team === undefined || typeof p.team === "boolean"),
+    ) && unique(w.profiles.map((p) => p.id)),
+  );
+  requireValid(
+    unique(w.games.map((g) => g.id)) &&
+      (w.activeGameId === null || w.games.some((g) => g.id === w.activeGameId)),
+  );
+  const events = mergeEvents(w.events);
+  projectStatistics("validation-sentinel", events);
+  requireValid(events.every((e) => w.games.some((g) => g.id === e.gameId)));
+  for (const g of w.games as readonly GameState[]) {
+    requireValid(
+      g.schemaVersion === 1 &&
+        g.source === "physical" &&
+        integer(g.revision) &&
+        integer(g.eventSequence) &&
+        integer(g.activeIndex) &&
+        Array.isArray(g.players) &&
+        g.activeIndex < g.players.length,
+    );
+    const participants = g.players.map(({ id, name, pawn, profileId }) => ({
+      id,
+      name,
+      pawn,
+      profileId,
+    }));
+    createGame({ ...g, participants });
+    requireValid(
+      Array.isArray(g.finalCardIds) &&
+        g.finalCardIds.every(nonblank) &&
+        unique(g.finalCardIds),
+    );
+    const ge = events.filter((e) => e.gameId === g.id),
+      start = ge[0],
+      end = ge.at(-1);
+    requireValid(
+      start?.type === "started" &&
+        start.startedAt === g.startedAt &&
+        ge.length === g.eventSequence &&
+        JSON.stringify(
+          start.participants.map(({ id, name, pawn, profileId }) => ({
+            id,
+            name,
+            pawn,
+            profileId,
+          })),
+        ) === JSON.stringify(participants),
+    );
+    for (const p of g.players) {
+      requireValid(
+        (p.profileId === undefined ||
+          w.profiles.some((x) => x.id === p.profileId)) &&
+          board.vertices.some((v) => v.id === p.position) &&
+          Array.isArray(p.quarters) &&
+          unique(p.quarters) &&
+          p.quarters.every((c: unknown) =>
+            categories.some((category) => category === c),
+          ) &&
+          typeof p.finalBlocked === "boolean",
+      );
+      for (const c of categories) {
+        const answers = ge.filter(
+          (e) =>
+            e.type === "answer" && e.participantId === p.id && e.category === c,
+        );
+        requireValid(
+          p.counts?.[c]?.correct ===
+            answers.filter((e) => e.type === "answer" && e.correct).length &&
+            p.counts?.[c]?.incorrect ===
+              answers.filter((e) => e.type === "answer" && !e.correct).length,
+        );
+      }
+    }
+    const s = g.stage,
+      p = g.players[g.activeIndex]!;
+    requireValid(s && typeof s === "object");
+    requireValid((s.phase === "game-over") === (end?.type === "ended"));
+    switch (s.phase) {
+      case "await-roll":
+        break;
+      case "await-destination":
+        requireValid(
+          integer(s.die) &&
+            s.die >= 1 &&
+            s.die <= 6 &&
+            JSON.stringify(s.destinations) ===
+              JSON.stringify(legalDestinations(board, p.position, s.die)),
+        );
+        break;
+      case "await-category":
+        requireValid(p.position === "C" && p.quarters.length < 6);
+        break;
+      case "await-verdict":
+        requireValid(
+          s.question?.source === "physical" &&
+            categories.includes(s.question.category) &&
+            typeof s.mastery === "boolean",
+        );
+        break;
+      case "final-await-category":
+      case "final-await-verdict":
+        requireValid(
+          g.mode === "classic" &&
+            p.position === "C" &&
+            p.quarters.length === 6 &&
+            s.card?.source === "physical" &&
+            g.finalCardIds.includes(s.card.id) &&
+            s.results &&
+            typeof s.results === "object" &&
+            Object.entries(s.results).every(
+              ([c, r]) =>
+                categories.some((x) => x === c) && typeof r === "boolean",
+            ) &&
+            Object.values(s.results).filter(Boolean).length < 3 &&
+            Object.values(s.results).filter((r) => !r).length < 4,
+        );
+        if (s.phase === "final-await-verdict")
+          requireValid(
+            categories.includes(s.category) && !(s.category in s.results),
+          );
+        break;
+      case "game-over":
+        requireValid(
+          end?.type === "ended" &&
+            end.outcome === s.outcome &&
+            (s.outcome === "abandoned" ||
+              (end.outcome === "won" && s.winnerId === end.winnerId)),
+        );
+        break;
+      default:
+        throw Error("État de partie incompatible");
+    }
+  }
+  return { ...w, events };
+}
+export const encodeBackup = (w: Workspace): string =>
+  JSON.stringify(validateWorkspace(w), null, 2);
+export const parseBackup = (json: string): Workspace =>
+  validateWorkspace(JSON.parse(json));

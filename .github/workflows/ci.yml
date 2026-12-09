@@ -1,9 +1,14 @@
-name: CI
+name: CI and test deployment
 
 on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      deploy_test:
+        description: Publish checked prototype to GitHub Pages
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -26,7 +31,7 @@ jobs:
       - run: npm run test:coverage
       - uses: actions/upload-artifact@v7.0.0
         with:
-          name: prototype-phase4
+          name: prototype-phase5
           path: dist/
           if-no-files-found: error
           retention-days: 14
@@ -35,7 +40,30 @@ jobs:
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v7.0.0
         with:
-          name: prototype-phase4-screenshots
+          name: prototype-phase5-screenshots
           path: test-results/preview-*.png
           if-no-files-found: error
           retention-days: 14
+
+      - name: Upload checked Pages artifact
+        if: github.event_name == 'workflow_dispatch' && inputs.deploy_test && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy_test && github.ref == 'refs/heads/main'
+    needs: checks
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: Deploy checked test build
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -99,11 +99,10 @@ export function Setup({
         <h2>À vous de jouer.</h2>
         <p>Plusieurs générations, six univers, un seul plateau.</p>
         <div className="prototype-note">
-          <strong>Prototype en mémoire</strong>
+          <strong>Cartes physiques</strong>
           <p>
-            Les parties et profils ne sont conservés que dans cet onglet.
-            Utilisez vos cartes physiques ; la banque numérique et la sauvegarde
-            arriveront plus tard.
+            Les parties et profils sont sauvegardés sur cet appareil. Utilisez
+            vos cartes physiques ; la banque numérique arrivera plus tard.
           </p>
         </div>
       </div>

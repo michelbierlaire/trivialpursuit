@@ -2,7 +2,7 @@
 
 An independent French-language trivia board game for iPad, designed for offline local multiplayer. An original game identity is planned; this repository is not affiliated with Hasbro.
 
-**Status:** phase 4 (playable physical-card prototype). Games and profiles exist in memory only. No digital bank, PWA, persistent storage or public deployment yet.
+**Status:** phase 5 (physical-card PWA prototype, durable local saves). No digital question bank yet. Test deployment and physical iPad acceptance are separate from automated checks.
 
 ## Project reference
 
@@ -37,20 +37,16 @@ The board and legal destinations are tested against an independently constructed
 
 ## CI
 
-The workflow runs on pushes, pull requests and manual dispatch, with read-only repository permissions. It installs the locked dependencies, runs checks and coverage, and executes both browser projects. It does not publish the application or deploy any website. After the local-style checks pass, CI uploads the static build as the `prototype-phase4` artifact; successful browser tests upload `prototype-phase4-screenshots` separately (retained 14 days).
+The CI workflow checks pushes and pull requests, builds the app and runs Chromium and iPad-profile WebKit tests. It uploads the build and screenshot artifacts as `prototype-phase5` and `prototype-phase5-screenshots`. Deployments are manual only, from main after all checks pass: enable GitHub Actions in Settings → Pages → Source, then Actions → CI and test deployment → Run workflow, select `deploy_test`. Only the deployment job receives Pages write and ID token permissions.
 
 The code and content licenses are pending approval.
 
 ## Test the prototype on a physical iPad
 
-From the repository on a Mac on the same Wi-Fi network as the iPad:
+Once the checked test deployment succeeds, open the GitHub Pages URL in Safari. Wait for **Prêt hors connexion**. Use Share → Add to Home Screen, launch from the new icon and wait for the offline-ready indicator there too. Turn on airplane mode, play a complete physical-card game, close and reopen during a pending move and during a question; verify that the exact die, current player, quarters, final-card results and statistics survive. Check both orientations, pause/resume and export/import.
 
-```sh
-npm ci
-npm run build
-npm run preview -- --host 0.0.0.0
-```
+IndexedDB saves locally after every accepted action; the application waits for the entire transaction to commit. A failed write does not advance the game and may be retried without rolling again. Mes parties permits pause, resume, deletion (including associated statistics, with confirmation), JSON export and full replacement import (with confirmation). Profiles and preferences remain local. Safari can clear local storage; keep regular JSON exports. Home-screen installations and Safari tabs may have distinct storage contexts. No account or cloud sync is provided.
 
-In iPad Safari, open `http://<Mac-LAN-IP>:4173` (use the actual IP address shown in Mac network settings). Alternatively, download the CI artifact, extract it and serve the folder containing `index.html` with a local HTTP server, for example `python3 -m http.server 4173 --bind 0.0.0.0`. Keep the server running and allow local-network access if prompted. Do not use an untrusted network. This is a temporary test of the physical-card interface, not an installation or offline acceptance test. Refreshing/closing the page loses all session data.
+The service worker precaches the production build under its own URL scope. Secure HTTPS (or localhost) is required. A plain HTTP Wi-Fi preview can test gameplay and persistence, not offline installation. Updates wait for old clients to close or explicit installation on the setup/end screen. Backup schema version 1 is validated; unsupported versions are rejected rather than silently erased. Future formats will require explicit migration tests.
 
-Manual acceptance: try a complete physical-card game, rotate the iPad, test shared cells and both the board and destination list, try enlarged text, inspect profile statistics, and check final-card success and failure. The deployment and persistence stage requires separate approval.
+Manual test deployment is not a stable release. No digital question bank is included.

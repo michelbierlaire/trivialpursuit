@@ -52,7 +52,7 @@ export function GameScreen({
                     ? " — Réussie"
                     : " — Échouée")
               }
-              disabled={verdict !== undefined}
+              disabled={blocked || verdict !== undefined}
               onClick={() => dispatch({ type: "choose-category", category: c })}
             >
               <span
@@ -80,12 +80,14 @@ export function GameScreen({
       <div className="verdict-buttons">
         <button
           className="good"
+          disabled={blocked}
           onClick={() => dispatch({ type: "verdict", correct: true })}
         >
           <span aria-hidden="true">✓</span> <span>Bonne réponse</span>
         </button>
         <button
           className="bad"
+          disabled={blocked}
           onClick={() => dispatch({ type: "verdict", correct: false })}
         >
           <span aria-hidden="true">×</span> <span>Mauvaise réponse</span>
@@ -299,9 +301,7 @@ export function GameScreen({
               Abandonner la partie
             </button>
           )}
-          <p className="session-warning">
-            Pas de sauvegarde · Prototype de session
-          </p>
+          <p className="session-warning">Parties et statistiques locales</p>
         </aside>
       </div>
       {stage.phase === "await-category" && (

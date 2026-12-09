@@ -114,3 +114,32 @@ test("landscape and portrait layouts, accessible destination list and blocked ba
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await fit()).toBe(true);
 });
+test("restores a pending move, verdict and statistics with the network disabled", async ({
+  page,
+  context,
+}) => {
+  await setup(page, [3]);
+  await expect(
+    page.getByText("Prêt hors connexion", { exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: /Lancer le dé/ }).click();
+  await expect(page.getByTestId("die")).toHaveText("4");
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.getByTestId("die")).toHaveText("4");
+  await page.getByRole("button", { name: /^Aller à R0 —/ }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.reload();
+  await verdict(page, true);
+  await expect(page.getByTestId("player-a0")).toContainText("1/6");
+  await page.reload();
+  await expect(page.getByTestId("player-a0")).toContainText("1/6");
+  await page.getByRole("button", { name: "Mes parties" }).click();
+  await page.getByRole("button", { name: "Mettre en pause" }).click();
+  await expect(
+    page.getByRole("button", { name: "Commencer la partie" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Mes parties" }).click();
+  await page.getByRole("button", { name: "Reprendre" }).click();
+  await expect(page.getByTestId("player-a0")).toContainText("1/6");
+});

@@ -31,7 +31,7 @@ export function Statistics({
   return (
     <Modal title="Profils et statistiques" onClose={onClose}>
       <p className="muted">
-        Profils de cette session uniquement. Les invités ne sont pas
+        Profils enregistrés sur cet appareil. Les invités ne sont pas
         enregistrés.
       </p>
       {profile && stats ? (

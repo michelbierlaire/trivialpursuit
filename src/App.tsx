@@ -1,11 +1,20 @@
 import { useRef, useState } from "react";
 import { createBoard } from "./engine/board";
 import { createGame, transition } from "./engine/game";
-import type { Command, GameEvent, GameState } from "./engine/game";
+import type { Command } from "./engine/game";
 import { rollDie } from "./engine/random";
 import type { RandomSource } from "./engine/random";
 import { renameProfile } from "./players/profiles";
-import type { PlayerProfile } from "./players/profiles";
+import {
+  activeGame,
+  emptyWorkspace,
+  withGame,
+  removeGame,
+  encodeBackup,
+  parseBackup,
+} from "./storage/workspace";
+import type { Workspace } from "./storage/workspace";
+import type { WorkspaceRepository, CommitResult } from "./storage/indexeddb";
 import { Setup } from "./screens/Setup";
 import type { SetupResult } from "./screens/Setup";
 import { GameScreen } from "./screens/GameScreen";
@@ -19,33 +28,74 @@ const defaultId = () =>
   Array.from(crypto.getRandomValues(new Uint32Array(4)), (word) =>
     word.toString(16).padStart(8, "0"),
   ).join("");
-type Session = {
-  game: GameState | null;
-  events: readonly GameEvent[];
-  profiles: readonly PlayerProfile[];
-  notice: string;
-};
-type Overlay = "rules" | "stats" | "abandon" | null;
+type Overlay = "rules" | "stats" | "abandon" | "saves" | null;
 
 export function App({
   randomSource = randomWord,
   idSource = defaultId,
-}: { randomSource?: RandomSource; idSource?: () => string } = {}) {
-  const [session, setSession] = useState<Session>({
-    game: null,
-    events: [],
-    profiles: [],
-    notice: "",
-  });
+  initialWorkspace = emptyWorkspace(),
+  repository,
+  offlineStatus = "Mode de session",
+  onUpdate,
+}: {
+  randomSource?: RandomSource;
+  idSource?: () => string;
+  initialWorkspace?: Workspace;
+  repository?: WorkspaceRepository;
+  offlineStatus?: string;
+  onUpdate?: () => void;
+} = {}) {
+  const [session, setSession] = useState(initialWorkspace);
   const current = useRef(session);
   const [overlay, setOverlay] = useState<Overlay>(null);
-  const [largeText, setLargeText] = useState(false);
-  const update = (next: Session) => {
+  const [saving, setSaving] = useState(false);
+  const [failure, setFailure] = useState<{
+    candidate: Workspace;
+    reason: string;
+  } | null>(null);
+  const [replacement, setReplacement] = useState<Workspace | null>(null);
+  const [deleteId, setDeleteId] = useState<string | null>(null);
+  const [importError, setImportError] = useState("");
+  const locked = useRef(false);
+  const largeText = session.preferences.largeText;
+  function accept(next: Workspace) {
     current.current = next;
     setSession(next);
-  };
+  }
+  async function persist(next: Workspace) {
+    locked.current = true;
+    setSaving(true);
+    let result: CommitResult;
+    try {
+      result = await repository!.commit(current.current.revision, next);
+    } catch {
+      result = { ok: false, reason: "storage-error" };
+    }
+    if (result.ok) {
+      accept(next);
+      setFailure(null);
+      locked.current = false;
+    } else setFailure({ candidate: next, reason: result.reason });
+    setSaving(false);
+  }
+  function update(next: Workspace) {
+    if (locked.current) return;
+    const candidate = { ...next, revision: current.current.revision + 1 };
+    if (repository) void persist(candidate);
+    else accept(candidate);
+  }
+  function download(w: Workspace) {
+    const url = URL.createObjectURL(
+      new Blob([encodeBackup(w)], { type: "application/json" }),
+    );
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "culture-generale-sauvegarde.json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
   function start(result: SetupResult) {
-    if (current.current.game) return;
+    if (locked.current || activeGame(current.current)) return;
     const created = createGame({
       id: idSource(),
       startedAt: Date.now(),
@@ -55,20 +105,26 @@ export function App({
       participants: result.participants,
     });
     const old = current.current;
-    update({
-      game: created.state,
-      events: [...old.events, ...created.events],
-      profiles: [...old.profiles, ...result.newProfiles],
-      notice: "",
-    });
+    update(
+      withGame(
+        {
+          ...old,
+          profiles: [...old.profiles, ...result.newProfiles],
+          notice: "",
+        },
+        created.state,
+        created.events,
+      ),
+    );
   }
   function dispatch(command: Command) {
     const old = current.current,
-      state = old.game;
+      state = activeGame(old);
     if (
+      locked.current ||
       !state ||
-      state.id !== session.game?.id ||
-      state.revision !== session.game.revision
+      state.id !== activeGame(session)?.id ||
+      state.revision !== activeGame(session)?.revision
     )
       return;
     const actual =
@@ -122,9 +178,9 @@ export function App({
       next.stage.phase === "await-roll"
     )
       notice = "Épreuve finale échouée";
-    update({ ...old, game: next, events: [...old.events, ...events], notice });
+    update(withGame({ ...old, notice }, next, events));
   }
-  const game = session.game;
+  const game = activeGame(session);
   const mandatory =
     game &&
     [
@@ -138,7 +194,10 @@ export function App({
       className="app-shell"
       data-text-size={largeText ? "large" : "standard"}
     >
-      <header className="app-header" inert={Boolean(overlay || mandatory)}>
+      <header
+        className="app-header"
+        inert={Boolean(overlay || mandatory || saving || failure)}
+      >
         <div className="brand">
           <span className="brand-mark" aria-hidden="true">
             ✳
@@ -149,11 +208,19 @@ export function App({
           </div>
         </div>
         <nav aria-label="Outils">
+          <button className="header-button" onClick={() => setOverlay("saves")}>
+            Mes parties
+          </button>
           <button
             className="header-button"
             aria-label={largeText ? "Réduire le texte" : "Agrandir le texte"}
             aria-pressed={largeText}
-            onClick={() => setLargeText((v) => !v)}
+            onClick={() =>
+              update({
+                ...current.current,
+                preferences: { largeText: !largeText },
+              })
+            }
           >
             {largeText ? "A−" : "A+"}
           </button>
@@ -166,18 +233,31 @@ export function App({
         </nav>
       </header>
       <main className="main-content">
+        <p className="session-warning" role="status">
+          {saving
+            ? "Enregistrement…"
+            : repository
+              ? offlineStatus
+              : "Mode de session"}
+        </p>
+
+        {onUpdate && (!game || game.stage.phase === "game-over") && (
+          <button onClick={onUpdate}>Installer la mise à jour</button>
+        )}
         {game ? (
           <GameScreen
             state={game}
             board={board}
             dispatch={dispatch}
             notice={session.notice}
-            blocked={Boolean(overlay)}
-            onNew={() => update({ ...current.current, game: null, notice: "" })}
+            blocked={Boolean(overlay || saving || failure)}
+            onNew={() =>
+              update({ ...current.current, activeGameId: null, notice: "" })
+            }
             onAbandon={() => setOverlay("abandon")}
           />
         ) : (
-          <div inert={Boolean(overlay)}>
+          <div inert={Boolean(overlay || saving || failure)}>
             <Setup
               profiles={session.profiles}
               onStart={start}
@@ -258,6 +338,141 @@ export function App({
               Confirmer l’abandon
             </button>
           </div>
+        </Modal>
+      )}
+      {overlay === "saves" && (
+        <Modal
+          title="Mes parties"
+          onClose={() => {
+            setOverlay(null);
+            setDeleteId(null);
+            setReplacement(null);
+            setImportError("");
+          }}
+        >
+          <p>
+            Les parties et profils sont enregistrés sur cet appareil. Exporte
+            régulièrement une copie.
+          </p>
+          {game && game.stage.phase !== "game-over" && (
+            <button
+              onClick={() => {
+                update({ ...current.current, activeGameId: null, notice: "" });
+                setOverlay(null);
+              }}
+            >
+              Mettre en pause
+            </button>
+          )}
+          <ul className="save-list">
+            {session.games.map((g) => (
+              <li key={g.id}>
+                <strong>{g.players.map((p) => p.name).join(", ")}</strong> ·{" "}
+                {new Date(g.startedAt).toLocaleDateString("fr-CH")} ·{" "}
+                {g.stage.phase === "game-over" ? "Terminée" : "En cours"}
+                <div className="verdict-buttons">
+                  <button
+                    onClick={() => {
+                      update({
+                        ...current.current,
+                        activeGameId: g.id,
+                        notice: "",
+                      });
+                      setOverlay(null);
+                    }}
+                  >
+                    Reprendre
+                  </button>
+                  {deleteId === g.id ? (
+                    <>
+                      <span>
+                        Supprimer aussi les statistiques de cette partie ?
+                      </span>
+                      <button
+                        className="bad"
+                        onClick={() => {
+                          update(removeGame(current.current, g.id));
+                          setDeleteId(null);
+                        }}
+                      >
+                        Confirmer la suppression
+                      </button>
+                      <button onClick={() => setDeleteId(null)}>Annuler</button>
+                    </>
+                  ) : (
+                    <button onClick={() => setDeleteId(g.id)}>Supprimer</button>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+          <button onClick={() => download(session)}>
+            Exporter la sauvegarde
+          </button>
+          <label>
+            Importer une sauvegarde JSON{" "}
+            <input
+              type="file"
+              accept=".json,application/json"
+              onChange={async (e) => {
+                const file = e.target.files?.[0];
+                e.target.value = "";
+                if (!file) return;
+                setReplacement(null);
+                setImportError("");
+                try {
+                  setReplacement(parseBackup(await file.text()));
+                } catch {
+                  setImportError("Fichier invalide ou incompatible.");
+                }
+              }}
+            />
+          </label>
+          {importError && <p role="alert">{importError}</p>}
+          {replacement && (
+            <div>
+              <p>
+                Remplacer toutes les parties, tous les profils et toutes les
+                statistiques de cet appareil par la sauvegarde importée ?
+              </p>
+              <button
+                className="bad"
+                onClick={() => {
+                  update(replacement);
+                  setReplacement(null);
+                  setOverlay(null);
+                }}
+              >
+                Confirmer le remplacement
+              </button>
+              <button onClick={() => setReplacement(null)}>
+                Annuler l’import
+              </button>
+            </div>
+          )}
+        </Modal>
+      )}
+      {failure && (
+        <Modal title="Enregistrement impossible">
+          <p role="alert">
+            {failure.reason === "conflict"
+              ? "Une autre fenêtre a modifié la sauvegarde. Exporte cette copie avant de recharger."
+              : "La modification n’a pas été validée. Réessaie sans recommencer le lancer ou la réponse."}
+          </p>
+          <button onClick={() => download(failure.candidate)}>
+            Exporter la copie non enregistrée
+          </button>
+          {failure.reason !== "conflict" && (
+            <button
+              disabled={saving}
+              onClick={() => void persist(failure.candidate)}
+            >
+              Réessayer
+            </button>
+          )}
+          <button onClick={() => window.location.reload()}>
+            Recharger la sauvegarde enregistrée
+          </button>
         </Modal>
       )}
     </div>

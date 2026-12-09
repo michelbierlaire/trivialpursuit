@@ -44,7 +44,7 @@ test("French setup offers 1–6 players, physical cards only, modes, difficulty 
   expect(
     screen.getByRole("heading", { name: "Culture générale" }),
   ).toBeTruthy();
-  expect(screen.getByText(/Prototype.*mémoire/i)).toBeTruthy();
+  expect(screen.getByText("Cartes physiques", { exact: true })).toBeTruthy();
   select("Nombre de joueurs", "6");
   for (let i = 1; i <= 6; i++)
     expect(screen.getByLabelText("Nom du joueur " + i)).toBeTruthy();
@@ -58,7 +58,7 @@ test("French setup offers 1–6 players, physical cards only, modes, difficulty 
   expect(screen.getByRole("heading", { name: "Plateau de jeu" })).toBeTruthy();
   expect(screen.getByTestId("player-a0").textContent).toContain("Joueur 1");
   expect(screen.getByText("Mode rapide")).toBeTruthy();
-  expect(screen.getByText(/Pas de sauvegarde/)).toBeTruthy();
+  expect(screen.getByText(/Parties et statistiques locales/)).toBeTruthy();
 });
 
 test("manual player order, distinct pawns and validation of names", () => {
@@ -313,4 +313,49 @@ test("statistics display source and unknown difficulty; duplicate existing profi
   select("Profil du joueur 2", id);
   begin();
   expect(screen.getByRole("alert").textContent).toMatch(/une fois/);
+});
+
+test("a failed save cannot commit a roll twice and retry preserves the original die", async () => {
+  const { emptyWorkspace, withGame } =
+    await import("../../src/storage/workspace");
+  const { createGame } = await import("../../src/engine/game");
+  const { waitFor } = await import("@testing-library/react");
+  const started = createGame({
+    id: "g",
+    startedAt: 1,
+    mode: "classic",
+    difficulty: "mixed",
+    source: "physical",
+    participants: [{ id: "a0", name: "Alice", pawn: "one" }],
+  });
+  const initial = withGame(emptyWorkspace(), started.state, started.events);
+  let attempts = 0,
+    rolls = 0;
+  const repository = {
+    load: async () => initial,
+    commit: async () =>
+      ++attempts === 1
+        ? { ok: false as const, reason: "storage-error" as const }
+        : { ok: true as const },
+  };
+  render(
+    <App
+      initialWorkspace={initial}
+      repository={repository}
+      randomSource={() => {
+        rolls++;
+        return 3;
+      }}
+    />,
+  );
+  const button = screen.getByRole("button", { name: /Lancer le dé/ });
+  fireEvent.click(button);
+  fireEvent.click(button);
+  await screen.findByText("Enregistrement impossible");
+  expect(rolls).toBe(1);
+  expect(screen.getByTestId("die").textContent).toBe("—");
+  click("Réessayer");
+  await waitFor(() => expect(screen.getByTestId("die").textContent).toBe("4"));
+  expect(rolls).toBe(1);
+  expect(attempts).toBe(2);
 });
