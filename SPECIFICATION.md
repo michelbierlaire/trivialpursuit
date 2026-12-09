@@ -1,6 +1,6 @@
 # Spécification fonctionnelle — trivialpursuit
 
-Version 1.4 — 9 décembre 2026 — soumise à validation finale (étape 0).
+Version 1.5 — 9 décembre 2026 — soumise à validation finale (étape 0).
 
 Ce document est la référence des exigences. Les choix déjà validés par Michel sont distingués des précisions de conception proposées pour clôturer l'étape 0. Aucun code applicatif n'est autorisé avant validation. Le nom du dépôt est `trivialpursuit`; le jeu aura une identité et un nom publics originaux, sans affiliation à Hasbro. Il s'agit d'un jeu indépendant de culture générale, avec ses propres plateau, graphismes et questions.
 
@@ -55,7 +55,9 @@ Les centres des cases périphériques Rk sont régulièrement espacés sur un ce
 | RULE-006 | Aucun retour en arrière/annulation d'une action validée. Protéger contre les doubles appuis et les actions hors phase. |
 | RULE-007 | Aucun chronomètre obligatoire. Réponse orale et arbitrage manuel, également en solo. |
 
-Précisions proposées : le chemin peut passer par le centre ou une station sans déclencher leurs effets ; seule la destination compte. Un demi-tour est le retour immédiat sur le sommet précédent pendant le même lancer ; il est permis de choisir l'arête d'arrivée du tour précédent lors d'un nouveau lancer. Les parcours non immédiatement réversibles peuvent revisiter un sommet si la topologie et la longueur le permettent. Un tour commence par un lancer et peut comprendre plusieurs lancers. L'ordre des joueurs est cyclique. Le joueur choisit un mode et une difficulté au début de la partie ; ces paramètres restent fixes pour la partie.
+Précisions de déplacement validées le 9 décembre 2026 : le chemin peut traverser le centre sans s'arrêter. Seule la destination déclenche un effet : le passage par une station ou une case Relancer n'en déclenche aucun. Un demi-tour est le retour immédiat sur le sommet précédent pendant le même lancer ; lors de tout nouveau lancer, la direction initiale est libre, y compris l'arête empruntée à l'arrivée du lancer précédent. Les destinations distinctes sont les extrémités des parcours de longueur exactement d sans retour immédiat sur le sommet précédent. Ce n'est pas un calcul de plus court chemin.
+
+Autres précisions proposées : un tour commence par un lancer et peut comprendre plusieurs lancers. L'ordre des joueurs est cyclique. Le joueur choisit un mode et une difficulté au début de la partie ; ces paramètres restent fixes pour la partie.
 
 ## 4. Victoire (validée)
 
@@ -96,4 +98,4 @@ La version 1.0 exige : parties complètes classique (physique et numérique) et 
 
 ## 8. Décisions restantes
 
-Pour validation finale : précisions sur les transitions et l'épuisement des questions, architecture et plan TDD. Nom public à choisir avant publication. Licence MIT proposée pour le code, licence distincte pour la banque originale à arrêter après examen des sources et des contributions ; aucune licence commerciale ni droit de redistribution supposé pour des contenus tiers. Pas de publication de jeu avant validation.
+Pour validation finale : précisions restantes sur les transitions et l'épuisement des questions, architecture et plan TDD. Nom public à choisir avant publication. Licence MIT proposée pour le code, licence distincte pour la banque originale à arrêter après examen des sources et des contributions ; aucune licence commerciale ni droit de redistribution supposé pour des contenus tiers. Pas de publication de jeu avant validation.

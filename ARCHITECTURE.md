@@ -1,6 +1,6 @@
 # Software architecture
 
-Revision 1.4 — 2026-12-09 — proposed for final approval; no application code yet.
+Revision 1.5 — 2026-12-09 — proposed for final approval; no application code yet.
 
 ## 1. Architecture decisions
 
@@ -34,7 +34,7 @@ Proposed folders: src/engine (board, movement, rules, state, random contracts), 
 | Element | Contract |
 |---|---|
 | Board | Immutable vertex IDs, undirected edges, kind (center/ordinary/mastery/reroll), category where applicable, normalized coordinates. Validate IDs, symmetric adjacency, no self-loops or duplicate edges, connectivity and balanced categories. |
-| Movement | Given board, start ID and die value 1–6, return unique legal destination IDs in deterministic order. Enumerate all depth-d non-backtracking walks, retaining previous vertex; no shortest-path assumption. Arrival effects apply only at destination. |
+| Movement | Given board, start ID and die value 1–6, return unique legal destination IDs in deterministic order. Enumerate all depth-d non-backtracking walks, retaining previous vertex; no shortest-path assumption. Arrival effects apply only at destination, including center, mastery and reroll cells. A new roll starts with no previous-vertex constraint; traversal of the center is permitted. |
 | Player | Stable ID, display name, pawn style, vertex ID and set of earned category IDs. |
 | GameConfig | Mode, difficulty, players and order; stable IDs and schema version. |
 | GameState | Active player, phase, positions, earned rewards, die if relevant, pending category/question/card snapshots, question source, final eligibility restriction, final results, winner, revision. |
@@ -88,4 +88,4 @@ Quality gates: all tests pass, TypeScript checks and lint/format checks pass, 10
 
 ## 8. Deployment and outstanding decisions
 
-Static GitHub Pages with GitHub Actions; build and test each change, deploy only explicit approved releases (including designated test builds). Verify platform setup/current tool versions at phase 1, and actual Safari behavior at phase 5. No repository settings changed in phase 0. Circular board geometry and its unchanged graph topology were approved on 2026-12-09. Final approval still required for movement details, contracts, licenses, and public name (name/content license may be deferred until publication).
+Static GitHub Pages with GitHub Actions; build and test each change, deploy only explicit approved releases (including designated test builds). Verify platform setup/current tool versions at phase 1, and actual Safari behavior at phase 5. No repository settings changed in phase 0. Circular board geometry and its unchanged graph topology were approved on 2026-12-09. Movement clarifications (center traversal, endpoint-only effects, free initial direction each roll) were also approved on 2026-12-09. Final approval still required for remaining transition details, contracts, licenses, and public name (name/content license may be deferred until publication).

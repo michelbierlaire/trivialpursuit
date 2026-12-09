@@ -1,6 +1,6 @@
 # Development roadmap
 
-Revision 1.4 — 2026-12-09. Phase-by-phase authorization; each phase must be accepted before the next. No production code during phase 0. All application behavior follows test-first RED/GREEN/REFACTOR (see ARCHITECTURE.md), including regressions and acceptance tests. Tests must originate from requirements, not the implementation.
+Revision 1.5 — 2026-12-09. Phase-by-phase authorization; each phase must be accepted before the next. No production code during phase 0. All application behavior follows test-first RED/GREEN/REFACTOR (see ARCHITECTURE.md), including regressions and acceptance tests. Tests must originate from requirements, not the implementation.
 
 | Phase | Deliverable | Acceptance gate |
 |---|---|---|
