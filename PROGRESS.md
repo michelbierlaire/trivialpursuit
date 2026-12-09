@@ -81,3 +81,5 @@ TDD evidence:
 | SAVE-001–003 | unit/game.test.ts, property/game.test.ts: pending snapshot JSON round-trip and deterministic continuation; actual storage and recovery remain phase 5. |
 
 Design choices detailed in ARCHITECTURE.md section 10: ordered participant list passed explicitly, started timestamp passed by caller, gamesPlayed counts all starts with separate finished/abandoned totals, source switching allowed before unresolved provider response but never afterward, final card IDs identify attempts. No rule or graphical design altered. Phase 3 local verification complete; remote CI and user acceptance pending. Phase 4 requires approval.
+
+CI (aba7168, GitHub Actions run 48393536156): SUCCESS. Clean npm ci, typecheck, lint, format, all 428 tests, production build, all three coverage gates, browser installation and Chromium/iPad-profile WebKit infrastructure smoke tests passed. The remote Git tree matched the locally verified staged tree. The physical iPad and actual UI/persistence tests remain in phases 4–5. Phase 3 technical verification complete; phase 4 awaits Michel's approval.
