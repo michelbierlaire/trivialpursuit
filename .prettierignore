@@ -1,0 +1,10 @@
+package-lock.json
+dist/
+coverage/
+playwright-report/
+test-results/
+# Phase-zero design documents are preserved verbatim.
+SPECIFICATION.md
+ARCHITECTURE.md
+ROADMAP.md
+PROGRESS.md

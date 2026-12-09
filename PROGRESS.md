@@ -23,3 +23,19 @@ Initial test strategy approved. Next: seek explicit authorization for phase 1 (i
 ## Evidence log
 
 Phase 0: repository metadata and initial Git checkout verified; remote documentation write and readback verified. Circular board geometry, movement clarifications, independent player/statistics module, and initial test strategy approved and documented. Documentation only. No tests run because there is no code or test harness yet. Record actual verification and test outcomes (not promises) in later phase entries.
+
+## Phase 1 — Infrastructure (2026-12-09)
+
+Michel authorized infrastructure only. Implemented a reproducible Node.js 24.22.3 / npm 11.21.3 project with TypeScript 6.0.3 in strict mode, React 19.3.1, Vite 8.4.2, Vitest 5.1.2, V8 coverage, fast-check 4.11.0, Playwright 1.65.2, ESLint 10.16.0 and Prettier 3.10.2. Exact direct versions and npm lockfile are committed. TypeScript 7 was not selected because the current TypeScript ESLint peer range excludes it. The initial React component is solely a neutral infrastructure smoke fixture.
+
+Testing evidence:
+- RED: the React smoke suite failed because src/App did not exist; the deterministic fast-check property passed.
+- GREEN: after adding the neutral fixture, both Vitest tests passed; the property uses 100 generated cases and fixed seed 42.
+- Reproducibility: clean npm ci succeeded (using the populated npm cache); typecheck, ESLint, Prettier, Vitest, Vite build and V8 coverage execution passed again.
+- Built preview: HTTP retrieval of the HTML and its bundled JavaScript succeeded.
+- Playwright discovered two test projects (Chromium and iPad landscape WebKit). Local browser download returned HTTP 403. An existing Chromium wrapper was also unusable because its executable was absent. No local browser test is claimed as passing.
+- GitHub Actions workflow configured for push, pull request and manual dispatch, with read-only workflow token, pinned actions, install/check/coverage and both Playwright tests. Await remote CI execution; no deployment configured.
+
+No board, game engine, player/statistics logic, question bank, persistence implementation or PWA has been created. The 95% engine coverage target applies once the engine exists; the smoke-fixture coverage is not a measure of game-engine coverage.
+
+Phase 1 acceptance remains pending remote CI and Michel's review. Do not begin phase 2 (board/movement) without explicit approval. Before gameplay implementation, prepare executable tests from the approved topology and independently derived destinations.
