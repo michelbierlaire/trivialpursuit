@@ -56,3 +56,5 @@ Michel authorized the next phase after the infrastructure checks. Scope: pure bo
 - Implementation contract: see ARCHITECTURE.md section 9. No rule decisions beyond the approved graph/movement and a rendering-independent radius (0.45) were needed. The application will provide the uniform random word source later.
 
 Phase 2 local verification complete. Next: GitHub CI verification and Michel's acceptance before beginning phase 3.
+
+CI (775558d, GitHub Actions run 48390584087): SUCCESS. Clean npm ci, all checks/build, engine coverage gate, browser installation and both Playwright smoke projects passed. The remote Git tree was verified equal to the locally tested staged tree. Physical iPad acceptance remains a later phase. Phase 2 technical verification complete; phase 3 awaits Michel's approval.
