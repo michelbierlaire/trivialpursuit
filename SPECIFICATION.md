@@ -1,6 +1,6 @@
 # Spécification fonctionnelle — trivialpursuit
 
-Version 1.5 — 9 décembre 2026 — soumise à validation finale (étape 0).
+Version 1.6 — 9 décembre 2026 — soumise à validation finale (étape 0).
 
 Ce document est la référence des exigences. Les choix déjà validés par Michel sont distingués des précisions de conception proposées pour clôturer l'étape 0. Aucun code applicatif n'est autorisé avant validation. Le nom du dépôt est `trivialpursuit`; le jeu aura une identité et un nom publics originaux, sans affiliation à Hasbro. Il s'agit d'un jeu indépendant de culture générale, avec ses propres plateau, graphismes et questions.
 
@@ -88,13 +88,22 @@ Précision proposée : après un échec, la prochaine arrivée hors centre lève
 - **SAVE-002** — Reprise exacte après fermeture, plusieurs parties sauvegardées, abandon/suppression avec confirmation, export et import JSON versionnés. Préférences, banques importées, historique, signalements préservés.
 - **SAVE-003** — Une mise à jour ne doit pas perdre les sauvegardes ou interrompre une partie. En cas d'échec d'écriture, avertir immédiatement et proposer l'export.
 - **UX-001** — Plateau aussi grand que possible, panneau joueurs/commandes, surlignage des destinations, joueur actif clairement identifié, règles accessibles pendant la partie, taille du texte réglable.
-- **UX-002** — Statistiques locales facultatives (réussites par joueur et catégorie), modification des noms sans modifier l'identité interne, aucun envoi externe.
+- **UX-002** — Affichage des statistiques locales par joueur et catégorie ; modification des noms sans modifier l'identité interne ; aucun envoi externe.
 - **UX-003** — Pas de commande d'annulation ; une validation destructive (suppression) requiert confirmation.
 - **OFF-001** — Indiquer explicitement quand l'installation hors ligne est complète ; tester démarrage, partie complète et reprise en mode avion sur un iPad réel. Le stockage du navigateur n'est pas garanti contre une purge : export/import indispensable.
 
+## 6.1. Profils et statistiques (validés)
+
+- **PLR-001** — Au début d'une partie, sélectionner un profil permanent existant, créer un profil local ou ajouter un invité. Un joueur ou une équipe a un identifiant stable ; un nom n'est jamais une clé. Les invités n'alimentent pas un historique permanent de profil.
+- **PLR-002** — Le moteur gère l'état de chaque participant et ses compteurs pendant la partie : position, quartiers, tour, progression finale et réponses correctes/incorrectes par catégorie.
+- **PLR-003** — Un module indépendant de profils/statistiques conserve pour les profils permanents les parties jouées/gagnées, l'historique des parties et l'évolution des performances, ainsi que les taux de réussite global, par catégorie et par difficulté (si connue). Les données sont locales uniquement, sans compte en ligne.
+- **PLR-004** — Les statistiques reposent sur les événements de jeu validés et doivent rester exactes après reprise de partie, changement de nom, import ou mise à jour ; aucun verdict ou résultat ne doit être comptabilisé deux fois.
+
+Précisions de calcul proposées : taux = bonnes réponses / réponses évaluées, avec effectif affiché et absence de taux si le dénominateur est nul. Compter les verdicts de l'épreuve finale comme les autres réponses. Les cartes physiques sont comptées par catégorie et source, sans leur attribuer une difficulté numérique. Distinguer parties terminées et abandonnées ; les victoires ne concernent que les parties terminées. Les invités restent identifiables dans une sauvegarde de partie mais ne donnent pas lieu à un profil permanent.
+
 ## 7. Acceptation
 
-La version 1.0 exige : parties complètes classique (physique et numérique) et rapide, jusqu'à six joueurs/équipes ; épreuve finale et échec/reprise conformes ; source interchangeable ; 600 questions originales documentées et vérifiées ; installation sur écran d'accueil, mode avion, fermeture/reprise, mise à jour sans perte ; tests et contrôles qualité réussis ; documentation utilisateur et développeur. Voir [ROADMAP.md](ROADMAP.md).
+La version 1.0 exige : parties complètes classique (physique et numérique) et rapide, jusqu'à six joueurs/équipes ; épreuve finale et échec/reprise conformes ; source interchangeable ; profils locaux et statistiques fiables, y compris après restauration ; 600 questions originales documentées et vérifiées ; installation sur écran d'accueil, mode avion, fermeture/reprise, mise à jour sans perte ; tests et contrôles qualité réussis ; documentation utilisateur et développeur. Voir [ROADMAP.md](ROADMAP.md).
 
 ## 8. Décisions restantes
 

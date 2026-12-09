@@ -1,6 +1,6 @@
 # Software architecture
 
-Revision 1.5 — 2026-12-09 — proposed for final approval; no application code yet.
+Revision 1.6 — 2026-12-09 — proposed for final approval; no application code yet.
 
 ## 1. Architecture decisions
 
@@ -19,6 +19,7 @@ flowchart TD
  UI[React UI] --> APP[Application controller]
  APP --> ENG[Pure engine]
  APP --> Q[Question providers]
+ APP --> PL[Player profiles and statistics]
  APP --> DB[Persistence ports]
  Q --> BANK[Question packs]
  DB --> IDB[IndexedDB adapter]
@@ -27,7 +28,7 @@ flowchart TD
 
 Engine has no React, DOM, storage, clock, network, or question-bank dependencies. It exposes pure functions on immutable serializable data. Application controller orchestrates random draws, providers and transactional persistence; UI dispatches explicit commands and renders read-only derived state. Providers and persistence implement narrow interfaces and can be replaced by in-memory test doubles.
 
-Proposed folders: src/engine (board, movement, rules, state, random contracts), src/application, src/questions (schema, provider, digital, physical, selection), src/storage, src/components, src/screens, src/styles, data/questions, tests/unit, tests/property, tests/integration, tests/e2e, scripts, public, docs and .github/workflows. Do not scaffold anything until phase 1 approval.
+Proposed folders: src/engine (board, movement, rules, state, random contracts), src/application, src/players (profiles, statistics, event projection), src/questions (schema, provider, digital, physical, selection), src/storage, src/components, src/screens, src/styles, data/questions, tests/unit, tests/property, tests/integration, tests/e2e, scripts, public, docs and .github/workflows. Do not scaffold anything until phase 1 approval.
 
 ## 3. Domain model and interfaces (conceptual, not code)
 
@@ -35,7 +36,9 @@ Proposed folders: src/engine (board, movement, rules, state, random contracts), 
 |---|---|
 | Board | Immutable vertex IDs, undirected edges, kind (center/ordinary/mastery/reroll), category where applicable, normalized coordinates. Validate IDs, symmetric adjacency, no self-loops or duplicate edges, connectivity and balanced categories. |
 | Movement | Given board, start ID and die value 1–6, return unique legal destination IDs in deterministic order. Enumerate all depth-d non-backtracking walks, retaining previous vertex; no shortest-path assumption. Arrival effects apply only at destination, including center, mastery and reroll cells. A new roll starts with no previous-vertex constraint; traversal of the center is permitted. |
-| Player | Stable ID, display name, pawn style, vertex ID and set of earned category IDs. |
+| Player | Stable participant ID, optional persistent profile ID, display name, pawn style, vertex ID, set of earned category IDs and in-game answer counts. |
+| PlayerProfile | Stable local profile ID, display name, optional team designation, no online account. Guests use only game-scoped participant IDs. |
+| GameEvent | Immutable event with game ID, monotonically increasing sequence, participant/profile ID, category, question source, difficulty if known, verdict or game result. |
 | GameConfig | Mode, difficulty, players and order; stable IDs and schema version. |
 | GameState | Active player, phase, positions, earned rewards, die if relevant, pending category/question/card snapshots, question source, final eligibility restriction, final results, winner, revision. |
 | Command / transition | Accept an explicit action and expected revision, validate phase and preconditions, produce new state or typed rejection; invalid actions leave prior state intact. Random/provider results supplied as explicit inputs. |
@@ -55,13 +58,19 @@ Phases: setup, await-roll, await-destination, await-category, await-question (pr
 - Source switches only at safe boundaries (not mid-question or final card). No undo. Every command validates revision to reject duplicate/stale interactions.
 - Persist exact pending question content and phase; no reselect on reload or bank update. Protect commands while a persistence transaction is in progress. Never silently continue on failed storage.
 
+## 4.1. Player profiles and statistics
+
+Approved independent `src/players` module. The engine remains responsible for in-game state and produces domain events from accepted transitions (including answer verdicts and game completion). The application controller supplies these events to the statistics module; the engine does not depend on it. Profiles have stable IDs independent of display names. Guest participants have game-scoped IDs, with no durable profile projection.
+
+The statistics module exposes pure, independently testable projections from events: games played/won, correct/incorrect counts, global/category/difficulty rates, history and performance over time. Proposed calculation semantics are in SPECIFICATION.md (PLR-001–004). Physical-card difficulty is unknown, not inferred from game difficulty. Track source separately. Persist game snapshot, question history, events and any profile projections atomically; use game ID + event sequence as idempotency key and deduplicate imports. Profile projections can be rebuilt from durable events. Test name changes, guests, final answers, duplicate delivery, reload/replay, abandoned games and import conflicts.
+
 ## 5. Data contracts
 
 Question pack: schema version, pack ID/version, title, language, license/provenance, questions. Question: globally stable ID, category enum, difficulty 1/2/3, prompt, canonical answer, accepted variants, optional explanation, source references (URL, title/publisher, access or verification date), tags, language, rights/provenance status. Validate every field, category/difficulty balance for official packs, stable IDs, normalized duplicate fingerprints and source presence. Semantic duplicates and factual accuracy require editorial review. Imported packs cannot overwrite IDs with different content without an explicit compatible pack-update procedure; reject conflicting imports atomically.
 
 Selection: filter category/difficulty, exclude blocked questions, prefer globally unseen items; otherwise use oldest seen. Mixed mode selects among available eligible difficulty groups using 30/40/30 weights, renormalized for availability (without repeating while an unseen eligible question exists). Reserve the six digital final questions atomically and record each as used when displayed; unused reservations released when final ends. A discarded regular question is not silently replaced. Keep a monotonic local sequence for usage ordering, not wall-clock ordering.
 
-Persistence: separate IndexedDB object stores for games, preferences, question packs, usage, reports and metadata; atomic transactions for game state + question usage. Stable primary keys, snapshot format version and bank version. Exports contain relevant stores, schema version and export metadata; validate and migrate before replacing/importing; preserve prior data on failure. No loss on refresh or application update. Unsupported future versions rejected with a clear explanation. Browser eviction remains possible: user-controlled export recommended.
+Persistence: separate IndexedDB object stores for games, player profiles, game events, preferences, question packs, usage, reports and metadata; atomic transactions for game state, question usage, events and any persisted profile projections. Stable primary keys, snapshot format version and bank version. Exports contain relevant stores, schema version and export metadata; validate and migrate before replacing/importing; preserve prior data on failure. No loss on refresh or application update. Unsupported future versions rejected with a clear explanation. Browser eviction remains possible: user-controlled export recommended.
 
 ## 6. Presentation and offline design
 
