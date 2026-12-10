@@ -36,11 +36,10 @@ async function setup(
 }
 async function move(page: Page, id: string, board = false) {
   await page.getByRole("button", { name: /Lancer le dé/ }).click();
-  await page
-    .locator(
-      board ? `[data-cell="${id}"][role="button"]` : `[data-destination="${id}"]`,
-    )
-    .click();
+  const selector = board
+    ? `[data-cell="${id}"][role="button"]`
+    : `[data-destination="${id}"]`;
+  await page.locator(selector).click();
 }
 async function verdict(page: Page, correct: boolean) {
   const dialog = page.getByRole("dialog");

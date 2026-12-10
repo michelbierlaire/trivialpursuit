@@ -207,11 +207,13 @@ export function Board({
               </text>
             )}
             {allowed && (
-              <g
-                aria-hidden="true"
-                transform={`translate(${x} ${y - 30})`}
-              >
-                <circle r="21" fill="#244b3d" stroke="#fff8da" strokeWidth="3" />
+              <g aria-hidden="true" transform={`translate(${x} ${y - 30})`}>
+                <circle
+                  r="21"
+                  fill="#244b3d"
+                  stroke="#fff8da"
+                  strokeWidth="3"
+                />
                 <text
                   y="1"
                   dominantBaseline="central"
