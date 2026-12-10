@@ -274,7 +274,10 @@ export function GameScreen({
                           Déplacement de {stage.die} case
                           {stage.die > 1 ? "s" : ""}
                         </strong>
-                        <p>Choisis une destination sur le plateau.</p>
+                        <p>
+                          Choisis une case numérotée sur le plateau ou dans la
+                          liste.
+                        </p>
                       </>
                     ) : (
                       <>
@@ -308,16 +311,17 @@ export function GameScreen({
                   <div className="destinations">
                     <h3>Destinations possibles</h3>
                     <div className="destination-list">
-                      {legal.map((id) => {
+                      {legal.map((id, index) => {
                         const cell = board.vertices.find((v) => v.id === id)!;
                         return (
                           <button
                             key={id}
+                            data-destination={id}
                             onClick={() =>
                               dispatch({ type: "move", destination: id })
                             }
                           >
-                            Aller à {id} — {cellLabel(cell)}
+                            Aller à la case {index + 1} — {cellLabel(cell)}
                           </button>
                         );
                       })}
@@ -386,7 +390,11 @@ export function GameScreen({
                     ))}
                   </div>
                   <div className="player-meta">
-                    <span>{p.position}</span>
+                    <span>
+                      {cellLabel(
+                        board.vertices.find((v) => v.id === p.position)!,
+                      )}
+                    </span>
                     <span>
                       Réponses : {correct}/{total}
                     </span>

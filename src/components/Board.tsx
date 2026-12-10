@@ -113,7 +113,8 @@ export function Board({
           );
         })}
       {board.vertices.map((v) => {
-        const allowed = legal.includes(v.id),
+        const number = legal.indexOf(v.id) + 1,
+          allowed = number > 0,
           p = paint(v),
           x = v.x * SIZE,
           y = v.y * SIZE;
@@ -123,7 +124,7 @@ export function Board({
           ? {
               role: "button",
               tabIndex: 0,
-              "aria-label": `Case ${v.id} — ${cellLabel(v)}`,
+              "aria-label": `Case ${number} — ${cellLabel(v)}`,
               onClick: () => onMove(v.id),
               onKeyDown: (e: React.KeyboardEvent) => {
                 if (e.key === "Enter" || e.key === " ") {
@@ -206,16 +207,22 @@ export function Board({
               </text>
             )}
             {allowed && (
-              <circle
-                className="legal-dot"
-                cx={x}
-                cy={y - 31}
-                r="8"
-                fill="#fff8da"
-                stroke="#244b3d"
-                strokeWidth="3"
-                pointerEvents="none"
-              />
+              <g
+                aria-hidden="true"
+                transform={`translate(${x} ${y - 30})`}
+              >
+                <circle r="21" fill="#244b3d" stroke="#fff8da" strokeWidth="3" />
+                <text
+                  y="1"
+                  dominantBaseline="central"
+                  textAnchor="middle"
+                  fill="#fff8da"
+                  fontSize="26"
+                  fontWeight="700"
+                >
+                  {number}
+                </text>
+              </g>
             )}
           </g>
         );

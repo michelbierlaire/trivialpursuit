@@ -43,7 +43,7 @@ export function Setup({
   ]);
   const [mode, setMode] = useState<Mode>("classic");
   const [difficulty, setDifficulty] = useState<GameDifficulty>("mixed");
-  const [source, setSource] = useState<Source>("physical");
+  const [source, setSource] = useState<Source>("digital");
   const [order, setOrder] = useState("manual");
   const [error, setError] = useState("");
   function update(index: number, patch: Partial<SetupSlot>) {

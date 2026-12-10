@@ -1,7 +1,12 @@
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
 
-async function setup(page: Page, words: number[], mode = "classic") {
+async function setup(
+  page: Page,
+  words: number[],
+  mode = "classic",
+  source: "physical" | "digital" = "physical",
+) {
   await page.addInitScript((values) => {
     const original = crypto.getRandomValues.bind(crypto);
     Object.defineProperty(crypto, "getRandomValues", {
@@ -18,6 +23,9 @@ async function setup(page: Page, words: number[], mode = "classic") {
   await expect(
     page.getByRole("heading", { name: "Culture générale" }),
   ).toBeVisible();
+  const questionSource = page.getByLabel("Source des questions");
+  await expect(questionSource).toHaveValue("digital");
+  if (source === "physical") await questionSource.selectOption("physical");
   await page.getByLabel("Mode de jeu").selectOption(mode);
   await page.getByLabel("Nombre de joueurs").selectOption("1");
   await page.getByLabel("Nom du joueur 1").fill("Camille");
@@ -28,11 +36,10 @@ async function setup(page: Page, words: number[], mode = "classic") {
 }
 async function move(page: Page, id: string, board = false) {
   await page.getByRole("button", { name: /Lancer le dé/ }).click();
-  const escaped = id.replace(/[()]/g, "\\$&");
   await page
-    .getByRole("button", {
-      name: new RegExp("^" + (board ? "Case " : "Aller à ") + escaped + " —"),
-    })
+    .locator(
+      board ? `[data-cell="${id}"][role="button"]` : `[data-destination="${id}"]`,
+    )
     .click();
 }
 async function verdict(page: Page, correct: boolean) {
@@ -104,7 +111,9 @@ test("landscape and portrait layouts, accessible destination list and blocked ba
   expect(await fit()).toBe(true);
   await page.getByRole("button", { name: /Lancer le dé/ }).click();
   await expect(page.getByRole("button", { name: /^Aller à / })).toHaveCount(6);
-  await page.getByRole("button", { name: /^Aller à S\(0,1\) —/ }).click();
+  await page
+    .getByRole("button", { name: "Aller à la case 1 — Arts et littérature" })
+    .click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await expect(page.locator(".game-layout")).toHaveAttribute("inert", "");
   await verdict(page, false);
@@ -127,7 +136,7 @@ test("restores a pending move, verdict and statistics with the network disabled"
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByTestId("die")).toHaveText("4");
-  await page.getByRole("button", { name: /^Aller à R0 —/ }).click();
+  await page.locator('[data-destination="R0"]').click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.reload();
   await verdict(page, true);
@@ -148,10 +157,7 @@ test("digital questions, reveal and reports are restored offline", async ({
   page,
   context,
 }) => {
-  await setup(page, [0, 0, 0, 0]);
-  await page
-    .getByRole("button", { name: "Passer à la banque numérique" })
-    .click();
+  await setup(page, [0, 0, 0, 0], "classic", "digital");
   await expect(
     page.getByText("Prêt hors connexion", { exact: true }),
   ).toBeVisible();

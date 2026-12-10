@@ -32,10 +32,15 @@ function renderGame(words: number[] = [3, 5, 5, 5, 5, 5, 3]) {
       idSource={() => "id-" + ++nextId}
     />,
   );
+  select("Source des questions", "physical");
 }
 function land(id: string) {
   click(/Lancer le dé/);
-  click(new RegExp("^Aller à " + id.replace(/[()]/g, "\\$&") + " —"));
+  const destination = screen
+    .getAllByRole("button", { name: /^Aller à la case / })
+    .find((button) => button.getAttribute("data-destination") === id);
+  expect(destination).toBeDefined();
+  fireEvent.click(destination!);
 }
 function answer(correct: boolean) {
   const dialog = screen.getByRole("dialog");
@@ -46,8 +51,8 @@ function answer(correct: boolean) {
   );
 }
 
-test("French setup offers 1–6 players, physical cards only, modes, difficulty and ordering", () => {
-  renderGame();
+test("French setup defaults to digital questions and offers both sources", () => {
+  render(<App />);
   expect(
     screen.getByRole("heading", { name: "Culture générale" }),
   ).toBeTruthy();
@@ -60,7 +65,7 @@ test("French setup offers 1–6 players, physical cards only, modes, difficulty 
   select("Mode de jeu", "quick");
   select("Difficulté", "3");
   select("Ordre de jeu", "manual");
-  expect(screen.getByText("Source · Cartes physiques")).toBeTruthy();
+  expect(screen.getByText("Source · Banque numérique")).toBeTruthy();
   begin();
   expect(screen.getByRole("heading", { name: "Plateau de jeu" })).toBeTruthy();
   expect(screen.getByTestId("player-a0").textContent).toContain("Joueur 1");
@@ -104,7 +109,14 @@ test("legal destinations, shared cells and oral adjudication without an answer d
   expect(screen.getByTestId("die").textContent).toContain("1");
   expect(screen.getAllByRole("button", { name: /^Aller à / })).toHaveLength(6);
   expect(screen.getAllByRole("button", { name: /^Case / })).toHaveLength(6);
-  click(/^Case S\(0,1\) —/);
+  const cell = screen.getByRole("button", { name: /^Case 1 —/ });
+  expect(cell.getAttribute("data-cell")).toBe("S(0,1)");
+  expect(cell.textContent).toContain("1");
+  const destination = screen.getByRole("button", {
+    name: "Aller à la case 1 — Arts et littérature",
+  });
+  expect(destination.getAttribute("data-destination")).toBe("S(0,1)");
+  fireEvent.click(cell);
   const modal = screen.getByRole("dialog");
   expect(
     within(modal).getByRole("heading", { name: "Arts et littérature" }),
@@ -282,7 +294,7 @@ test("text size is adjustable and the board offers keyboard destinations", () =>
   ).toBe("large");
   begin();
   click(/Lancer le dé/);
-  const cell = screen.getByRole("button", { name: /^Case S\(0,1\) —/ });
+  const cell = screen.getByRole("button", { name: /^Case 1 —/ });
   fireEvent.keyDown(cell, { key: "Enter" });
   expect(screen.getByRole("dialog")).toBeTruthy();
 });
