@@ -1,30 +1,41 @@
 // Independent expected adjacency: each vertex lists its own neighbors.
 // No imports from the production engine.
-const ring = Array.from({ length: 36 }, (_, k) => `R${k}`);
-const spokes = Array.from({ length: 6 }, (_, i) =>
-  [1, 2, 3].map((j) => `S(${i},${j})`),
-);
-export const expectedAdjacency: ReadonlyMap<string, readonly string[]> =
-  new Map([
+function adjacency(
+  arc: number,
+  interior: number,
+): ReadonlyMap<string, readonly string[]> {
+  const ring = Array.from({ length: 6 * arc }, (_, k) => `R${k}`);
+  const spokes = Array.from({ length: 6 }, (_, i) =>
+    Array.from({ length: interior }, (_, j) => `S(${i},${j + 1})`),
+  );
+  return new Map([
     ["C", spokes.map((s) => s[0]!)],
     ...ring.map((id, k): [string, string[]] => [
       id,
       [
-        ring[(k + 35) % 36]!,
-        ring[(k + 1) % 36]!,
-        ...(k % 6 === 0 ? [spokes[k / 6]![2]!] : []),
+        ring[(k + ring.length - 1) % ring.length]!,
+        ring[(k + 1) % ring.length]!,
+        ...(k % arc === 0 ? [spokes[k / arc]![interior - 1]!] : []),
       ],
     ]),
-    ...spokes.flatMap((s, i): [string, string[]][] => [
-      [s[0]!, ["C", s[1]!]],
-      [s[1]!, [s[0]!, s[2]!]],
-      [s[2]!, [s[1]!, ring[6 * i]!]],
-    ]),
+    ...spokes.flatMap((s, i) =>
+      s.map((id, j): [string, string[]] => [
+        id,
+        [s[j - 1] ?? "C", s[j + 1] ?? ring[arc * i]!],
+      ]),
+    ),
   ]);
+}
+export const expectedAdjacency = adjacency(6, 3);
+export const expandedAdjacency = adjacency(7, 5);
 
 // Boolean directed-edge dynamic programming, rather than recursive walk enumeration.
-export function oracle(start: string, die: number): string[] {
-  const directedEdges = [...expectedAdjacency].flatMap(([u, ns]) =>
+export function oracle(
+  start: string,
+  die: number,
+  graph = expectedAdjacency,
+): string[] {
+  const directedEdges = [...graph].flatMap(([u, ns]) =>
     ns.map((v) => [u, v] as const),
   );
   let reachable = directedEdges.map(([u]) => u === start);

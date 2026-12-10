@@ -24,7 +24,7 @@ const select = (name: string, value: string) =>
 const change = (name: string, value: string) =>
   fireEvent.change(screen.getByLabelText(name), { target: { value } });
 const begin = () => click("Commencer la partie");
-function renderGame(words: number[] = [3, 5, 5, 5, 5, 5, 3]) {
+function renderGame(words: number[] = [5, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5]) {
   let nextId = 0;
   render(
     <App
@@ -134,14 +134,38 @@ test("legal destinations, shared cells and oral adjudication without an answer d
   expect(screen.getByTestId("player-a1").textContent).toContain("1/1");
 });
 
+test("only the six wedge-earning stations display a triangle", () => {
+  renderGame();
+  begin();
+
+  const board = screen.getByTestId("board");
+  const markers = board.querySelectorAll(
+    'polygon[data-testid="station-triangle"]',
+  );
+  expect(
+    Array.from(markers, (marker) =>
+      marker.closest("[data-cell]")?.getAttribute("data-cell"),
+    ).sort(),
+  ).toEqual(["R0", "R14", "R21", "R28", "R35", "R7"]);
+
+  for (const marker of markers) {
+    expect(
+      marker
+        .getAttribute("points")
+        ?.trim()
+        .split(/[\s,]+/),
+    ).toHaveLength(6);
+  }
+});
+
 test("center category selection, station award and reroll", () => {
-  renderGame([3, 2, 2, 3]);
+  renderGame([5, 1, 1, 5]);
   begin();
   land("R0");
   expect(screen.getByRole("dialog").textContent).toContain("quartier");
   answer(true);
   expect(screen.getByTestId("player-a0").textContent).toContain("1/6");
-  land("R3");
+  land("R2");
   expect(screen.queryByRole("dialog")).toBeNull();
   expect(screen.getByText(/Relance !/)).toBeTruthy();
   land("R0");
@@ -162,7 +186,8 @@ test("complete classic game with final-card categories in an arbitrary order", (
   renderGame();
   begin();
   for (let i = 0; i < 6; i++) {
-    land("R" + 6 * i);
+    if (i > 0) land("R" + (7 * i - 1));
+    land("R" + 7 * i);
     answer(true);
   }
   expect(screen.getByTestId("player-a0").textContent).toContain("6/6");
@@ -202,7 +227,8 @@ test("failed final ends turn, retains six quarters and displays leave-center res
   renderGame();
   begin();
   for (let i = 0; i < 6; i++) {
-    land("R" + 6 * i);
+    if (i > 0) land("R" + (7 * i - 1));
+    land("R" + 7 * i);
     answer(true);
   }
   land("C");
@@ -227,7 +253,8 @@ test("quick victory and session profile statistics, rename and use existing prof
   select("Mode de jeu", "quick");
   begin();
   for (let i = 0; i < 6; i++) {
-    land("R" + 6 * i);
+    if (i > 0) land("R" + (7 * i - 1));
+    land("R" + 7 * i);
     answer(true);
   }
   expect(screen.getByRole("heading", { name: "Victoire !" })).toBeTruthy();
@@ -399,7 +426,8 @@ test("digital final locks the source and preserves an unused card while revealin
   renderGame();
   begin();
   for (let i = 0; i < 6; i++) {
-    land("R" + 6 * i);
+    if (i > 0) land("R" + (7 * i - 1));
+    land("R" + 7 * i);
     answer(true);
   }
   click("Passer à la banque numérique");

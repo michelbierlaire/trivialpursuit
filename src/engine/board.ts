@@ -26,39 +26,47 @@ const spokeId = (i: number, j: number): VertexId => `S(${i},${j})`;
 const CENTER = 0.5;
 const RADIUS = 0.45; // Adjustable rendering-independent margin.
 
-export function createBoard(): Board {
+export type BoardVersion = 1 | 2;
+
+export function createBoard(version: BoardVersion = 1): Board {
+  const expanded = version === 2;
+  const arcSize = expanded ? 7 : 6;
+  const spokeSize = expanded ? 5 : 3;
+  const ringSize = categories.length * arcSize;
   const vertices: Vertex[] = [
     { id: "C", x: CENTER, y: CENTER, kind: "center" },
   ];
   const edges: Edge[] = [];
   categories.forEach((category, i) => {
-    for (let k = 0; k < 6; k++) {
-      const index = 6 * i + k;
-      const angle = ((-90 + 10 * index) * Math.PI) / 180;
+    for (let k = 0; k < arcSize; k++) {
+      const index = arcSize * i + k;
+      const angle = ((-90 + (360 / ringSize) * index) * Math.PI) / 180;
       const location = {
         id: ringId(index),
         x: CENTER + RADIUS * Math.cos(angle),
         y: CENTER + RADIUS * Math.sin(angle),
       };
       if (k === 0) vertices.push({ ...location, kind: "mastery", category });
-      else if (k === 3) vertices.push({ ...location, kind: "reroll" });
+      else if (expanded ? k === 2 || k === 6 : k === 3)
+        vertices.push({ ...location, kind: "reroll" });
       else
         vertices.push({
           ...location,
           kind: "ordinary",
           category: categories[(i + k) % 6]!,
         });
-      edges.push([location.id, ringId((index + 1) % 36)]);
+      edges.push([location.id, ringId((index + 1) % ringSize)]);
       if (k === 0) {
         let previous = "C";
-        for (let j = 1; j <= 3; j++) {
+        for (let j = 1; j <= spokeSize; j++) {
           const id = spokeId(i, j);
+          const fraction = expanded ? (100 + 67.5 * (j - 1)) / 450 : j / 4;
           vertices.push({
             id,
             kind: "ordinary",
             category: categories[(i + j + 2) % 6]!,
-            x: CENTER + ((location.x - CENTER) * j) / 4,
-            y: CENTER + ((location.y - CENTER) * j) / 4,
+            x: CENTER + (location.x - CENTER) * fraction,
+            y: CENTER + (location.y - CENTER) * fraction,
           });
           edges.push([previous, id]);
           previous = id;
@@ -73,6 +81,12 @@ export function createBoard(): Board {
   });
   validateBoard(board);
   return board;
+}
+
+const boards = { 1: createBoard(1), 2: createBoard(2) };
+
+export function boardForVersion(version: BoardVersion = 1): Board {
+  return boards[version];
 }
 
 /** Return neighbors in canonical lexicographic ID order. */

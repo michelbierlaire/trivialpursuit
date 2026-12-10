@@ -33,7 +33,7 @@ npm run test:e2e        # built preview, Chromium and iPad-profile WebKit
 
 On platforms with the browser system dependencies already installed, omit `--with-deps`. WebKit emulation does not replace physical iPad acceptance testing.
 
-The board and legal destinations are tested against an independently constructed directed-edge oracle for all 330 starting-position/die combinations. All behavior is developed test-first (RED/GREEN/REFACTOR). The engine, player and application coverage gates are 95% lines and branches per file. Complete classic/quick gameplay is simulated through pure transitions; all 64 final answer sequences, event projections, stale commands and snapshot round trips are tested. The French React interface is now covered by interaction tests and browser tests of complete physical-card games in both modes and digital question workflows.
+The board and legal destinations are tested against an independently constructed directed-edge oracle for all 438 starting-position/die combinations on the 73-cell board and all 330 combinations on the 55-cell board used by existing saves. All behavior is developed test-first (RED/GREEN/REFACTOR). The engine, player and application coverage gates are 95% lines and branches per file. Complete classic/quick gameplay is simulated through pure transitions; all 64 final answer sequences, event projections, stale commands and snapshot round trips are tested. The French React interface is now covered by interaction tests and browser tests of complete physical-card games in both modes and digital question workflows.
 
 ## CI
 

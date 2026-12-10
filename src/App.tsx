@@ -10,7 +10,7 @@ import {
 } from "./questions/bank";
 import type { ReportReason } from "./questions/bank";
 import { useRef, useState } from "react";
-import { createBoard } from "./engine/board";
+import { boardForVersion } from "./engine/board";
 import { createGame, transition } from "./engine/game";
 import type { Command } from "./engine/game";
 import { rollDie } from "./engine/random";
@@ -33,7 +33,6 @@ import { Statistics } from "./screens/Statistics";
 import { Modal } from "./components/Modal";
 import "./styles/game.css";
 
-const board = createBoard();
 const randomWord = () => crypto.getRandomValues(new Uint32Array(1))[0]!;
 const defaultId = () =>
   Array.from(crypto.getRandomValues(new Uint32Array(4)), (word) =>
@@ -111,6 +110,7 @@ export function App({
     if (locked.current || activeGame(current.current)) return;
     const created = createGame({
       id: idSource(),
+      boardVersion: 2,
       startedAt: Date.now(),
       mode: result.mode,
       difficulty: result.difficulty,
@@ -140,6 +140,7 @@ export function App({
       state.revision !== activeGame(session)?.revision
     )
       return;
+    const board = boardForVersion(state.boardVersion);
     const actual =
       command?.type === "roll"
         ? { type: "roll" as const, die: rollDie(randomSource) }
@@ -306,7 +307,7 @@ export function App({
         {game ? (
           <GameScreen
             state={game}
-            board={board}
+            board={boardForVersion(game.boardVersion)}
             dispatch={dispatch}
             notice={session.notice}
             blocked={Boolean(overlay || saving || failure)}

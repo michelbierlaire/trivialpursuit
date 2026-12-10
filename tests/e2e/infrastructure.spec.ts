@@ -32,7 +32,7 @@ async function setup(
   await page.getByLabel("Profil du joueur 1").selectOption("new");
   await page.getByRole("button", { name: "Commencer la partie" }).click();
   await expect(page.getByTestId("board")).toBeVisible();
-  await expect(page.locator("[data-cell]")).toHaveCount(55);
+  await expect(page.locator("[data-cell]")).toHaveCount(73);
 }
 async function move(page: Page, id: string, board = false) {
   await page.getByRole("button", { name: /Lancer le dé/ }).click();
@@ -51,12 +51,36 @@ async function verdict(page: Page, correct: boolean) {
     })
     .click();
 }
+for (const input of ["mouse", "touch", "keyboard"] as const) {
+  test(`a numbered wedge-earning station can be selected by ${input}`, async ({
+    page,
+    hasTouch,
+  }) => {
+    test.skip(input === "touch" && !hasTouch, "Requires a touch context");
+    await setup(page, [5]);
+    await page.getByRole("button", { name: /Lancer le dé/ }).click();
+
+    const station = page
+      .getByTestId("board")
+      .getByRole("button", { name: "Case 1 — Station — Géographie" });
+    await expect(
+      station.locator("text").filter({ hasText: /^1$/ }),
+    ).toBeVisible();
+    if (input === "keyboard") await station.press("Enter");
+    else if (input === "touch") await station.tap();
+    else await station.click();
+
+    await expect(page.getByRole("dialog")).toContainText(/gagner un quartier/i);
+  });
+}
+
 test("complete classic game on a real browser with a physical final card", async ({
   page,
 }) => {
-  await setup(page, [3, 5, 5, 5, 5, 5, 3]);
+  await setup(page, [5, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5]);
   for (let i = 0; i < 6; i++) {
-    await move(page, "R" + 6 * i, i === 0);
+    if (i > 0) await move(page, "R" + (7 * i - 1));
+    await move(page, "R" + 7 * i, i === 0);
     await verdict(page, true);
   }
   await expect(page.getByTestId("player-a0")).toContainText("6/6");
@@ -85,9 +109,10 @@ test("complete classic game on a real browser with a physical final card", async
   ).toHaveCount(1);
 });
 test("complete quick game with no final trial", async ({ page }) => {
-  await setup(page, [3, 5, 5, 5, 5, 5], "quick");
+  await setup(page, [5, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0], "quick");
   for (let i = 0; i < 6; i++) {
-    await move(page, "R" + 6 * i);
+    if (i > 0) await move(page, "R" + (7 * i - 1));
+    await move(page, "R" + 7 * i);
     await verdict(page, true);
   }
   await expect(page.getByRole("heading", { name: "Victoire !" })).toBeVisible();
@@ -126,15 +151,15 @@ test("restores a pending move, verdict and statistics with the network disabled"
   page,
   context,
 }) => {
-  await setup(page, [3]);
+  await setup(page, [5]);
   await expect(
     page.getByText("Prêt hors connexion", { exact: true }),
   ).toBeVisible();
   await page.getByRole("button", { name: /Lancer le dé/ }).click();
-  await expect(page.getByTestId("die")).toHaveText("4");
+  await expect(page.getByTestId("die")).toHaveText("6");
   await context.setOffline(true);
   await page.reload();
-  await expect(page.getByTestId("die")).toHaveText("4");
+  await expect(page.getByTestId("die")).toHaveText("6");
   await page.locator('[data-destination="R0"]').click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.reload();

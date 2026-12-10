@@ -1,4 +1,4 @@
-import { categories, createBoard } from "../engine/board";
+import { boardForVersion, categories } from "../engine/board";
 import { createGame } from "../engine/game";
 import type { GameState, GameEvent } from "../engine/game";
 import { legalDestinations } from "../engine/movement";
@@ -53,7 +53,6 @@ export function removeGame(w: Workspace, id: string): Workspace {
     ...(w.activeGameId === id ? { activeGameId: null, notice: "" } : {}),
   };
 }
-const board = createBoard();
 function requireValid(condition: unknown): asserts condition {
   if (!condition) throw Error("Sauvegarde invalide ou incompatible");
 }
@@ -119,6 +118,9 @@ export function validateWorkspace(value: unknown): Workspace {
   for (const g of w.games as readonly GameState[]) {
     requireValid(
       g.schemaVersion === 1 &&
+        (g.boardVersion === undefined ||
+          g.boardVersion === 1 ||
+          (!legacy && g.boardVersion === 2)) &&
         (g.source === "physical" || (!legacy && g.source === "digital")) &&
         integer(g.revision) &&
         integer(g.eventSequence) &&
@@ -126,6 +128,7 @@ export function validateWorkspace(value: unknown): Workspace {
         Array.isArray(g.players) &&
         g.activeIndex < g.players.length,
     );
+    const board = boardForVersion(g.boardVersion);
     const participants = g.players.map(({ id, name, pawn, profileId }) => ({
       id,
       name,

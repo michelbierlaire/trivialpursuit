@@ -9,12 +9,14 @@ function point(radius: number, angle: number): [number, number] {
   const a = (angle * Math.PI) / 180;
   return [C + radius * Math.cos(a), C + radius * Math.sin(a)];
 }
-function sector(index: number): string {
-  const angle = -90 + 10 * index;
-  const a = point(494, angle - 5),
-    b = point(494, angle + 5),
-    c = point(406, angle + 5),
-    d = point(406, angle - 5);
+function sector(index: number, ringSize: number): string {
+  const step = 360 / ringSize;
+  const angle = -90 + step * index;
+  const halfStep = step / 2;
+  const a = point(494, angle - halfStep),
+    b = point(494, angle + halfStep),
+    c = point(406, angle + halfStep),
+    d = point(406, angle - halfStep);
   return `M ${a.join(" ")} A 494 494 0 0 1 ${b.join(" ")} L ${c.join(" ")} A 406 406 0 0 0 ${d.join(" ")} Z`;
 }
 function paint(v: Vertex) {
@@ -40,6 +42,9 @@ export function Board({
   onMove: (id: VertexId) => void;
 }) {
   const uid = useId();
+  const ringSize = board.vertices.filter((v) => v.id.startsWith("R")).length;
+  const compact = ringSize > 36;
+  const spokeHalfSize = compact ? 30 : 38;
   const byId = new Map(board.vertices.map((v) => [v.id, v]));
   return (
     <svg
@@ -48,7 +53,9 @@ export function Board({
       aria-labelledby={uid}
       data-testid="board"
     >
-      <title id={uid}>Plateau circulaire de culture générale, 55 cases</title>
+      <title id={uid}>
+        Plateau circulaire de culture générale, {board.vertices.length} cases
+      </title>
       <defs>
         <radialGradient id={uid + "paper"}>
           <stop stopColor="#fffaf0" />
@@ -119,7 +126,7 @@ export function Board({
           x = v.x * SIZE,
           y = v.y * SIZE;
         const ring = v.id.startsWith("R");
-        const path = ring ? sector(Number(v.id.slice(1))) : undefined;
+        const path = ring ? sector(Number(v.id.slice(1)), ringSize) : undefined;
         const cellProps = allowed
           ? {
               role: "button",
@@ -154,7 +161,7 @@ export function Board({
                 className="cell-shape"
                 cx={x}
                 cy={y}
-                r={74}
+                r={compact ? 62 : 74}
                 fill={p.color}
                 stroke="#9a763c"
                 strokeWidth="6"
@@ -162,10 +169,10 @@ export function Board({
             ) : (
               <rect
                 className="cell-shape"
-                x={x - 38}
-                y={y - 38}
-                width="76"
-                height="76"
+                x={x - spokeHalfSize}
+                y={y - spokeHalfSize}
+                width={2 * spokeHalfSize}
+                height={2 * spokeHalfSize}
                 rx="19"
                 fill={p.color}
                 stroke="#8c7144"
@@ -173,13 +180,14 @@ export function Board({
               />
             )}
             {v.kind === "mastery" && (
-              <circle
-                cx={x}
-                cy={y}
-                r="29"
+              <polygon
+                data-testid="station-triangle"
+                points={`${x},${y - 25} ${x + 28},${y + 20} ${x - 28},${y + 20}`}
                 fill="none"
-                stroke="#f7e2a3"
+                stroke={p.ink}
                 strokeWidth="4"
+                strokeLinejoin="round"
+                aria-hidden="true"
               />
             )}
             <text
@@ -207,7 +215,10 @@ export function Board({
               </text>
             )}
             {allowed && (
-              <g aria-hidden="true" transform={`translate(${x} ${y - 30})`}>
+              <g
+                aria-hidden="true"
+                transform={`translate(${x} ${y - (v.kind === "mastery" ? 49 : 30)})`}
+              >
                 <circle
                   r="21"
                   fill="#244b3d"

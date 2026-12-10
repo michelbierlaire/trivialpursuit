@@ -26,6 +26,15 @@ Ce document est la référence des exigences. Les choix déjà validés par Mich
 
 ### Topologie validée
 
+Les nouvelles parties utilisent le plateau version 2, de 73 cases et 78 arêtes. Les parties sauvegardées sans version de plateau utilisent la version 1.
+
+- Un centre C, 42 cases périphériques R0 à R41 et cinq cases intérieures sur chacune des six branches.
+- Chaque branche i relie C à R(7i) en traversant S(i,1) à S(i,5). R(7i) est la station de maîtrise de catégorie i, signalée par un triangle. Une station se trouve à six déplacements du centre.
+- Pour chaque secteur i et décalage k de 1 à 6, R(7i+k) est une case Relancer si k vaut 2 ou 6. Sinon, c'est une case ordinaire de catégorie (i+k) mod 6. Les branches utilisent la catégorie (i+j+2) mod 6 pour S(i,j).
+- Les 54 cases ordinaires sont réparties à raison de neuf par catégorie. Il y a aussi six stations, douze cases Relancer et le centre.
+
+### Plateau version 1 pour les parties sauvegardées
+
 Anneau circulaire de 36 cases périphériques et six branches de quatre arêtes chacune. Les stations sont régulièrement espacées sur la circonférence. 55 sommets au total et 60 arêtes. Les indices de catégorie sont 0 à 5 dans l'ordre du tableau.
 
 - Centre unique C.

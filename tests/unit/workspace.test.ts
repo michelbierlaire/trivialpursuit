@@ -49,6 +49,44 @@ describe("versioned workspace backup", () => {
       die: 4,
     });
   });
+  it("restores a pending roll on either layout in the same backup", () => {
+    const old = afterRoll();
+    const legacy = activeGame(old)!;
+    expect(legacy).not.toHaveProperty("boardVersion");
+    expect(legacy.stage).toMatchObject({
+      phase: "await-destination",
+      destinations: ["R0", "R12", "R18", "R24", "R30", "R6"],
+    });
+
+    const expandedGame = createGame({
+      id: "expanded",
+      startedAt: 2,
+      source: "physical",
+      mode: "classic",
+      difficulty: "mixed",
+      boardVersion: 2,
+      participants: [{ id: "b", name: "Bob", pawn: "two" }],
+    });
+    const pending = transition(createBoard(2), expandedGame.state, {
+      type: "roll",
+      die: 4,
+      expectedRevision: 0,
+    });
+    if (!pending.ok) throw Error("test fixture");
+    const mixed = withGame(old, pending.state, [
+      ...expandedGame.events,
+      ...pending.events,
+    ]);
+    const restored = parseBackup(encodeBackup(mixed));
+    expect(restored.games[0]).toEqual(legacy);
+    expect(activeGame(restored)).toMatchObject({
+      boardVersion: 2,
+      stage: {
+        phase: "await-destination",
+        destinations: Array.from({ length: 6 }, (_, i) => `S(${i},4)`),
+      },
+    });
+  });
   it("keeps multiple games without losing events and deletes a chosen game only", () => {
     const second = createGame({
       id: "second",

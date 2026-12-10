@@ -1,5 +1,5 @@
 import { categories } from "./board";
-import type { Board, Category, VertexId } from "./board";
+import type { Board, BoardVersion, Category, VertexId } from "./board";
 import { legalDestinations } from "./movement";
 
 export type Difficulty = 1 | 2 | 3;
@@ -13,6 +13,7 @@ export interface Participant {
   readonly pawn: string;
 }
 export interface GameConfig {
+  readonly boardVersion?: BoardVersion;
   readonly id: string;
   readonly startedAt: number;
   readonly mode: Mode;
@@ -86,6 +87,7 @@ export type Stage =
       FinalProgress)
   | (Readonly<{ phase: "game-over" }> & GameOutcome);
 export interface GameState {
+  readonly boardVersion?: BoardVersion;
   readonly schemaVersion: 1;
   readonly id: string;
   readonly startedAt: number;
@@ -235,6 +237,9 @@ export function createGame(config: GameConfig): Accepted {
     ok: true,
     state: {
       schemaVersion: 1,
+      ...(config.boardVersion === undefined
+        ? {}
+        : { boardVersion: config.boardVersion }),
       id: config.id,
       startedAt: config.startedAt,
       mode: config.mode,
