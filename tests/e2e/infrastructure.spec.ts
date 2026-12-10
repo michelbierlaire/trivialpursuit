@@ -77,9 +77,9 @@ for (const input of ["mouse", "touch", "keyboard"] as const) {
 test("complete classic game on a real browser with a physical final card", async ({
   page,
 }) => {
-  await setup(page, [5, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5]);
+  await setup(page, [5, 4, 1, 4, 1, 4, 1, 4, 1, 4, 1, 5]);
   for (let i = 0; i < 6; i++) {
-    if (i > 0) await move(page, "R" + (7 * i - 1));
+    if (i > 0) await move(page, "R" + (7 * i - 2));
     await move(page, "R" + 7 * i, i === 0);
     await verdict(page, true);
   }
@@ -109,9 +109,9 @@ test("complete classic game on a real browser with a physical final card", async
   ).toHaveCount(1);
 });
 test("complete quick game with no final trial", async ({ page }) => {
-  await setup(page, [5, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0], "quick");
+  await setup(page, [5, 4, 1, 4, 1, 4, 1, 4, 1, 4, 1], "quick");
   for (let i = 0; i < 6; i++) {
-    if (i > 0) await move(page, "R" + (7 * i - 1));
+    if (i > 0) await move(page, "R" + (7 * i - 2));
     await move(page, "R" + 7 * i);
     await verdict(page, true);
   }

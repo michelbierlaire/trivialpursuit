@@ -66,6 +66,22 @@ describe("73-space board", () => {
       ["R0", "R7", "R14", "R21", "R28", "R35"].sort(),
     );
   });
+  it.each(sectors)("places reroll spaces at offsets 2 and 5 in arc %i", (i) => {
+    const arc = Array.from(
+      { length: 7 },
+      (_, offset) =>
+        expanded.vertices.find((v) => v.id === `R${7 * i + offset}`)?.kind,
+    );
+    expect(arc).toEqual([
+      "mastery",
+      "ordinary",
+      "reroll",
+      "ordinary",
+      "ordinary",
+      "reroll",
+      "ordinary",
+    ]);
+  });
   it.each(
     [...expandedAdjacency.keys()].flatMap((id) =>
       [1, 2, 3, 4, 5, 6].map((die) => [id, die] as const),

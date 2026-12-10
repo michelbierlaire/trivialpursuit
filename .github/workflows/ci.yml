@@ -13,6 +13,11 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  # Supersede older publishing runs and keep check-only runs independent.
+  group: ${{ (github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.deploy_test))) && 'pages' || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   checks:
     runs-on: ubuntu-24.04
@@ -46,12 +51,12 @@ jobs:
           retention-days: 14
 
       - name: Upload checked Pages artifact
-        if: github.event_name == 'workflow_dispatch' && inputs.deploy_test && github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.deploy_test))
         uses: actions/upload-pages-artifact@v4
         with:
           path: dist/
   deploy:
-    if: github.event_name == 'workflow_dispatch' && inputs.deploy_test && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.deploy_test))
     needs: checks
     runs-on: ubuntu-24.04
     permissions:

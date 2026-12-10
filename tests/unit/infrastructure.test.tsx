@@ -24,7 +24,7 @@ const select = (name: string, value: string) =>
 const change = (name: string, value: string) =>
   fireEvent.change(screen.getByLabelText(name), { target: { value } });
 const begin = () => click("Commencer la partie");
-function renderGame(words: number[] = [5, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5]) {
+function renderGame(words: number[] = [5, 4, 1, 4, 1, 4, 1, 4, 1, 4, 1, 5]) {
   let nextId = 0;
   render(
     <App
@@ -186,7 +186,7 @@ test("complete classic game with final-card categories in an arbitrary order", (
   renderGame();
   begin();
   for (let i = 0; i < 6; i++) {
-    if (i > 0) land("R" + (7 * i - 1));
+    if (i > 0) land("R" + (7 * i - 2));
     land("R" + 7 * i);
     answer(true);
   }
@@ -227,7 +227,7 @@ test("failed final ends turn, retains six quarters and displays leave-center res
   renderGame();
   begin();
   for (let i = 0; i < 6; i++) {
-    if (i > 0) land("R" + (7 * i - 1));
+    if (i > 0) land("R" + (7 * i - 2));
     land("R" + 7 * i);
     answer(true);
   }
@@ -253,7 +253,7 @@ test("quick victory and session profile statistics, rename and use existing prof
   select("Mode de jeu", "quick");
   begin();
   for (let i = 0; i < 6; i++) {
-    if (i > 0) land("R" + (7 * i - 1));
+    if (i > 0) land("R" + (7 * i - 2));
     land("R" + 7 * i);
     answer(true);
   }
@@ -426,7 +426,7 @@ test("digital final locks the source and preserves an unused card while revealin
   renderGame();
   begin();
   for (let i = 0; i < 6; i++) {
-    if (i > 0) land("R" + (7 * i - 1));
+    if (i > 0) land("R" + (7 * i - 2));
     land("R" + 7 * i);
     answer(true);
   }

@@ -47,7 +47,7 @@ export function createBoard(version: BoardVersion = 1): Board {
         y: CENTER + RADIUS * Math.sin(angle),
       };
       if (k === 0) vertices.push({ ...location, kind: "mastery", category });
-      else if (expanded ? k === 2 || k === 6 : k === 3)
+      else if (expanded ? k === 2 || k === 5 : k === 3)
         vertices.push({ ...location, kind: "reroll" });
       else
         vertices.push({

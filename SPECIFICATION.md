@@ -30,7 +30,7 @@ Les nouvelles parties utilisent le plateau version 2, de 73 cases et 78 arêtes.
 
 - Un centre C, 42 cases périphériques R0 à R41 et cinq cases intérieures sur chacune des six branches.
 - Chaque branche i relie C à R(7i) en traversant S(i,1) à S(i,5). R(7i) est la station de maîtrise de catégorie i, signalée par un triangle. Une station se trouve à six déplacements du centre.
-- Pour chaque secteur i et décalage k de 1 à 6, R(7i+k) est une case Relancer si k vaut 2 ou 6. Sinon, c'est une case ordinaire de catégorie (i+k) mod 6. Les branches utilisent la catégorie (i+j+2) mod 6 pour S(i,j).
+- Pour chaque secteur i et décalage k de 1 à 6, R(7i+k) est une case Relancer si k vaut 2 ou 5. Sinon, c'est une case ordinaire de catégorie (i+k) mod 6. Les branches utilisent la catégorie (i+j+2) mod 6 pour S(i,j).
 - Les 54 cases ordinaires sont réparties à raison de neuf par catégorie. Il y a aussi six stations, douze cases Relancer et le centre.
 
 ### Plateau version 1 pour les parties sauvegardées

@@ -37,7 +37,7 @@ The board and legal destinations are tested against an independently constructed
 
 ## CI
 
-The CI workflow checks pushes and pull requests, builds the app and runs Chromium and iPad-profile WebKit tests. It uploads the build and screenshot artifacts as `prototype-phase5` and `prototype-phase5-screenshots`. Deployments are manual only, from main after all checks pass: enable GitHub Actions in Settings → Pages → Source, then Actions → CI and test deployment → Run workflow, select `deploy_test`. Only the deployment job receives Pages write and ID token permissions.
+The CI workflow checks pushes and pull requests, builds the app and runs Chromium and iPad-profile WebKit tests. It uploads the build and screenshot artifacts as `prototype-phase5` and `prototype-phase5-screenshots`. Pushes to `main` publish the test build to GitHub Pages after all checks pass. GitHub Actions must be the source in Settings → Pages. For a manual redeploy, run CI and test deployment on `main` with `deploy_test` selected. Only the deployment job receives Pages write and ID token permissions.
 
 The code and content licenses are pending approval.
 
@@ -49,7 +49,7 @@ IndexedDB saves locally after every accepted action; the application waits for t
 
 The service worker precaches the production build under its own URL scope. Secure HTTPS (or localhost) is required. A plain HTTP Wi-Fi preview can test gameplay and persistence, not offline installation. Updates wait for old clients to close or explicit installation on the setup/end screen. Backup schema version 1 is validated; unsupported versions are rejected rather than silently erased. Future formats will require explicit migration tests.
 
-Manual test deployment is not a stable release. No digital question bank is included.
+The Pages deployment is a test build and includes the digital question pilot.
 
 ## Digital pilot
 

@@ -99,7 +99,7 @@ export function Setup({
       <div className="setup-intro">
         <p className="eyebrow">Le salon des connaissances</p>
         <h2>À vous de jouer.</h2>
-        <p>Plusieurs générations, six univers, un seul plateau.</p>
+        <p>Plusieurs générations, six catégories, un seul plateau.</p>
         <div className="prototype-note">
           <strong>Questions hors connexion</strong>
           <p>

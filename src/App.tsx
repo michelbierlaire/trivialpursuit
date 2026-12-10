@@ -255,7 +255,7 @@ export function App({
           </span>
           <div>
             <h1>Culture générale</h1>
-            <p>Six univers · Une partie</p>
+            <p>Six catégories · Une partie</p>
           </div>
         </div>
         <nav aria-label="Outils">
