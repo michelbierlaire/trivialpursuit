@@ -1,3 +1,14 @@
+import {
+  drawQuestion,
+  drawCard,
+  recordUsage,
+  reservedQuestions,
+  reportQuestion,
+  importPack,
+  resetHistory,
+  questions,
+} from "./questions/bank";
+import type { ReportReason } from "./questions/bank";
 import { useRef, useState } from "react";
 import { createBoard } from "./engine/board";
 import { createGame, transition } from "./engine/game";
@@ -28,7 +39,7 @@ const defaultId = () =>
   Array.from(crypto.getRandomValues(new Uint32Array(4)), (word) =>
     word.toString(16).padStart(8, "0"),
   ).join("");
-type Overlay = "rules" | "stats" | "abandon" | "saves" | null;
+type Overlay = "rules" | "stats" | "abandon" | "saves" | "bank" | null;
 
 export function App({
   randomSource = randomWord,
@@ -56,6 +67,8 @@ export function App({
   const [replacement, setReplacement] = useState<Workspace | null>(null);
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [importError, setImportError] = useState("");
+  const [bankMessage, setBankMessage] = useState("");
+  const [confirmReset, setConfirmReset] = useState(false);
   const locked = useRef(false);
   const largeText = session.preferences.largeText;
   function accept(next: Workspace) {
@@ -101,7 +114,7 @@ export function App({
       startedAt: Date.now(),
       mode: result.mode,
       difficulty: result.difficulty,
-      source: "physical",
+      source: result.source,
       participants: result.participants,
     });
     const old = current.current;
@@ -117,7 +130,7 @@ export function App({
       ),
     );
   }
-  function dispatch(command: Command) {
+  function dispatch(command: Command | null) {
     const old = current.current,
       state = activeGame(old);
     if (
@@ -128,37 +141,54 @@ export function App({
     )
       return;
     const actual =
-      command.type === "roll"
+      command?.type === "roll"
         ? { type: "roll" as const, die: rollDie(randomSource) }
         : command;
-    let r = transition(board, state, {
-      ...actual,
-      expectedRevision: state.revision,
-    });
-    if (!r.ok) return;
+    const result = actual
+      ? transition(board, state, {
+          ...actual,
+          expectedRevision: state.revision,
+        })
+      : state.stage.phase === "await-question"
+        ? { ok: true as const, state, events: [] }
+        : null;
+    if (!result || !result.ok) return;
+    let r = result;
     const events = [...r.events];
-    // Physical prompts are always available; no bank, asynchronous draw or persistence is required.
-    if (
-      r.state.stage.phase === "await-question" &&
-      r.state.source === "physical"
-    ) {
-      const pending = r.state;
-      const request =
-        pending.stage.phase === "await-question" ? pending.stage.request : null;
-      if (request) {
-        const supplied: Command =
-          request.kind === "regular"
-            ? {
-                type: "provide-question",
-                question: { source: "physical", category: request.category },
-              }
-            : {
-                type: "provide-card",
-                card: {
-                  source: "physical",
-                  id: pending.id + "-card-" + pending.revision,
-                },
-              };
+    let library = old.library;
+    // Supply and record the display in the same revision-checked transaction.
+    if (r.state.stage.phase === "await-question") {
+      const pending = r.state,
+        request = r.state.stage.request;
+      const reserved = reservedQuestions(old.games);
+      let supplied: Command | null = null;
+      const cardId = pending.id + "-card-" + pending.revision;
+      if (request.kind === "regular") {
+        const question =
+          pending.source === "physical"
+            ? { source: "physical" as const, category: request.category }
+            : drawQuestion(
+                library,
+                request.category,
+                pending.difficulty,
+                reserved,
+                randomSource,
+              );
+        if (question) supplied = { type: "provide-question", question };
+      } else {
+        const card =
+          pending.source === "physical"
+            ? { source: "physical" as const, id: cardId }
+            : drawCard(
+                library,
+                pending.difficulty,
+                reserved,
+                randomSource,
+                cardId,
+              );
+        if (card) supplied = { type: "provide-card", card };
+      }
+      if (supplied) {
         const response = transition(board, pending, {
           ...supplied,
           expectedRevision: pending.revision,
@@ -166,25 +196,45 @@ export function App({
         if (!response.ok) return;
         events.push(...response.events);
         r = response;
+        if (
+          supplied.type === "provide-question" &&
+          supplied.question.source === "digital"
+        )
+          library = recordUsage(library, supplied.question.id);
       }
+    }
+    if (
+      r.state.stage.phase === "final-await-reveal" &&
+      r.state.stage.card.source === "digital" &&
+      actual?.type === "choose-category"
+    ) {
+      const final = r.state.stage;
+      const q =
+        final.card.source === "digital"
+          ? final.card.questions.find((q) => q.category === final.category)
+          : undefined;
+      if (q) library = recordUsage(library, q.id);
     }
     const next = r.state;
     let notice = "";
-    if (command.type === "move" && next.stage.phase === "await-roll")
+    if (command?.type === "move" && next.stage.phase === "await-roll")
       notice = "Relance !";
     if (
-      command.type === "verdict" &&
+      command?.type === "verdict" &&
       state.stage.phase === "final-await-verdict" &&
       next.stage.phase === "await-roll"
     )
       notice = "Épreuve finale échouée";
-    update(withGame({ ...old, notice }, next, events));
+    update(withGame({ ...old, notice, library }, next, events));
   }
   const game = activeGame(session);
   const mandatory =
     game &&
     [
       "await-category",
+      "await-question",
+      "await-reveal",
+      "final-await-reveal",
       "await-verdict",
       "final-await-category",
       "final-await-verdict",
@@ -208,6 +258,15 @@ export function App({
           </div>
         </div>
         <nav aria-label="Outils">
+          <button
+            className="header-button"
+            onClick={() => {
+              setBankMessage("");
+              setOverlay("bank");
+            }}
+          >
+            Questions
+          </button>
           <button className="header-button" onClick={() => setOverlay("saves")}>
             Mes parties
           </button>
@@ -251,6 +310,18 @@ export function App({
             dispatch={dispatch}
             notice={session.notice}
             blocked={Boolean(overlay || saving || failure)}
+            onReport={(id, reason: ReportReason) =>
+              update({
+                ...current.current,
+                library: reportQuestion(current.current.library, id, reason),
+              })
+            }
+            reports={session.library.reports}
+            onRetry={() => dispatch(null)}
+            onBank={() => {
+              setBankMessage("");
+              setOverlay("bank");
+            }}
             onNew={() =>
               update({ ...current.current, activeGameId: null, notice: "" })
             }
@@ -267,6 +338,86 @@ export function App({
           </div>
         )}
       </main>
+      {overlay === "bank" && (
+        <Modal
+          title="Banque de questions"
+          onClose={() => {
+            setOverlay(null);
+            setConfirmReset(false);
+          }}
+        >
+          <p>
+            {questions(session.library).length} questions ·{" "}
+            {Object.keys(session.library.used).length} déjà posées ·{" "}
+            {session.library.reports.length} signalements
+          </p>
+          <label>
+            Importer une banque JSON
+            <input
+              type="file"
+              accept=".json,application/json"
+              disabled={saving || Boolean(failure)}
+              onChange={async (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                try {
+                  const value = JSON.parse(await file.text());
+                  const old = current.current;
+                  update({ ...old, library: importPack(old.library, value) });
+                  setBankMessage("Banque validée.");
+                } catch {
+                  setBankMessage(
+                    "Import refusé : format invalide ou conflit. Aucune donnée modifiée.",
+                  );
+                }
+              }}
+            />
+          </label>
+          <button
+            onClick={() => {
+              const url = URL.createObjectURL(
+                new Blob([JSON.stringify(session.library.reports, null, 2)], {
+                  type: "application/json",
+                }),
+              );
+              const a = document.createElement("a");
+              a.href = url;
+              a.download = "signalements-questions.json";
+              a.click();
+              setTimeout(() => URL.revokeObjectURL(url), 1000);
+            }}
+          >
+            Exporter les signalements
+          </button>
+          {confirmReset ? (
+            <div>
+              <p>
+                Effacer l’historique des tirages ? Les signalements et les
+                parties seront conservés.
+              </p>
+              <button
+                className="bad"
+                disabled={saving || Boolean(failure)}
+                onClick={() => {
+                  update({
+                    ...current.current,
+                    library: resetHistory(current.current.library),
+                  });
+                  setConfirmReset(false);
+                }}
+              >
+                Confirmer la réinitialisation
+              </button>
+              <button onClick={() => setConfirmReset(false)}>Annuler</button>
+            </div>
+          ) : (
+            <button onClick={() => setConfirmReset(true)}>
+              Réinitialiser l’historique
+            </button>
+          )}
+          {bankMessage && <p role="status">{bankMessage}</p>}
+        </Modal>
+      )}
       {overlay === "rules" && (
         <Modal title="Règles" onClose={() => setOverlay(null)}>
           <div className="rules">

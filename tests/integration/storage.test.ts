@@ -3,6 +3,13 @@ import { IDBFactory, IDBObjectStore } from "fake-indexeddb";
 import { IndexedWorkspaceRepository } from "../../src/storage/indexeddb";
 import { emptyWorkspace, withGame } from "../../src/storage/workspace";
 import { createGame } from "../../src/engine/game";
+import {
+  bundledPack,
+  emptyLibrary,
+  importPack,
+  reportQuestion,
+  recordUsage,
+} from "../../src/questions/bank";
 const game = createGame({
   id: "g",
   startedAt: 1,
@@ -63,4 +70,28 @@ it("rejects invalid replacement and keeps persisted data", async () => {
     await repo.commit(1, { ...candidate, revision: 2, activeGameId: "bad" }),
   ).toEqual({ ok: false, reason: "storage-error" });
   expect(await repo.load()).toEqual(candidate);
+});
+
+it("persists imported packs, usage and reports together with the rest of the workspace", async () => {
+  const repo = new IndexedWorkspaceRepository(new IDBFactory());
+  const q = {
+    ...bundledPack.questions[0]!,
+    id: "imported",
+    prompt: "Question importée de test ?",
+  };
+  const library = recordUsage(
+    reportQuestion(
+      importPack(emptyLibrary(), {
+        ...bundledPack,
+        id: "import-test",
+        questions: [q],
+      }),
+      q.id,
+      "ambiguity",
+    ),
+    q.id,
+  );
+  const next = { ...candidate, library };
+  expect(await repo.commit(0, next)).toEqual({ ok: true });
+  expect(await repo.load()).toEqual(next);
 });

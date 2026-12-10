@@ -2,7 +2,7 @@
 
 An independent French-language trivia board game for iPad, designed for offline local multiplayer. An original game identity is planned; this repository is not affiliated with Hasbro.
 
-**Status:** phase 5 (physical-card PWA prototype, durable local saves). No digital question bank yet. Test deployment and physical iPad acceptance are separate from automated checks.
+**Status:** phase 6 pilot (physical and digital question sources, 120 original French questions, durable local saves). Test deployment and physical iPad acceptance are separate from automated checks.
 
 ## Project reference
 
@@ -33,7 +33,7 @@ npm run test:e2e        # built preview, Chromium and iPad-profile WebKit
 
 On platforms with the browser system dependencies already installed, omit `--with-deps`. WebKit emulation does not replace physical iPad acceptance testing.
 
-The board and legal destinations are tested against an independently constructed directed-edge oracle for all 330 starting-position/die combinations. All behavior is developed test-first (RED/GREEN/REFACTOR). The engine, player and application coverage gates are 95% lines and branches per file. Complete classic/quick gameplay is simulated through pure transitions; all 64 final answer sequences, event projections, stale commands and snapshot round trips are tested. The French React interface is now covered by interaction tests and browser tests of complete physical-card games in both modes.
+The board and legal destinations are tested against an independently constructed directed-edge oracle for all 330 starting-position/die combinations. All behavior is developed test-first (RED/GREEN/REFACTOR). The engine, player and application coverage gates are 95% lines and branches per file. Complete classic/quick gameplay is simulated through pure transitions; all 64 final answer sequences, event projections, stale commands and snapshot round trips are tested. The French React interface is now covered by interaction tests and browser tests of complete physical-card games in both modes and digital question workflows.
 
 ## CI
 
@@ -50,3 +50,9 @@ IndexedDB saves locally after every accepted action; the application waits for t
 The service worker precaches the production build under its own URL scope. Secure HTTPS (or localhost) is required. A plain HTTP Wi-Fi preview can test gameplay and persistence, not offline installation. Updates wait for old clients to close or explicit installation on the setup/end screen. Backup schema version 1 is validated; unsupported versions are rejected rather than silently erased. Future formats will require explicit migration tests.
 
 Manual test deployment is not a stable release. No digital question bank is included.
+
+## Digital pilot
+
+Select **Banque numérique** at setup or switch sources between questions. Read the question aloud, reveal the answer, then validate it manually. The final uses one card with six reserved questions, of which three must be answered correctly. The **Questions** menu imports additional version-1 JSON packs (see the bundled example in `data/questions/pilot-fr.json`), exports reports and resets the question history without deleting games or reports. No network access is needed to play; documentary reference links are optional and require connectivity.
+
+The original pilot language is French: 20 questions per category, with 6 easy, 8 intermediate and 6 difficult. Source metadata accompanies each question. The difficulty labels are editorial estimates; user play-testing and independent editorial review are required before the 600-question stable release. Content redistribution license remains to be agreed.

@@ -76,7 +76,7 @@ describe("versioned workspace backup", () => {
     ).toThrow();
   });
   it.each([
-    { schemaVersion: 2 },
+    { schemaVersion: 3 },
     { revision: -1 },
     { activeGameId: "missing" },
     { preferences: { largeText: "yes" } },
@@ -94,7 +94,7 @@ describe("versioned workspace backup", () => {
     { activeIndex: 5 },
     { revision: -1 },
     { eventSequence: 99 },
-    { source: "digital" },
+    { source: "unsupported" },
     { stage: { phase: "unknown" } },
     { stage: { phase: "await-destination", die: 4, destinations: ["C"] } },
     { players: [{ ...created.state.players[0], position: "missing" }] },
@@ -171,4 +171,20 @@ it("validates every snapshot in a complete classic physical game, including fina
     phase: "game-over",
     outcome: "won",
   });
+});
+
+it("migrates existing version-one physical backups without losing games", () => {
+  const { library: _, ...old } = initial;
+  void _;
+  expect(validateWorkspace({ ...old, schemaVersion: 1 })).toEqual(initial);
+});
+it("round-trips a digital game", () => {
+  const digital = createGame({
+    ...created.state,
+    id: "digital",
+    source: "digital",
+    participants: [{ id: "a", name: "Alice", pawn: "one" }],
+  });
+  const w = withGame(emptyWorkspace(), digital.state, digital.events);
+  expect(parseBackup(encodeBackup(w))).toEqual(w);
 });

@@ -3,10 +3,13 @@ import { createGame } from "../engine/game";
 import type { GameState, GameEvent } from "../engine/game";
 import { legalDestinations } from "../engine/movement";
 import type { PlayerProfile } from "../players/profiles";
+import { emptyLibrary, validateLibrary } from "../questions/bank";
+import type { Library } from "../questions/bank";
 import { mergeEvents, projectStatistics } from "../players/statistics";
 
 export interface Workspace {
-  readonly schemaVersion: 1;
+  readonly schemaVersion: 2;
+  readonly library: Library;
   readonly revision: number;
   readonly activeGameId: string | null;
   readonly games: readonly GameState[];
@@ -16,7 +19,8 @@ export interface Workspace {
   readonly notice: string;
 }
 export const emptyWorkspace = (): Workspace => ({
-  schemaVersion: 1,
+  schemaVersion: 2,
+  library: emptyLibrary(),
   revision: 0,
   activeGameId: null,
   games: [],
@@ -58,11 +62,37 @@ const nonblank = (v: unknown): v is string =>
 const integer = (v: unknown): v is number =>
   typeof v === "number" && Number.isSafeInteger(v) && v >= 0;
 const unique = (v: readonly unknown[]) => new Set(v).size === v.length;
+function validSnapshot(
+  q: import("../engine/game").QuestionSnapshot,
+  g: GameState,
+): boolean {
+  return (
+    q &&
+    q.source === g.source &&
+    categories.includes(q.category) &&
+    (q.source === "physical" ||
+      (nonblank(q.id) &&
+        [1, 2, 3].includes(q.difficulty) &&
+        (g.difficulty === "mixed" || g.difficulty === q.difficulty) &&
+        nonblank(q.prompt) &&
+        nonblank(q.answer) &&
+        Array.isArray(q.variants) &&
+        q.variants.every(nonblank) &&
+        Array.isArray(q.references) &&
+        q.references.length > 0 &&
+        q.references.every((r) => nonblank(r) && r.startsWith("https://")) &&
+        (q.explanation === undefined || nonblank(q.explanation))))
+  );
+}
 export function validateWorkspace(value: unknown): Workspace {
   requireValid(value !== null && typeof value === "object");
-  const w = value as Workspace;
+  const raw = value as Workspace & { schemaVersion: number };
+  const legacy = (value as { schemaVersion: number }).schemaVersion === 1;
+  const w: Workspace = legacy
+    ? { ...raw, schemaVersion: 2, library: emptyLibrary() }
+    : raw;
   requireValid(
-    w.schemaVersion === 1 &&
+    w.schemaVersion === 2 &&
       integer(w.revision) &&
       Array.isArray(w.games) &&
       Array.isArray(w.events) &&
@@ -82,13 +112,14 @@ export function validateWorkspace(value: unknown): Workspace {
     unique(w.games.map((g) => g.id)) &&
       (w.activeGameId === null || w.games.some((g) => g.id === w.activeGameId)),
   );
+  validateLibrary(w.library);
   const events = mergeEvents(w.events);
   projectStatistics("validation-sentinel", events);
   requireValid(events.every((e) => w.games.some((g) => g.id === e.gameId)));
   for (const g of w.games as readonly GameState[]) {
     requireValid(
       g.schemaVersion === 1 &&
-        g.source === "physical" &&
+        (g.source === "physical" || (!legacy && g.source === "digital")) &&
         integer(g.revision) &&
         integer(g.eventSequence) &&
         integer(g.activeIndex) &&
@@ -167,20 +198,46 @@ export function validateWorkspace(value: unknown): Workspace {
       case "await-category":
         requireValid(p.position === "C" && p.quarters.length < 6);
         break;
+      case "await-question":
+        requireValid(
+          !legacy &&
+            g.source === "digital" &&
+            s.request &&
+            ((s.request.kind === "regular" &&
+              categories.includes(s.request.category) &&
+              typeof s.request.mastery === "boolean") ||
+              (s.request.kind === "final" &&
+                g.mode === "classic" &&
+                p.position === "C" &&
+                p.quarters.length === 6 &&
+                !p.finalBlocked)),
+        );
+        break;
+      case "await-reveal":
       case "await-verdict":
         requireValid(
-          s.question?.source === "physical" &&
+          s.question?.source === g.source &&
+            (s.phase !== "await-reveal" || g.source === "digital") &&
+            validSnapshot(s.question, g) &&
             categories.includes(s.question.category) &&
             typeof s.mastery === "boolean",
         );
         break;
       case "final-await-category":
+      case "final-await-reveal":
       case "final-await-verdict":
         requireValid(
           g.mode === "classic" &&
             p.position === "C" &&
             p.quarters.length === 6 &&
-            s.card?.source === "physical" &&
+            s.card?.source === g.source &&
+            (s.phase !== "final-await-reveal" || g.source === "digital") &&
+            (s.card.source === "physical" ||
+              (Array.isArray(s.card.questions) &&
+                s.card.questions.length === 6 &&
+                unique(s.card.questions.map((q) => q.category)) &&
+                unique(s.card.questions.map((q) => q.id)) &&
+                s.card.questions.every((q) => validSnapshot(q, g)))) &&
             g.finalCardIds.includes(s.card.id) &&
             s.results &&
             typeof s.results === "object" &&
@@ -191,7 +248,10 @@ export function validateWorkspace(value: unknown): Workspace {
             Object.values(s.results).filter(Boolean).length < 3 &&
             Object.values(s.results).filter((r) => !r).length < 4,
         );
-        if (s.phase === "final-await-verdict")
+        if (
+          s.phase === "final-await-verdict" ||
+          s.phase === "final-await-reveal"
+        )
           requireValid(
             categories.includes(s.category) && !(s.category in s.results),
           );

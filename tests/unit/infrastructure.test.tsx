@@ -8,6 +8,13 @@ import {
 } from "@testing-library/react";
 import { afterEach, expect, test } from "vitest";
 import { App } from "../../src/App";
+import { emptyWorkspace } from "../../src/storage/workspace";
+import {
+  emptyLibrary,
+  bundledPack,
+  reportQuestion,
+} from "../../src/questions/bank";
+import { createBoard } from "../../src/engine/board";
 
 afterEach(cleanup);
 const click = (name: string | RegExp) =>
@@ -358,4 +365,81 @@ test("a failed save cannot commit a roll twice and retry preserves the original 
   await waitFor(() => expect(screen.getByTestId("die").textContent).toBe("4"));
   expect(rolls).toBe(1);
   expect(attempts).toBe(2);
+});
+
+test("digital question reveals the answer only on demand and permits manual adjudication", () => {
+  renderGame([0, 0, 0, 0]);
+  select("Source des questions", "digital");
+  select("Difficulté", "1");
+  begin();
+  land("S(0,1)");
+  expect(screen.getByTestId("question-prompt")).toBeTruthy();
+  expect(screen.queryByTestId("question-answer")).toBeNull();
+  expect(screen.queryByRole("button", { name: "Bonne réponse" })).toBeNull();
+  click("Révéler la réponse");
+  expect(screen.getByTestId("question-answer")).toBeTruthy();
+  answer(true);
+  click("Passer aux cartes physiques");
+  expect(screen.getByText("Source · Cartes physiques")).toBeTruthy();
+});
+
+test("digital final locks the source and preserves an unused card while revealing three selected questions", () => {
+  renderGame();
+  begin();
+  for (let i = 0; i < 6; i++) {
+    land("R" + 6 * i);
+    answer(true);
+  }
+  click("Passer à la banque numérique");
+  land("C");
+  const prompt = screen.getByRole("dialog");
+  expect(prompt.textContent).toContain("six questions numériques");
+  expect(
+    within(prompt).queryByRole("button", {
+      name: "Passer aux cartes physiques",
+    }),
+  ).toBeNull();
+  for (const c of [
+    "Sports et loisirs",
+    "Arts et littérature",
+    "Sciences et nature",
+  ]) {
+    click(c);
+    expect(screen.queryByTestId("question-answer")).toBeNull();
+    click("Révéler la réponse");
+    answer(true);
+  }
+  expect(screen.getByRole("heading", { name: "Victoire !" })).toBeTruthy();
+  click("Questions");
+  expect(screen.getByRole("dialog").textContent).toContain("3 déjà posées");
+});
+
+test("an exhausted category explicitly offers the physical source, without changing difficulty", () => {
+  let library = emptyLibrary();
+  const board = createBoard();
+  const cell = board.vertices.find((v) => v.id === "S(0,1)")!;
+  if (cell.kind !== "ordinary" && cell.kind !== "mastery")
+    throw Error("fixture");
+  for (const q of bundledPack.questions.filter(
+    (q) => q.category === cell.category && q.difficulty === 1,
+  ))
+    library = reportQuestion(library, q.id, "difficulty");
+  render(
+    <App
+      randomSource={() => 0}
+      idSource={() => "game"}
+      initialWorkspace={{ ...emptyWorkspace(), library }}
+    />,
+  );
+  select("Source des questions", "digital");
+  select("Difficulté", "1");
+  begin();
+  land("S(0,1)");
+  expect(
+    screen.getByRole("heading", { name: "Question indisponible" }),
+  ).toBeTruthy();
+  click("Passer aux cartes physiques");
+  expect(screen.getByRole("dialog").textContent).toContain("Question physique");
+  answer(false);
+  expect(screen.getByText("Source · Cartes physiques")).toBeTruthy();
 });

@@ -143,3 +143,38 @@ test("restores a pending move, verdict and statistics with the network disabled"
   await page.getByRole("button", { name: "Reprendre" }).click();
   await expect(page.getByTestId("player-a0")).toContainText("1/6");
 });
+
+test("digital questions, reveal and reports are restored offline", async ({
+  page,
+  context,
+}) => {
+  await setup(page, [0, 0, 0, 0]);
+  await page
+    .getByRole("button", { name: "Passer à la banque numérique" })
+    .click();
+  await expect(
+    page.getByText("Prêt hors connexion", { exact: true }),
+  ).toBeVisible();
+  await context.setOffline(true);
+  await move(page, "S(0,1)");
+  const prompt = page.getByTestId("question-prompt");
+  await expect(prompt).toBeVisible();
+  const question = await prompt.textContent();
+  await expect(page.getByTestId("question-answer")).toHaveCount(0);
+  await page.reload();
+  await expect(prompt).toHaveText(question!);
+  await page.getByRole("button", { name: "Révéler la réponse" }).click();
+  await expect(page.getByTestId("question-answer")).toBeVisible();
+  await page.reload();
+  await expect(page.getByTestId("question-answer")).toBeVisible();
+  await page.getByText("Signaler cette question", { exact: true }).click();
+  await page.getByRole("button", { name: "Ambiguïté", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Ambiguïté · Signalée" }),
+  ).toBeDisabled();
+  await verdict(page, true);
+  await page.getByRole("button", { name: "Questions", exact: true }).click();
+  await expect(page.getByRole("dialog")).toContainText(
+    "1 déjà posées · 1 signalements",
+  );
+});

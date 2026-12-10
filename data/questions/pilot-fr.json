@@ -1,0 +1,2175 @@
+{
+  "schemaVersion": 1,
+  "id": "pilot-fr",
+  "version": 1,
+  "title": "Culture générale — banque pilote",
+  "language": "fr",
+  "license": "Contenu original, licence de redistribution à confirmer",
+  "provenance": "Rédaction originale à partir de faits publics ; aucune carte commerciale reproduite.",
+  "questions": [
+    {
+      "category": "geography",
+      "difficulty": 1,
+      "prompt": "Quelle est la capitale du Portugal ?",
+      "answer": "Lisbonne",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://countries.world/capitals/",
+          "title": "Countries.World — Capital cities"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-001"
+    },
+    {
+      "category": "geography",
+      "difficulty": 1,
+      "prompt": "Dans quelle ville siège le gouvernement fédéral canadien ?",
+      "answer": "Ottawa",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://countries.world/capitals/",
+          "title": "Countries.World — Capital cities"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-002"
+    },
+    {
+      "category": "geography",
+      "difficulty": 1,
+      "prompt": "Dans quel pays d’Asie se trouve le complexe monumental d’Angkor ?",
+      "answer": "Le Cambodge",
+      "variants": ["Cambodge"],
+      "references": [
+        {
+          "url": "https://whc.unesco.org/en/list/668",
+          "title": "UNESCO — Angkor"
+        }
+      ],
+      "tags": ["Asie", "patrimoine"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-003"
+    },
+    {
+      "category": "geography",
+      "difficulty": 1,
+      "prompt": "Dans quel pays d’Amérique du Sud visiterait-on le Machu Picchu ?",
+      "answer": "Le Pérou",
+      "variants": ["Pérou"],
+      "references": [
+        {
+          "url": "https://whc.unesco.org/en/list/274/",
+          "title": "UNESCO — Machu Picchu"
+        }
+      ],
+      "tags": ["Amérique", "patrimoine"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-004"
+    },
+    {
+      "category": "geography",
+      "difficulty": 1,
+      "prompt": "Quel océan borde à la fois la côte occidentale de l’Amérique et la côte orientale de l’Asie ?",
+      "answer": "L’océan Pacifique",
+      "variants": ["Pacifique"],
+      "references": [
+        {
+          "url": "https://theworldfactbook.org/country/world.html",
+          "title": "The World Factbook — World geography"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-005"
+    },
+    {
+      "category": "geography",
+      "difficulty": 3,
+      "prompt": "Quel immense lac salé est bordé notamment par l’Iran et le Kazakhstan ?",
+      "answer": "La mer Caspienne",
+      "variants": ["Caspienne"],
+      "references": [
+        {
+          "url": "https://theworldfactbook.org/country/world.html",
+          "title": "The World Factbook — World geography"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-006"
+    },
+    {
+      "category": "geography",
+      "difficulty": 2,
+      "prompt": "Quelle ville est la capitale de l’Australie ?",
+      "answer": "Canberra",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://countries.world/capitals/",
+          "title": "Countries.World — Capital cities"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-007"
+    },
+    {
+      "category": "geography",
+      "difficulty": 2,
+      "prompt": "Quelle est la capitale du Brésil ?",
+      "answer": "Brasília",
+      "variants": ["Brasilia"],
+      "references": [
+        {
+          "url": "https://countries.world/capitals/",
+          "title": "Countries.World — Capital cities"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-008"
+    },
+    {
+      "category": "geography",
+      "difficulty": 2,
+      "prompt": "Dans quel pays du Moyen-Orient se trouve la cité antique de Pétra ?",
+      "answer": "La Jordanie",
+      "variants": ["Jordanie"],
+      "references": [
+        {
+          "url": "https://whc.unesco.org/en/statesparties/jo/documents",
+          "title": "UNESCO — Jordanie"
+        }
+      ],
+      "tags": ["Asie", "patrimoine"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-009"
+    },
+    {
+      "category": "geography",
+      "difficulty": 2,
+      "prompt": "Quel grand lac d’Afrique de l’Est est partagé par le Kenya, la Tanzanie et l’Ouganda ?",
+      "answer": "Le lac Victoria",
+      "variants": ["Victoria"],
+      "references": [
+        {
+          "url": "https://theworldfactbook.org/country/world.html",
+          "title": "The World Factbook — World geography"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-010"
+    },
+    {
+      "category": "geography",
+      "difficulty": 2,
+      "prompt": "Dans quel pays se trouve le lac Baïkal ?",
+      "answer": "La Russie",
+      "variants": ["Russie"],
+      "references": [
+        {
+          "url": "https://theworldfactbook.org/country/world.html",
+          "title": "The World Factbook — World geography"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-011"
+    },
+    {
+      "category": "geography",
+      "difficulty": 2,
+      "prompt": "Quel fleuve traverse le Grand Canyon en Arizona ?",
+      "answer": "Le Colorado",
+      "variants": ["Colorado"],
+      "references": [
+        {
+          "url": "https://www.nps.gov/grca/planyourvisit/directions.htm",
+          "title": "National Park Service — Grand Canyon"
+        }
+      ],
+      "tags": ["Amérique", "fleuves"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-012"
+    },
+    {
+      "category": "geography",
+      "difficulty": 2,
+      "prompt": "Quelle chaîne de montagnes traverse le Pérou et abrite le Machu Picchu ?",
+      "answer": "Les Andes",
+      "variants": ["Cordillère des Andes", "Andes"],
+      "references": [
+        {
+          "url": "https://whc.unesco.org/en/list/274/",
+          "title": "UNESCO — Machu Picchu"
+        }
+      ],
+      "tags": ["relief", "Amérique"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-013"
+    },
+    {
+      "category": "geography",
+      "difficulty": 2,
+      "prompt": "Quel détroit relie l’océan Atlantique à la Méditerranée ?",
+      "answer": "Le détroit de Gibraltar",
+      "variants": ["Gibraltar"],
+      "references": [
+        {
+          "url": "https://www.ciesm.org/online/monographs/CSS-2/CSS_2_1_19.pdf#page=2",
+          "title": "CIESM — Straits and Channels"
+        }
+      ],
+      "tags": ["Europe", "Afrique"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-014"
+    },
+    {
+      "category": "geography",
+      "difficulty": 3,
+      "prompt": "Quelle est la capitale de la Mongolie ?",
+      "answer": "Oulan-Bator",
+      "variants": ["Ulaanbaatar", "Oulan Bator"],
+      "references": [
+        {
+          "url": "https://countries.world/capitals/",
+          "title": "Countries.World — Capital cities"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-015"
+    },
+    {
+      "category": "geography",
+      "difficulty": 1,
+      "prompt": "Quelle est la plus haute montagne d’Afrique ?",
+      "answer": "Le Kilimandjaro",
+      "variants": ["Kilimanjaro", "Kilimandjaro"],
+      "references": [
+        {
+          "url": "https://whc.unesco.org/en/list/403/",
+          "title": "UNESCO — Kilimanjaro"
+        }
+      ],
+      "tags": ["Afrique", "relief"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-016"
+    },
+    {
+      "category": "geography",
+      "difficulty": 3,
+      "prompt": "Quelle est la capitale du Bhoutan ?",
+      "answer": "Thimphou",
+      "variants": ["Thimphu"],
+      "references": [
+        {
+          "url": "https://countries.world/capitals/",
+          "title": "Countries.World — Capital cities"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-017"
+    },
+    {
+      "category": "geography",
+      "difficulty": 3,
+      "prompt": "Quelle capitale se trouve sur la rive du fleuve Congo face à Kinshasa ?",
+      "answer": "Brazzaville",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://countries.world/capitals/",
+          "title": "Countries.World — Capital cities"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-018"
+    },
+    {
+      "category": "geography",
+      "difficulty": 3,
+      "prompt": "Quel lac d’Afrique de l’Est est partagé notamment par le Burundi et la Zambie ?",
+      "answer": "Le lac Tanganyika",
+      "variants": ["Tanganyika"],
+      "references": [
+        {
+          "url": "https://theworldfactbook.org/country/world.html",
+          "title": "The World Factbook — World geography"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-019"
+    },
+    {
+      "category": "geography",
+      "difficulty": 3,
+      "prompt": "Au large de quel État australien s’étend la Grande Barrière de corail ?",
+      "answer": "Le Queensland",
+      "variants": ["Queensland"],
+      "references": [
+        {
+          "url": "https://whc.unesco.org/en/list/154",
+          "title": "UNESCO — Great Barrier Reef"
+        }
+      ],
+      "tags": ["Océanie"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-020"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 1,
+      "prompt": "Quel réalisateur américain a signé Pulp Fiction ?",
+      "answer": "Quentin Tarantino",
+      "variants": ["Tarantino"],
+      "references": [
+        {
+          "url": "https://www.festival-cannes.com/retrospective/1994/palmares/",
+          "title": "Festival de Cannes — Palmarès 1994"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-021"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 1,
+      "prompt": "Quel acteur joue James Bond dans le premier film de la série officielle, Dr No ?",
+      "answer": "Sean Connery",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://www.mgm.com/movies/dr-no",
+          "title": "MGM — Dr. No"
+        }
+      ],
+      "tags": ["cinéma", "Royaume-Uni"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-022"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 1,
+      "prompt": "Quel film sud-coréen remporte l’Oscar du meilleur film en 2020 ?",
+      "answer": "Parasite",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://www.oscars.org/oscars/ceremonies/2020",
+          "title": "Academy Awards — 2020"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-023"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 1,
+      "prompt": "Quel groupe suédois a chanté Waterloo à l’Eurovision en 1974 ?",
+      "answer": "ABBA",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://eurovision.tv/sites/default/files/uploads/2023-04/EUROVISION%202023%20MEDIA%20HANDBOOK_0.pdf#page=39",
+          "title": "Eurovision — liste officielle des vainqueurs"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-024"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 1,
+      "prompt": "Quelle chanteuse québécoise a remporté l’Eurovision pour la Suisse en 1988 ?",
+      "answer": "Céline Dion",
+      "variants": ["Celine Dion"],
+      "references": [
+        {
+          "url": "https://eurovision.tv/sites/default/files/uploads/2023-04/EUROVISION%202023%20MEDIA%20HANDBOOK_0.pdf#page=39",
+          "title": "Eurovision — liste officielle des vainqueurs"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-025"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 1,
+      "prompt": "Dans quelle ville anglaise le groupe des Beatles s’est-il formé ?",
+      "answer": "Liverpool",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://britishheritage.org/en/the-beatles",
+          "title": "British Heritage — The Beatles"
+        }
+      ],
+      "tags": ["musique"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-026"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 2,
+      "prompt": "Quel acteur a été récompensé en 2002 pour son rôle dans Training Day ?",
+      "answer": "Denzel Washington",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://www.oscars.org/oscars/ceremonies/2002",
+          "title": "Academy Awards — 2002"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-027"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 2,
+      "prompt": "Quel film de Ron Howard a remporté l’Oscar du meilleur film en 2002 ?",
+      "answer": "Un homme d’exception",
+      "variants": ["A Beautiful Mind"],
+      "references": [
+        {
+          "url": "https://www.oscars.org/oscars/ceremonies/2002",
+          "title": "Academy Awards — 2002"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-028"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 2,
+      "prompt": "Quelle actrice a obtenu l’Oscar du meilleur premier rôle féminin en 2002 pour Monster’s Ball ?",
+      "answer": "Halle Berry",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://www.oscars.org/oscars/ceremonies/2002",
+          "title": "Academy Awards — 2002"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-029"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 2,
+      "prompt": "Quel membre des Beatles était le batteur du quatuor classique ?",
+      "answer": "Ringo Starr",
+      "variants": ["Richard Starkey"],
+      "references": [
+        {
+          "url": "https://britishheritage.org/en/the-beatles",
+          "title": "British Heritage — The Beatles"
+        }
+      ],
+      "tags": ["musique"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-030"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 2,
+      "prompt": "Quel acteur et réalisateur français a obtenu un prix du scénario à Cannes en 1994 pour Grosse Fatigue ?",
+      "answer": "Michel Blanc",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://www.festival-cannes.com/retrospective/1994/palmares/",
+          "title": "Festival de Cannes — Palmarès 1994"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-031"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 2,
+      "prompt": "Quel long métrage de Patrice Chéreau sur les guerres de religion a reçu le prix du jury à Cannes en 1994 ?",
+      "answer": "La Reine Margot",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://www.festival-cannes.com/retrospective/1994/palmares/",
+          "title": "Festival de Cannes — Palmarès 1994"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-032"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 2,
+      "prompt": "Quelle chanteuse suisse a gagné le premier concours Eurovision en 1956 ?",
+      "answer": "Lys Assia",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://eurovision.tv/sites/default/files/uploads/2023-04/EUROVISION%202023%20MEDIA%20HANDBOOK_0.pdf#page=39",
+          "title": "Eurovision — liste officielle des vainqueurs"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-033"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 2,
+      "prompt": "Quelle actrice interprète Rachel Green dans la série Friends ?",
+      "answer": "Jennifer Aniston",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://www.worldradiohistory.com/Archive-All-BC/Broadcasting-Magazine/BC-1996/BC-1996-01-15.pdf#page=93",
+          "title": "Broadcasting & Cable — janvier 1996"
+        }
+      ],
+      "tags": ["télévision"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-034"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 3,
+      "prompt": "Quel acteur britannique a obtenu l’Oscar du meilleur second rôle en 2002 pour Iris ?",
+      "answer": "Jim Broadbent",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://www.oscars.org/oscars/ceremonies/2002",
+          "title": "Academy Awards — 2002"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-035"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 3,
+      "prompt": "Dans quelle île des Caraïbes se déroule principalement la mission de James Bond dans Dr No ?",
+      "answer": "La Jamaïque",
+      "variants": ["Jamaïque"],
+      "references": [
+        {
+          "url": "https://www.mgm.com/movies/dr-no",
+          "title": "MGM — Dr. No"
+        }
+      ],
+      "tags": ["cinéma"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-036"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 3,
+      "prompt": "Qui a réalisé le film Parasite, récompensé aux Oscars en 2020 ?",
+      "answer": "Bong Joon-ho",
+      "variants": ["Bong Joon Ho"],
+      "references": [
+        {
+          "url": "https://www.oscars.org/oscars/ceremonies/2020",
+          "title": "Academy Awards — 2020"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-037"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 3,
+      "prompt": "Quelle actrice a remporté l’Oscar du second rôle féminin en 2020 pour Marriage Story ?",
+      "answer": "Laura Dern",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://www.oscars.org/oscars/ceremonies/2020",
+          "title": "Academy Awards — 2020"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-038"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 3,
+      "prompt": "Quel cinéaste italien a reçu le prix de la mise en scène à Cannes en 1994 pour Journal intime ?",
+      "answer": "Nanni Moretti",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://www.festival-cannes.com/retrospective/1994/palmares/",
+          "title": "Festival de Cannes — Palmarès 1994"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-039"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 3,
+      "prompt": "Quel réalisateur chinois a remporté le Grand Prix ex æquo à Cannes en 1994 pour Vivre ! ?",
+      "answer": "Zhang Yimou",
+      "variants": ["Yimou Zhang"],
+      "references": [
+        {
+          "url": "https://www.festival-cannes.com/retrospective/1994/palmares/",
+          "title": "Festival de Cannes — Palmarès 1994"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-040"
+    },
+    {
+      "category": "history",
+      "difficulty": 1,
+      "prompt": "En quelle année la Bastille fut-elle prise par les révolutionnaires parisiens ?",
+      "answer": "1789",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://www.history.com/this-day-in-history/july-14/french-revolutionaries-storm-bastille",
+          "title": "HISTORY — Prise de la Bastille"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-041"
+    },
+    {
+      "category": "history",
+      "difficulty": 1,
+      "prompt": "Quel roi de France fut renversé pendant la Révolution française ?",
+      "answer": "Louis XVI",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://www.history.com/this-day-in-history/july-14/french-revolutionaries-storm-bastille",
+          "title": "HISTORY — Prise de la Bastille"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-042"
+    },
+    {
+      "category": "history",
+      "difficulty": 1,
+      "prompt": "En quelle année le mur de Berlin a-t-il été ouvert ?",
+      "answer": "1989",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://www.berlin.de/en/history/8482274-8619314-opening-and-fall-of-the-berlin-wall.en.html",
+          "title": "Ville de Berlin — Chute du Mur"
+        }
+      ],
+      "tags": ["Europe"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-043"
+    },
+    {
+      "category": "history",
+      "difficulty": 1,
+      "prompt": "De quel royaume les treize colonies américaines déclarèrent-elles leur indépendance en 1776 ?",
+      "answer": "La Grande-Bretagne",
+      "variants": [
+        "Grande-Bretagne",
+        "Grande Bretagne",
+        "Royaume de Grande-Bretagne"
+      ],
+      "references": [
+        {
+          "url": "https://visit.archives.gov/whats-on/founding-documents",
+          "title": "National Archives — Founding documents"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-044"
+    },
+    {
+      "category": "history",
+      "difficulty": 1,
+      "prompt": "En quelle année commence la Première Guerre mondiale ?",
+      "answer": "1914",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://www.cfr.org/education/learn/timelines/essential-events-between-1900-and-1945",
+          "title": "CFR Education — 1900–1945"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-045"
+    },
+    {
+      "category": "history",
+      "difficulty": 1,
+      "prompt": "En quelle année l’Organisation des Nations unies a-t-elle été créée ?",
+      "answer": "1945",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://research.un.org/en/unmembers/founders",
+          "title": "ONU — États fondateurs"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-046"
+    },
+    {
+      "category": "history",
+      "difficulty": 2,
+      "prompt": "Quel congrès réorganise l’Europe à la chute de Napoléon, à partir de 1814 ?",
+      "answer": "Le congrès de Vienne",
+      "variants": ["Congrès de Vienne"],
+      "references": [
+        {
+          "url": "https://www.cfr.org/education/learn/timelines/essential-events-1900",
+          "title": "CFR Education — avant 1900"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-047"
+    },
+    {
+      "category": "history",
+      "difficulty": 2,
+      "prompt": "Quel pays fut confronté à la Grande-Bretagne lors de la première guerre de l’opium ?",
+      "answer": "La Chine",
+      "variants": ["Chine"],
+      "references": [
+        {
+          "url": "https://www.cfr.org/education/learn/timelines/essential-events-1900",
+          "title": "CFR Education — avant 1900"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-048"
+    },
+    {
+      "category": "history",
+      "difficulty": 2,
+      "prompt": "Dans quelle colonie des Caraïbes Toussaint Louverture participa-t-il à l’insurrection de 1791 ?",
+      "answer": "Saint-Domingue",
+      "variants": ["Saint-Domingue", "Colonie française de Saint-Domingue"],
+      "references": [
+        {
+          "url": "https://www.cfr.org/education/learn/timelines/essential-events-1900",
+          "title": "CFR Education — avant 1900"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-049"
+    },
+    {
+      "category": "history",
+      "difficulty": 2,
+      "prompt": "Quel archiduc fut assassiné le 28 juin 1914 ?",
+      "answer": "François-Ferdinand d’Autriche",
+      "variants": ["Franz Ferdinand", "François-Ferdinand"],
+      "references": [
+        {
+          "url": "https://www.cfr.org/education/learn/timelines/essential-events-between-1900-and-1945",
+          "title": "CFR Education — 1900–1945"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-050"
+    },
+    {
+      "category": "history",
+      "difficulty": 2,
+      "prompt": "Quel canal, ouvert en 1914, relie les océans Atlantique et Pacifique ?",
+      "answer": "Le canal de Panama",
+      "variants": ["Panama"],
+      "references": [
+        {
+          "url": "https://www.cfr.org/education/learn/timelines/essential-events-between-1900-and-1945",
+          "title": "CFR Education — 1900–1945"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-051"
+    },
+    {
+      "category": "history",
+      "difficulty": 2,
+      "prompt": "Quel pays lança le cuirassé HMS Dreadnought en 1906 ?",
+      "answer": "Le Royaume-Uni",
+      "variants": ["Grande-Bretagne", "Angleterre"],
+      "references": [
+        {
+          "url": "https://www.cfr.org/education/learn/timelines/essential-events-between-1900-and-1945",
+          "title": "CFR Education — 1900–1945"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-052"
+    },
+    {
+      "category": "history",
+      "difficulty": 2,
+      "prompt": "Dans quelle ville des États-Unis la Charte des Nations unies fut-elle signée en juin 1945 ?",
+      "answer": "San Francisco",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://research.un.org/en/unmembers/founders",
+          "title": "ONU — États fondateurs"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-053"
+    },
+    {
+      "category": "history",
+      "difficulty": 2,
+      "prompt": "Quel sultan ottoman s’empara de Constantinople en 1453 ?",
+      "answer": "Mehmed II",
+      "variants": ["Mehmet II", "Mahomet II", "Mehmed le Conquérant"],
+      "references": [
+        {
+          "url": "https://www.vam.ac.uk/info/constantinople-to-istanbul-one-city-two-empires-large-print-guide",
+          "title": "Victoria and Albert Museum — Constantinople to Istanbul"
+        }
+      ],
+      "tags": ["Moyen Âge"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-054"
+    },
+    {
+      "category": "history",
+      "difficulty": 3,
+      "prompt": "Quelle bataille du 18 juin 1815 précipita la fin du Premier Empire français ?",
+      "answer": "Waterloo",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://www.napoleon.org/en/magazine/places/waterloo-2",
+          "title": "Fondation Napoléon — Waterloo"
+        }
+      ],
+      "tags": ["Europe"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-055"
+    },
+    {
+      "category": "history",
+      "difficulty": 3,
+      "prompt": "Quel roi d’Angleterre concéda la Magna Carta en 1215 ?",
+      "answer": "Jean sans Terre",
+      "variants": ["Jean", "John"],
+      "references": [
+        {
+          "url": "https://unesco.org.uk/our-network/memory-of-the-world/magna-carta",
+          "title": "UNESCO Royaume-Uni — Magna Carta"
+        }
+      ],
+      "tags": ["Moyen Âge"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-056"
+    },
+    {
+      "category": "history",
+      "difficulty": 3,
+      "prompt": "Quel était le nom du gouverneur de la Bastille le 14 juillet 1789 ?",
+      "answer": "Bernard-René Jourdan de Launay",
+      "variants": ["De Launay", "Bernard-René Jordan de Launay"],
+      "references": [
+        {
+          "url": "https://www.history.com/this-day-in-history/july-14/french-revolutionaries-storm-bastille",
+          "title": "HISTORY — Prise de la Bastille"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-057"
+    },
+    {
+      "category": "history",
+      "difficulty": 3,
+      "prompt": "Combien d’États sont considérés comme membres fondateurs de l’ONU en 1945 ?",
+      "answer": "51",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://research.un.org/en/unmembers/founders",
+          "title": "ONU — États fondateurs"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-058"
+    },
+    {
+      "category": "history",
+      "difficulty": 3,
+      "prompt": "Quel général prussien combattit l’armée de Napoléon à Waterloo aux côtés des forces de Wellington ?",
+      "answer": "Gebhard Leberecht von Blücher",
+      "variants": ["Blücher", "Von Blücher"],
+      "references": [
+        {
+          "url": "https://www.napoleon.org/en/magazine/places/waterloo-2",
+          "title": "Fondation Napoléon — Waterloo"
+        }
+      ],
+      "tags": ["Europe"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-059"
+    },
+    {
+      "category": "history",
+      "difficulty": 3,
+      "prompt": "Quels sont les trois types d’écriture présents sur la pierre de Rosette ?",
+      "answer": "Hiéroglyphes, démotique et grec ancien",
+      "variants": ["Hiéroglyphique, démotique, grec (ordre indifférent)"],
+      "references": [
+        {
+          "url": "https://www.britishmuseum.org/sites/default/files/2024-06/Museum_explorers_Ancient_Egypt.pdf#page=9",
+          "title": "British Museum — Ancient Egypt"
+        }
+      ],
+      "tags": ["Antiquité"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-060"
+    },
+    {
+      "category": "arts",
+      "difficulty": 1,
+      "prompt": "Quel peintre français est célèbre pour ses tableaux de nymphéas ?",
+      "answer": "Claude Monet",
+      "variants": ["Monet"],
+      "references": [
+        {
+          "url": "https://www.metmuseum.org/met-publications/the-annenberg-collection-masterpieces-of-impressionism-and-post-impressionism",
+          "title": "Metropolitan Museum — Annenberg Collection"
+        }
+      ],
+      "tags": ["arts"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-061"
+    },
+    {
+      "category": "arts",
+      "difficulty": 1,
+      "prompt": "Qui a écrit Le Petit Prince ?",
+      "answer": "Antoine de Saint-Exupéry",
+      "variants": ["Saint-Exupéry"],
+      "references": [
+        {
+          "url": "https://catalogue.bnf.fr/ark%3A/12148/cb354252765",
+          "title": "BnF — Le Petit Prince"
+        }
+      ],
+      "tags": ["littérature"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-062"
+    },
+    {
+      "category": "arts",
+      "difficulty": 1,
+      "prompt": "Qui a écrit le roman Les Misérables ?",
+      "answer": "Victor Hugo",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://catalogue.bnf.fr/ark%3A/12148/cb37214652r",
+          "title": "Bibliothèque nationale de France — Les Misérables"
+        }
+      ],
+      "tags": ["littérature"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-063"
+    },
+    {
+      "category": "arts",
+      "difficulty": 1,
+      "prompt": "Quel compositeur italien a composé Les Quatre Saisons ?",
+      "answer": "Antonio Vivaldi",
+      "variants": ["Vivaldi"],
+      "references": [
+        {
+          "url": "https://www.universalproductionmusic.com/it-it/discover/albums/1228/vivaldi-four-seasons",
+          "title": "Universal Production Music — Vivaldi"
+        }
+      ],
+      "tags": ["musique classique"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-064"
+    },
+    {
+      "category": "arts",
+      "difficulty": 1,
+      "prompt": "Quel mouvement artistique est associé à Monet, Degas et Pissarro ?",
+      "answer": "L’impressionnisme",
+      "variants": ["Impressionnisme"],
+      "references": [
+        {
+          "url": "https://www.metmuseum.org/it/essays/impressionism-art-and-modernity",
+          "title": "Metropolitan Museum — Impressionism: Art and Modernity"
+        }
+      ],
+      "tags": ["arts"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-065"
+    },
+    {
+      "category": "arts",
+      "difficulty": 1,
+      "prompt": "Qui est l’auteur de Don Quichotte ?",
+      "answer": "Miguel de Cervantes",
+      "variants": ["Cervantès", "Cervantes"],
+      "references": [
+        {
+          "url": "https://www.loc.gov/item/99002078/",
+          "title": "Library of Congress — Don Quixote"
+        }
+      ],
+      "tags": ["littérature"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-066"
+    },
+    {
+      "category": "arts",
+      "difficulty": 2,
+      "prompt": "Quel peintre espagnol a réalisé Guernica en 1937 ?",
+      "answer": "Pablo Picasso",
+      "variants": ["Picasso"],
+      "references": [
+        {
+          "url": "https://www.museoreinasofia.es/en/collections/artwork/guernica-0/",
+          "title": "Museo Reina Sofía — Guernica"
+        }
+      ],
+      "tags": ["peinture"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-067"
+    },
+    {
+      "category": "arts",
+      "difficulty": 2,
+      "prompt": "Quel compositeur français a créé l’opéra Carmen ?",
+      "answer": "Georges Bizet",
+      "variants": ["Bizet"],
+      "references": [
+        {
+          "url": "https://catalogue.bnf.fr/ark%3A/12148/cb12241834c",
+          "title": "Bibliothèque nationale de France — Carmen"
+        }
+      ],
+      "tags": ["musique classique"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-068"
+    },
+    {
+      "category": "arts",
+      "difficulty": 2,
+      "prompt": "Quel peintre néerlandais a peint La Jeune Fille à la perle ?",
+      "answer": "Johannes Vermeer",
+      "variants": ["Vermeer", "Jan Vermeer"],
+      "references": [
+        {
+          "url": "https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring",
+          "title": "Mauritshuis — Girl with a Pearl Earring"
+        }
+      ],
+      "tags": ["peinture"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-069"
+    },
+    {
+      "category": "arts",
+      "difficulty": 2,
+      "prompt": "De quel écrivain français Bizet et ses librettistes ont-ils adapté la nouvelle Carmen ?",
+      "answer": "Prosper Mérimée",
+      "variants": ["Mérimée"],
+      "references": [
+        {
+          "url": "https://catalogue.bnf.fr/ark%3A/12148/cb12241834c",
+          "title": "Bibliothèque nationale de France — Carmen"
+        }
+      ],
+      "tags": ["musique classique", "littérature"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-070"
+    },
+    {
+      "category": "arts",
+      "difficulty": 2,
+      "prompt": "Quel écrivain américain reçut le Nobel de littérature en 1954 ?",
+      "answer": "Ernest Hemingway",
+      "variants": ["Hemingway"],
+      "references": [
+        {
+          "url": "https://www.nobelprize.org/uploads/2021/10/Speakersmanuscript_Literature_2021_NobelPrize.pdf#page=1",
+          "title": "Fondation Nobel — Littérature 2021"
+        }
+      ],
+      "tags": ["arts"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-071"
+    },
+    {
+      "category": "arts",
+      "difficulty": 2,
+      "prompt": "Quelle autrice suédoise remporta le Nobel de littérature en 1909 ?",
+      "answer": "Selma Lagerlöf",
+      "variants": ["Selma Lagerlof"],
+      "references": [
+        {
+          "url": "https://www.nobelprize.org/uploads/2021/10/Speakersmanuscript_Literature_2021_NobelPrize.pdf#page=1",
+          "title": "Fondation Nobel — Littérature 2021"
+        }
+      ],
+      "tags": ["arts"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-072"
+    },
+    {
+      "category": "arts",
+      "difficulty": 2,
+      "prompt": "Qui a composé l’opéra La Flûte enchantée ?",
+      "answer": "Wolfgang Amadeus Mozart",
+      "variants": ["Mozart"],
+      "references": [
+        {
+          "url": "https://marionetten.at/en/shows/die-zauberfloete",
+          "title": "Salzburger Marionettentheater — The Magic Flute"
+        }
+      ],
+      "tags": ["musique"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-073"
+    },
+    {
+      "category": "arts",
+      "difficulty": 2,
+      "prompt": "Qui est l’auteur de L’Étranger, paru en 1942 ?",
+      "answer": "Albert Camus",
+      "variants": ["Camus"],
+      "references": [
+        {
+          "url": "https://nobelprizebooks.com/books/the-stranger-camus/",
+          "title": "Nobel Prize Books — The Stranger"
+        }
+      ],
+      "tags": ["littérature"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-074"
+    },
+    {
+      "category": "arts",
+      "difficulty": 3,
+      "prompt": "Quelle année vit la première exposition indépendante des impressionnistes à Paris ?",
+      "answer": "1874",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://www.metmuseum.org/it/essays/impressionism-art-and-modernity",
+          "title": "Metropolitan Museum — Impressionism: Art and Modernity"
+        }
+      ],
+      "tags": ["arts"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-075"
+    },
+    {
+      "category": "arts",
+      "difficulty": 3,
+      "prompt": "Quel critique français publia La Nouvelle Peinture en 1876 ?",
+      "answer": "Edmond Duranty",
+      "variants": ["Duranty"],
+      "references": [
+        {
+          "url": "https://www.metmuseum.org/it/essays/impressionism-art-and-modernity",
+          "title": "Metropolitan Museum — Impressionism: Art and Modernity"
+        }
+      ],
+      "tags": ["arts"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-076"
+    },
+    {
+      "category": "arts",
+      "difficulty": 3,
+      "prompt": "Quel écrivain né à Zanzibar reçut le prix Nobel de littérature en 2021 ?",
+      "answer": "Abdulrazak Gurnah",
+      "variants": ["Gurnah"],
+      "references": [
+        {
+          "url": "https://www.nobelprize.org/uploads/2021/10/Speakersmanuscript_Literature_2021_NobelPrize.pdf#page=1",
+          "title": "Fondation Nobel — Littérature 2021"
+        }
+      ],
+      "tags": ["arts"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-077"
+    },
+    {
+      "category": "arts",
+      "difficulty": 3,
+      "prompt": "Quel poète suédois se vit décerner le prix Nobel de littérature en 2011 ?",
+      "answer": "Tomas Tranströmer",
+      "variants": ["Tomas Transtromer"],
+      "references": [
+        {
+          "url": "https://www.nobelprize.org/uploads/2021/10/Speakersmanuscript_Literature_2021_NobelPrize.pdf#page=1",
+          "title": "Fondation Nobel — Littérature 2021"
+        }
+      ],
+      "tags": ["arts"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-078"
+    },
+    {
+      "category": "arts",
+      "difficulty": 3,
+      "prompt": "En combien d’actes est structuré l’opéra Carmen de Bizet ?",
+      "answer": "Quatre",
+      "variants": ["4"],
+      "references": [
+        {
+          "url": "https://catalogue.bnf.fr/ark%3A/12148/cb12241834c",
+          "title": "Bibliothèque nationale de France — Carmen"
+        }
+      ],
+      "tags": ["musique classique"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-079"
+    },
+    {
+      "category": "arts",
+      "difficulty": 3,
+      "prompt": "Quel écrivain autrichien reçut le Nobel de littérature au titre de l’année 2019 ?",
+      "answer": "Peter Handke",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://www.nobelprize.org/uploads/2019/10/SpeakersManuscript_LiteraturePrize_2019_NobelPrizeLessons.pdf#page=1",
+          "title": "Fondation Nobel — Littérature 2018 et 2019"
+        }
+      ],
+      "tags": ["arts"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-080"
+    },
+    {
+      "category": "science",
+      "difficulty": 1,
+      "prompt": "Quelle est la planète la plus volumineuse du système solaire ?",
+      "answer": "Jupiter",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://science.nasa.gov/solar-system/planet-sizes-and-locations-in-our-solar-system/",
+          "title": "NASA — Planètes du système solaire"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-081"
+    },
+    {
+      "category": "science",
+      "difficulty": 1,
+      "prompt": "Quelle planète du système solaire est la plus proche du Soleil ?",
+      "answer": "Mercure",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://science.nasa.gov/solar-system/planet-sizes-and-locations-in-our-solar-system/",
+          "title": "NASA — Planètes du système solaire"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-082"
+    },
+    {
+      "category": "science",
+      "difficulty": 1,
+      "prompt": "Quel est le plus grand animal actuellement vivant sur Terre ?",
+      "answer": "La baleine bleue",
+      "variants": ["Rorqual bleu", "Baleine bleue"],
+      "references": [
+        {
+          "url": "https://www.fisheries.noaa.gov/species/blue-whale?page=1",
+          "title": "NOAA Fisheries — Blue Whale"
+        }
+      ],
+      "tags": ["zoologie"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-083"
+    },
+    {
+      "category": "science",
+      "difficulty": 1,
+      "prompt": "Quel élément chimique a pour symbole O ?",
+      "answer": "L’oxygène",
+      "variants": ["Oxygène"],
+      "references": [
+        {
+          "url": "https://pubchem.ncbi.nlm.nih.gov/ptable/",
+          "title": "PubChem — Tableau périodique"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-084"
+    },
+    {
+      "category": "science",
+      "difficulty": 1,
+      "prompt": "Quel est le symbole chimique de l’or ?",
+      "answer": "Au",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://pubchem.ncbi.nlm.nih.gov/ptable/",
+          "title": "PubChem — Tableau périodique"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-085"
+    },
+    {
+      "category": "science",
+      "difficulty": 1,
+      "prompt": "Comment nomme-t-on le processus par lequel les végétaux utilisent la lumière pour produire de la matière organique ?",
+      "answer": "La photosynthèse",
+      "variants": ["Photosynthèse"],
+      "references": [
+        {
+          "url": "https://ssec.si.edu/structure-and-function",
+          "title": "Smithsonian — Structure and Function"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-086"
+    },
+    {
+      "category": "science",
+      "difficulty": 2,
+      "prompt": "Quelle planète vient immédiatement après Saturne si l’on s’éloigne du Soleil ?",
+      "answer": "Uranus",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://science.nasa.gov/solar-system/planet-sizes-and-locations-in-our-solar-system/",
+          "title": "NASA — Planètes du système solaire"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-087"
+    },
+    {
+      "category": "science",
+      "difficulty": 2,
+      "prompt": "Combien de cavités comporte le cœur humain ?",
+      "answer": "Quatre",
+      "variants": ["4"],
+      "references": [
+        {
+          "url": "https://www.nhlbi.nih.gov/health/heart/anatomy",
+          "title": "NIH — Anatomie du cœur"
+        }
+      ],
+      "tags": ["anatomie"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-088"
+    },
+    {
+      "category": "science",
+      "difficulty": 2,
+      "prompt": "Quel mammifère australien doté d’un bec caractéristique pond des œufs ?",
+      "answer": "L’ornithorynque",
+      "variants": ["Ornithorynque"],
+      "references": [
+        {
+          "url": "https://australian.museum/learn/animals/mammals/",
+          "title": "Australian Museum — Mammals"
+        }
+      ],
+      "tags": ["zoologie"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-089"
+    },
+    {
+      "category": "science",
+      "difficulty": 2,
+      "prompt": "Quel était le nom de la mission qui a permis aux premiers humains de se poser sur la Lune en 1969 ?",
+      "answer": "Apollo 11",
+      "variants": ["Apollo XI"],
+      "references": [
+        {
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11ov.html",
+          "title": "NASA — Apollo 11 Mission Overview"
+        }
+      ],
+      "tags": ["astronautique"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-090"
+    },
+    {
+      "category": "science",
+      "difficulty": 2,
+      "prompt": "Quel élément chimique possède le symbole Na ?",
+      "answer": "Le sodium",
+      "variants": ["Sodium"],
+      "references": [
+        {
+          "url": "https://pubchem.ncbi.nlm.nih.gov/ptable/",
+          "title": "PubChem — Tableau périodique"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-091"
+    },
+    {
+      "category": "science",
+      "difficulty": 2,
+      "prompt": "Quel nom donne-t-on au groupe des mammifères qui pondent des œufs ?",
+      "answer": "Les monotrèmes",
+      "variants": ["Monotrèmes"],
+      "references": [
+        {
+          "url": "https://australian.museum/learn/animals/mammals/",
+          "title": "Australian Museum — Mammals"
+        }
+      ],
+      "tags": ["zoologie"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-092"
+    },
+    {
+      "category": "science",
+      "difficulty": 2,
+      "prompt": "Quel élément chimique a pour symbole K ?",
+      "answer": "Le potassium",
+      "variants": ["Potassium"],
+      "references": [
+        {
+          "url": "https://pubchem.ncbi.nlm.nih.gov/ptable/",
+          "title": "PubChem — Tableau périodique"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-093"
+    },
+    {
+      "category": "science",
+      "difficulty": 2,
+      "prompt": "Quel élément a le numéro atomique 6 ?",
+      "answer": "Le carbone",
+      "variants": ["Carbone"],
+      "references": [
+        {
+          "url": "https://pubchem.ncbi.nlm.nih.gov/ptable/",
+          "title": "PubChem — Tableau périodique"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-094"
+    },
+    {
+      "category": "science",
+      "difficulty": 3,
+      "prompt": "Quel élément chimique est représenté par le symbole W ?",
+      "answer": "Le tungstène",
+      "variants": ["Tungstène", "Wolfram"],
+      "references": [
+        {
+          "url": "https://pubchem.ncbi.nlm.nih.gov/ptable/",
+          "title": "PubChem — Tableau périodique"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-095"
+    },
+    {
+      "category": "science",
+      "difficulty": 3,
+      "prompt": "Quel élément porte le numéro atomique 92 ?",
+      "answer": "L’uranium",
+      "variants": ["Uranium"],
+      "references": [
+        {
+          "url": "https://pubchem.ncbi.nlm.nih.gov/ptable/",
+          "title": "PubChem — Tableau périodique"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-096"
+    },
+    {
+      "category": "science",
+      "difficulty": 3,
+      "prompt": "Dans quelle mer lunaire le module Eagle s’est-il posé en juillet 1969 ?",
+      "answer": "La mer de la Tranquillité",
+      "variants": ["Mer de la Tranquillité", "Mare Tranquillitatis"],
+      "references": [
+        {
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11ov.html",
+          "title": "NASA — Apollo 11 Mission Overview"
+        }
+      ],
+      "tags": ["astronautique"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-097"
+    },
+    {
+      "category": "science",
+      "difficulty": 3,
+      "prompt": "Quel élément chimique a pour symbole Sb ?",
+      "answer": "L’antimoine",
+      "variants": ["Antimoine"],
+      "references": [
+        {
+          "url": "https://pubchem.ncbi.nlm.nih.gov/ptable/",
+          "title": "PubChem — Tableau périodique"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-098"
+    },
+    {
+      "category": "science",
+      "difficulty": 3,
+      "prompt": "Quel était le nom du module de commande d’Apollo 11 ?",
+      "answer": "Columbia",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11ov.html",
+          "title": "NASA — Apollo 11 Mission Overview"
+        }
+      ],
+      "tags": ["astronautique"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-099"
+    },
+    {
+      "category": "science",
+      "difficulty": 3,
+      "prompt": "Quel élément chimique est représenté par le symbole Ag ?",
+      "answer": "L’argent",
+      "variants": ["Argent"],
+      "references": [
+        {
+          "url": "https://pubchem.ncbi.nlm.nih.gov/ptable/",
+          "title": "PubChem — Tableau périodique"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-100"
+    },
+    {
+      "category": "sports",
+      "difficulty": 1,
+      "prompt": "Quelle ville grecque a accueilli les premiers Jeux olympiques modernes en 1896 ?",
+      "answer": "Athènes",
+      "variants": ["Athenes"],
+      "references": [
+        {
+          "url": "https://www.olympedia.org/editions/results",
+          "title": "Olympedia — Jeux olympiques"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-101"
+    },
+    {
+      "category": "sports",
+      "difficulty": 1,
+      "prompt": "Sur quelle surface se dispute le tournoi de tennis de Wimbledon ?",
+      "answer": "Le gazon",
+      "variants": ["Herbe", "Gazon"],
+      "references": [
+        {
+          "url": "https://www.world.tennis/en/tours/grand-slam-tournaments/",
+          "title": "ITF — Grand Slam tournaments"
+        }
+      ],
+      "tags": ["tennis"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-102"
+    },
+    {
+      "category": "sports",
+      "difficulty": 1,
+      "prompt": "Quel pays remporte sa première Coupe du monde masculine de football en 1998 ?",
+      "answer": "La France",
+      "variants": ["France"],
+      "references": [
+        {
+          "url": "https://www.fifa.com/en/tournaments/mens/worldcup/articles/world-cup-champions-1982-2026-italy-argentina-germany-brazil-france-spain",
+          "title": "FIFA — Champions du monde 1982–2026"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-103"
+    },
+    {
+      "category": "sports",
+      "difficulty": 1,
+      "prompt": "Sur quelle surface se déroule le tournoi de Roland-Garros ?",
+      "answer": "La terre battue",
+      "variants": ["Terre battue"],
+      "references": [
+        {
+          "url": "https://www.wtatennis.com/tournaments/903/-/1970",
+          "title": "WTA — Roland Garros"
+        }
+      ],
+      "tags": ["tennis"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-104"
+    },
+    {
+      "category": "sports",
+      "difficulty": 1,
+      "prompt": "De quelle couleur est le maillot du leader du classement général du Tour de France ?",
+      "answer": "Jaune",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://www.uci.org/article/tour-de-france-168490/52ltg1ATXwlq1dhWeLOjzo",
+          "title": "UCI — Tour de France"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-105"
+    },
+    {
+      "category": "sports",
+      "difficulty": 3,
+      "prompt": "Quelles sont les trois armes utilisées en escrime olympique ?",
+      "answer": "Le fleuret, l’épée et le sabre",
+      "variants": ["Fleuret, épée, sabre (ordre indifférent)"],
+      "references": [
+        {
+          "url": "https://www.olympics.com/ioc/news/differences-disciplines-fencing-foil-epee-sabre",
+          "title": "CIO — Disciplines de l’escrime"
+        }
+      ],
+      "tags": ["escrime"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-106"
+    },
+    {
+      "category": "sports",
+      "difficulty": 2,
+      "prompt": "Quel pays a remporté la première Coupe du monde masculine de football en 1930 ?",
+      "answer": "L’Uruguay",
+      "variants": ["Uruguay"],
+      "references": [
+        {
+          "url": "https://www.fifa.com/en/tournaments/mens/worldcup/articles/world-cup-champions-1930-1978-uruguay-italy-germany-brazil-england-argentina",
+          "title": "FIFA — Champions du monde 1930–1978"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-107"
+    },
+    {
+      "category": "sports",
+      "difficulty": 2,
+      "prompt": "Quelle équipe nationale est devenue la première à conserver le titre mondial masculin, en 1934 et 1938 ?",
+      "answer": "L’Italie",
+      "variants": ["Italie"],
+      "references": [
+        {
+          "url": "https://www.fifa.com/en/tournaments/mens/worldcup/articles/world-cup-champions-1930-1978-uruguay-italy-germany-brazil-england-argentina",
+          "title": "FIFA — Champions du monde 1930–1978"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-108"
+    },
+    {
+      "category": "sports",
+      "difficulty": 2,
+      "prompt": "Dans quel pays le Brésil a-t-il remporté sa première Coupe du monde masculine en 1958 ?",
+      "answer": "La Suède",
+      "variants": ["Suède"],
+      "references": [
+        {
+          "url": "https://www.fifa.com/en/tournaments/mens/worldcup/articles/world-cup-champions-1930-1978-uruguay-italy-germany-brazil-england-argentina",
+          "title": "FIFA — Champions du monde 1930–1978"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-109"
+    },
+    {
+      "category": "sports",
+      "difficulty": 2,
+      "prompt": "Quel pays a remporté la Coupe du monde de rugby à XV en 1995 ?",
+      "answer": "L’Afrique du Sud",
+      "variants": ["Afrique du Sud"],
+      "references": [
+        {
+          "url": "https://resources.world.rugby/worldrugby/document/2020/12/13/9cfbc576-15ed-41c6-9b9f-977ec7369dda/RWC-2023-Draw-Media-Guide-ENG.pdf#page=13",
+          "title": "World Rugby — Guide Coupe du monde"
+        }
+      ],
+      "tags": ["rugby"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-110"
+    },
+    {
+      "category": "sports",
+      "difficulty": 2,
+      "prompt": "Quelle ville suisse a accueilli les Jeux olympiques d’hiver de 1928 et 1948 ?",
+      "answer": "Saint-Moritz",
+      "variants": ["St. Moritz", "Sankt Moritz"],
+      "references": [
+        {
+          "url": "https://www.olympedia.org/editions/results",
+          "title": "Olympedia — Jeux olympiques"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-111"
+    },
+    {
+      "category": "sports",
+      "difficulty": 2,
+      "prompt": "Quel Suisse a remporté son huitième Wimbledon en simple messieurs en 2017 ?",
+      "answer": "Roger Federer",
+      "variants": ["Federer"],
+      "references": [
+        {
+          "url": "https://www.world.tennis/en/tours/grand-slam-tournaments/",
+          "title": "ITF — Grand Slam tournaments"
+        }
+      ],
+      "tags": ["tennis"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-112"
+    },
+    {
+      "category": "sports",
+      "difficulty": 2,
+      "prompt": "Quelle couleur distingue le maillot du classement par points au Tour de France ?",
+      "answer": "Vert",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://www.uci.org/article/tour-de-france-168490/52ltg1ATXwlq1dhWeLOjzo",
+          "title": "UCI — Tour de France"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-113"
+    },
+    {
+      "category": "sports",
+      "difficulty": 2,
+      "prompt": "Quel motif distingue le maillot du meilleur grimpeur au Tour de France ?",
+      "answer": "Des pois rouges",
+      "variants": ["Pois", "À pois rouges", "Pois rouges sur fond blanc"],
+      "references": [
+        {
+          "url": "https://www.uci.org/article/tour-de-france-168490/52ltg1ATXwlq1dhWeLOjzo",
+          "title": "UCI — Tour de France"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-114"
+    },
+    {
+      "category": "sports",
+      "difficulty": 3,
+      "prompt": "Où se sont déroulés les premiers Jeux olympiques d’hiver, en 1924 ?",
+      "answer": "Chamonix",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://www.olympedia.org/editions/results",
+          "title": "Olympedia — Jeux olympiques"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-115"
+    },
+    {
+      "category": "sports",
+      "difficulty": 3,
+      "prompt": "Quelle championne de tennis a remporté neuf titres en simple dames à Wimbledon ?",
+      "answer": "Martina Navratilova",
+      "variants": ["Martina Navrátilová", "Navratilova"],
+      "references": [
+        {
+          "url": "https://www.world.tennis/en/tours/grand-slam-tournaments/",
+          "title": "ITF — Grand Slam tournaments"
+        }
+      ],
+      "tags": ["tennis"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-116"
+    },
+    {
+      "category": "sports",
+      "difficulty": 1,
+      "prompt": "Combien de joueurs de chaque équipe sont simultanément sur le terrain en basketball selon les règles FIBA ?",
+      "answer": "Cinq",
+      "variants": ["5"],
+      "references": [
+        {
+          "url": "https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-rule-changes-v1-1-en.pdf?_hsmi=438875729#page=5",
+          "title": "FIBA — Règlement officiel"
+        }
+      ],
+      "tags": ["basketball"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-117"
+    },
+    {
+      "category": "sports",
+      "difficulty": 3,
+      "prompt": "En quelle année le stade Roland-Garros est-il devenu le lieu du tournoi français ?",
+      "answer": "1928",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://www.wtatennis.com/tournaments/903/-/1970",
+          "title": "WTA — Roland Garros"
+        }
+      ],
+      "tags": ["tennis"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-118"
+    },
+    {
+      "category": "sports",
+      "difficulty": 3,
+      "prompt": "Quelle est la distance officielle d’un marathon, au mètre près ?",
+      "answer": "42,195 km",
+      "variants": ["42 km 195 m", "42 195 mètres"],
+      "references": [
+        {
+          "url": "https://apnews.com/article/7c9c234ad14b534770cc0f8837d0d1d2",
+          "title": "Associated Press — Marathon de Paris"
+        }
+      ],
+      "tags": ["athlétisme"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-119"
+    },
+    {
+      "category": "sports",
+      "difficulty": 3,
+      "prompt": "Quel surnom donne-t-on traditionnellement au dernier du classement général du Tour de France ?",
+      "answer": "La lanterne rouge",
+      "variants": ["Lanterne rouge"],
+      "references": [
+        {
+          "url": "https://www.uci.org/article/tour-de-france-168490/52ltg1ATXwlq1dhWeLOjzo",
+          "title": "UCI — Tour de France"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-09",
+      "provenance": "Question originale rédigée à partir de faits documentés.",
+      "id": "pilot-fr-120"
+    }
+  ]
+}

@@ -1,8 +1,9 @@
 import { categories } from "../engine/board";
 import type { Board as BoardData, Category } from "../engine/board";
-import type { Command, GameState } from "../engine/game";
+import type { Command, GameState, DigitalQuestion } from "../engine/game";
 import { Board } from "../components/Board";
 import { categoryInfo, cellLabel, pawnColors } from "../components/categories";
+import type { Report, ReportReason } from "../questions/bank";
 import { Modal } from "../components/Modal";
 
 export function GameScreen({
@@ -11,6 +12,10 @@ export function GameScreen({
   dispatch,
   notice,
   blocked,
+  onReport,
+  reports,
+  onBank,
+  onRetry,
   onNew,
   onAbandon,
 }: {
@@ -19,6 +24,10 @@ export function GameScreen({
   dispatch: (command: Command) => void;
   notice: string;
   blocked: boolean;
+  onReport: (id: string, reason: ReportReason) => void;
+  reports: readonly Report[];
+  onBank: () => void;
+  onRetry: () => void;
   onNew: () => void;
   onAbandon: () => void;
 }) {
@@ -27,12 +36,16 @@ export function GameScreen({
   const legal = stage.phase === "await-destination" ? stage.destinations : [];
   const mandatory = [
     "await-category",
+    "await-question",
+    "await-reveal",
+    "final-await-reveal",
     "await-verdict",
     "final-await-category",
     "final-await-verdict",
   ].includes(stage.phase);
   const final =
     stage.phase === "final-await-category" ||
+    stage.phase === "final-await-reveal" ||
     stage.phase === "final-await-verdict";
   function categoryButtons(
     results?: Readonly<Partial<Record<Category, boolean>>>,
@@ -73,6 +86,89 @@ export function GameScreen({
           );
         })}
       </div>
+    );
+  }
+  function sourceSwitch() {
+    return (
+      <button
+        className="subtle"
+        disabled={blocked}
+        onClick={() =>
+          dispatch({
+            type: "switch-source",
+            source: state.source === "physical" ? "digital" : "physical",
+          })
+        }
+      >
+        {state.source === "physical"
+          ? "Passer à la banque numérique"
+          : "Passer aux cartes physiques"}
+      </button>
+    );
+  }
+  function digitalPrompt(q: DigitalQuestion, revealed: boolean) {
+    return (
+      <>
+        <p className="question-instruction" data-testid="question-prompt">
+          {q.prompt}
+        </p>
+        {!revealed ? (
+          <button
+            className="primary"
+            disabled={blocked}
+            onClick={() => dispatch({ type: "reveal" })}
+          >
+            Révéler la réponse
+          </button>
+        ) : (
+          <>
+            <div className="callout" data-testid="question-answer">
+              <strong>{q.answer}</strong>
+              {q.variants.length > 0 && (
+                <p>Variantes acceptées : {q.variants.join(", ")}</p>
+              )}
+              {q.explanation && <p>{q.explanation}</p>}
+            </div>
+            <details>
+              <summary>Sources documentaires</summary>
+              <ul>
+                {q.references.map((url) => (
+                  <li key={url}>
+                    <a href={url} target="_blank" rel="noreferrer">
+                      {url}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+            <details>
+              <summary>Signaler cette question</summary>
+              {(
+                [
+                  ["error", "Erreur"],
+                  ["ambiguity", "Ambiguïté"],
+                  ["difficulty", "Difficulté"],
+                ] as const
+              ).map(([reason, label]) => (
+                <button
+                  key={reason}
+                  disabled={
+                    blocked ||
+                    reports.some((r) => r.id === q.id && r.reason === reason)
+                  }
+                  onClick={() => onReport(q.id, reason)}
+                >
+                  {label}
+                  {reports.some((r) => r.id === q.id && r.reason === reason)
+                    ? " · Signalée"
+                    : ""}
+                </button>
+              ))}
+            </details>
+            {verdictButtons()}
+          </>
+        )}
+      </>
     );
   }
   function verdictButtons() {
@@ -192,6 +288,14 @@ export function GameScreen({
                     )}
                   </div>
                 </div>
+                <div className="source-pill">
+                  Source ·{" "}
+                  {state.source === "physical"
+                    ? "Cartes physiques"
+                    : "Banque numérique"}
+                </div>
+                {["await-roll", "await-destination"].includes(stage.phase) &&
+                  sourceSwitch()}
                 {stage.phase === "await-roll" && (
                   <button
                     className="primary roll-button"
@@ -308,18 +412,41 @@ export function GameScreen({
         <Modal title="Choisir une catégorie">
           <p>{active.name}, choisis librement un thème.</p>
           {categoryButtons()}
+          {sourceSwitch()}
         </Modal>
       )}
-      {stage.phase === "await-verdict" && (
-        <Modal title={categoryInfo[stage.question.category].label}>
-          <p className="eyebrow">{active.name} · Question physique</p>
-          {stage.mastery && <div className="callout">Gagner un quartier</div>}
-          <p className="question-instruction">
-            Lire la question de cette catégorie sur une carte physique, à voix
-            haute si un autre joueur est présent. Réponds oralement, puis valide
-            la réponse.
+      {stage.phase === "await-question" && !blocked && (
+        <Modal title="Question indisponible">
+          <p>
+            Aucune question numérique admissible pour cette catégorie et cette
+            difficulté. La difficulté ne sera pas modifiée.
           </p>
-          {verdictButtons()}
+          {sourceSwitch()}
+          <button onClick={onBank}>Importer une banque</button>
+          <button onClick={onRetry}>Réessayer le tirage</button>
+        </Modal>
+      )}
+      {(stage.phase === "await-reveal" || stage.phase === "await-verdict") && (
+        <Modal title={categoryInfo[stage.question.category].label}>
+          <p className="eyebrow">
+            {active.name} ·{" "}
+            {stage.question.source === "physical"
+              ? "Question physique"
+              : "Question numérique"}
+          </p>
+          {stage.mastery && <div className="callout">Gagner un quartier</div>}
+          {stage.question.source === "digital" ? (
+            digitalPrompt(stage.question, stage.phase === "await-verdict")
+          ) : (
+            <>
+              <p className="question-instruction">
+                Lire la question de cette catégorie sur une carte physique, à
+                voix haute si un autre joueur est présent. Réponds oralement,
+                puis valide la réponse.
+              </p>
+              {verdictButtons()}
+            </>
+          )}
         </Modal>
       )}
       {final && (
@@ -341,11 +468,18 @@ export function GameScreen({
             </span>
           </div>
           <p>
-            Utilisez la même carte physique pour les six catégories. Trois
-            bonnes réponses suffisent, dans n’importe quel ordre.
+            {stage.card.source === "physical"
+              ? "Utilisez la même carte physique pour les six catégories."
+              : "Les six questions numériques ont été réservées sur une seule carte."}{" "}
+            Trois bonnes réponses suffisent, dans n’importe quel ordre.
           </p>
           {stage.phase === "final-await-category" ? (
             categoryButtons(stage.results)
+          ) : stage.card.source === "digital" ? (
+            digitalPrompt(
+              stage.card.questions.find((q) => q.category === stage.category)!,
+              stage.phase === "final-await-verdict",
+            )
           ) : (
             <>
               <p className="question-instruction">

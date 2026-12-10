@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { GameDifficulty, Mode, Participant } from "../engine/game";
+import type { GameDifficulty, Mode, Participant, Source } from "../engine/game";
 import type { PlayerProfile } from "../players/profiles";
 import { createProfile } from "../players/profiles";
 import { pawnColors } from "../components/categories";
@@ -10,6 +10,7 @@ export type SetupResult = {
   newProfiles: readonly PlayerProfile[];
   mode: Mode;
   difficulty: GameDifficulty;
+  source: Source;
 };
 type SetupProps = {
   profiles: readonly PlayerProfile[];
@@ -42,6 +43,7 @@ export function Setup({
   ]);
   const [mode, setMode] = useState<Mode>("classic");
   const [difficulty, setDifficulty] = useState<GameDifficulty>("mixed");
+  const [source, setSource] = useState<Source>("physical");
   const [order, setOrder] = useState("manual");
   const [error, setError] = useState("");
   function update(index: number, patch: Partial<SetupSlot>) {
@@ -90,7 +92,7 @@ export function Setup({
         ...(profileId ? { profileId } : {}),
       };
     });
-    onStart({ participants, newProfiles, mode, difficulty });
+    onStart({ participants, newProfiles, mode, difficulty, source });
   }
   return (
     <section className="setup">
@@ -99,10 +101,10 @@ export function Setup({
         <h2>À vous de jouer.</h2>
         <p>Plusieurs générations, six univers, un seul plateau.</p>
         <div className="prototype-note">
-          <strong>Cartes physiques</strong>
+          <strong>Questions hors connexion</strong>
           <p>
-            Les parties et profils sont sauvegardés sur cet appareil. Utilisez
-            vos cartes physiques ; la banque numérique arrivera plus tard.
+            Les parties et profils sont sauvegardés sur cet appareil. Jouez avec
+            vos cartes ou avec la banque numérique hors connexion.
           </p>
         </div>
       </div>
@@ -176,6 +178,16 @@ export function Setup({
             </select>
           </label>
         </div>
+        <label>
+          Source des questions
+          <select
+            value={source}
+            onChange={(e) => setSource(e.target.value as Source)}
+          >
+            <option value="digital">Banque numérique</option>
+            <option value="physical">Cartes physiques</option>
+          </select>
+        </label>
         <p className="muted small">
           La difficulté ne modifie pas les questions des cartes physiques.
         </p>
@@ -250,7 +262,10 @@ export function Setup({
             {error}
           </p>
         )}
-        <div className="source-pill">Source · Cartes physiques</div>
+        <div className="source-pill">
+          Source ·{" "}
+          {source === "physical" ? "Cartes physiques" : "Banque numérique"}
+        </div>
         <button type="submit" className="primary start-button">
           Commencer la partie <span aria-hidden="true">→</span>
         </button>
