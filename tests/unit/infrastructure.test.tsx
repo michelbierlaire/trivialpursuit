@@ -6,7 +6,7 @@ import {
   screen,
   within,
 } from "@testing-library/react";
-import { afterEach, expect, test } from "vitest";
+import { afterEach, expect, test, vi } from "vitest";
 import { App } from "../../src/App";
 import { emptyWorkspace } from "../../src/storage/workspace";
 import {
@@ -16,7 +16,10 @@ import {
 } from "../../src/questions/bank";
 import { createBoard } from "../../src/engine/board";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 const click = (name: string | RegExp) =>
   fireEvent.click(screen.getByRole("button", { name }));
 const select = (name: string, value: string) =>
@@ -406,6 +409,82 @@ test("a failed save cannot commit a roll twice and retry preserves the original 
   expect(attempts).toBe(2);
 });
 
+const frenchVoice = { lang: "fr-FR", localService: true };
+
+function mockSpeech(voices: (typeof frenchVoice)[] = [frenchVoice]) {
+  const speech = Object.assign(new EventTarget(), {
+    getVoices: vi.fn(() => voices),
+    speak: vi.fn(),
+    cancel: vi.fn(),
+  });
+  vi.stubGlobal("speechSynthesis", speech);
+  vi.stubGlobal(
+    "SpeechSynthesisUtterance",
+    class {
+      constructor(readonly text: string) {}
+    },
+  );
+  return speech;
+}
+
+test("reads only the question with a local French voice and stops on request or reveal", () => {
+  const speech = mockSpeech();
+  renderGame([0]);
+  select("Source des questions", "digital");
+  begin();
+  land("S(0,1)");
+
+  expect(speech.speak).not.toHaveBeenCalled();
+  click("Écouter la question");
+  expect(speech.speak).toHaveBeenCalledExactlyOnceWith(
+    expect.objectContaining({
+      text: screen.getByTestId("question-prompt").textContent,
+      lang: "fr-FR",
+      voice: frenchVoice,
+    }),
+  );
+  expect(screen.queryByTestId("question-answer")).toBeNull();
+  click("Arrêter la lecture");
+  expect(speech.cancel).toHaveBeenCalledTimes(1);
+
+  click("Écouter la question");
+  click("Révéler la réponse");
+  expect(speech.cancel).toHaveBeenCalledTimes(2);
+});
+
+test("offers installation help and tests a French voice after it becomes available", () => {
+  const speech = mockSpeech([
+    { lang: "fr-FR", localService: false },
+    { lang: "en-GB", localService: true },
+  ]);
+  renderGame([0]);
+  select("Source des questions", "digital");
+  begin();
+  land("S(0,1)");
+
+  expect(
+    screen.queryByRole("button", { name: "Écouter la question" }),
+  ).toBeNull();
+  click("Configurer une voix française hors connexion");
+  expect(screen.getByRole("link", { name: /^iPad/ })).toBeTruthy();
+  expect(screen.getByRole("link", { name: /^Mac/ })).toBeTruthy();
+  click("Tester la voix");
+  expect(
+    within(screen.getByRole("dialog")).getByRole("status").textContent,
+  ).toMatch(/aucune voix française locale/i);
+  expect(speech.speak).not.toHaveBeenCalled();
+
+  speech.getVoices.mockReturnValue([frenchVoice]);
+  click("Tester la voix");
+  expect(speech.speak).toHaveBeenCalledExactlyOnceWith(
+    expect.objectContaining({
+      voice: frenchVoice,
+      text: expect.stringMatching(/français/),
+    }),
+  );
+  expect(screen.queryByTestId("question-answer")).toBeNull();
+});
+
 test("digital question reveals the answer only on demand and permits manual adjudication", () => {
   renderGame([0, 0, 0, 0]);
   select("Source des questions", "digital");
@@ -423,6 +502,7 @@ test("digital question reveals the answer only on demand and permits manual adju
 });
 
 test("digital final locks the source and preserves an unused card while revealing three selected questions", () => {
+  const speech = mockSpeech();
   renderGame();
   begin();
   for (let i = 0; i < 6; i++) {
@@ -446,6 +526,12 @@ test("digital final locks the source and preserves an unused card while revealin
   ]) {
     click(c);
     expect(screen.queryByTestId("question-answer")).toBeNull();
+    click("Écouter la question");
+    expect(speech.speak).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        text: screen.getByTestId("question-prompt").textContent,
+      }),
+    );
     click("Révéler la réponse");
     answer(true);
   }

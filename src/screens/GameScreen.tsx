@@ -5,6 +5,7 @@ import { Board } from "../components/Board";
 import { categoryInfo, cellLabel, pawnColors } from "../components/categories";
 import type { Report, ReportReason } from "../questions/bank";
 import { Modal } from "../components/Modal";
+import { QuestionSpeech } from "../components/QuestionSpeech";
 
 export function GameScreen({
   state,
@@ -112,6 +113,9 @@ export function GameScreen({
         <p className="question-instruction" data-testid="question-prompt">
           {q.prompt}
         </p>
+        {!revealed && (
+          <QuestionSpeech key={q.id} prompt={q.prompt} disabled={blocked} />
+        )}
         {!revealed ? (
           <button
             className="primary"
