@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import boardV2 from "../../data/boards/board-v2.json";
 import {
   createBoard,
   buildBoardFromLayout,
@@ -176,8 +177,28 @@ describe("board layout files", () => {
     })),
   };
 
-  it("reconstructs the original 73-space layout, including order and coordinates", () => {
-    expect(buildBoardFromLayout(layout)).toEqual(createBoard(2));
+  it("uses the configured category order on the ring and spokes", () => {
+    const vertices = new Map(createBoard(2).vertices.map((v) => [v.id, v]));
+    boardV2.sectors.forEach(({ station, arc, branche }, i) => {
+      expect(vertices.get(`R${7 * i}`)).toMatchObject({
+        kind: "mastery",
+        category: station,
+      });
+      arc.forEach((cell, j) => {
+        const vertex = vertices.get(`R${7 * i + j + 1}`);
+        if (cell === "reroll") {
+          expect(vertex?.kind).toBe("reroll");
+        } else {
+          expect(vertex).toMatchObject({ kind: "ordinary", category: cell });
+        }
+      });
+      branche.forEach((category, j) => {
+        expect(vertices.get(`S(${i},${j + 1})`)).toMatchObject({
+          kind: "ordinary",
+          category,
+        });
+      });
+    });
   });
 
   it("reads the category order from the file", () => {

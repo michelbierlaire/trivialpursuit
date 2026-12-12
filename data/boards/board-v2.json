@@ -5,58 +5,58 @@
       "arc": [
         "entertainment",
         "reroll",
-	"history",
+        "history",
         "arts",
         "reroll",
-        "science",
+        "science"
       ],
       "branche": ["arts", "sports", "history", "science", "entertainment"]
     },
     {
       "station": "sports",
-      "arc": ["science", "reroll", "entertainment", "geography", "reroll", "arts"],
-      "branche": ["history", "arts", "science", "sports", "geography"]
-    },
-    {
-      "station": "entertainment",
-      "arc": [
-        "history",
-        "reroll",
-        "science",
-        "sports",
-        "reroll",
-        "entertainment"
-      ],
-      "branche": ["science", "sports", "geography", "entertainment", "history"]
-    },
-    {
-      "station": "history",
-      "arc": ["arts", "reroll", "sports", "geography", "reroll", "history"],
-      "branche": ["sports", "geography", "entertainment", "history", "arts"]
-    },
-    {
-      "station": "arts",
       "arc": [
         "science",
         "reroll",
-        "geography",
         "entertainment",
+        "geography",
         "reroll",
         "arts"
       ],
-      "branche": ["geography", "entertainment", "history", "arts", "science"]
+      "branche": ["geography", "history", "entertainment", "arts", "science"]
+    },
+    {
+      "station": "history",
+      "arc": ["arts", "reroll", "science", "sports", "reroll", "geography"],
+      "branche": ["sports", "entertainment", "science", "geography", "arts"]
+    },
+    {
+      "station": "entertainment",
+      "arc": ["geography", "reroll", "arts", "history", "reroll", "sports"],
+      "branche": ["history", "science", "arts", "sports", "geography"]
     },
     {
       "station": "science",
       "arc": [
         "sports",
         "reroll",
+        "geography",
         "entertainment",
+        "reroll",
+        "history"
+      ],
+      "branche": ["entertainment", "arts", "geography", "history", "sports"]
+    },
+    {
+      "station": "arts",
+      "arc": [
         "history",
         "reroll",
-        "science"
+        "sports",
+        "science",
+        "reroll",
+        "entertainment"
       ],
-      "branche": ["entertainment", "history", "arts", "science", "sports"]
-    },
+      "branche": ["science", "geography", "sports", "entertainment", "history"]
+    }
   ]
 }
