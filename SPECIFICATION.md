@@ -73,7 +73,7 @@ Autres précisions proposées : un tour commence par un lancer et peut comprendr
 - **FINAL-001** — Mode rapide : victoire immédiate après acquisition du sixième quartier.
 - **FINAL-002** — Mode classique : après avoir obtenu les six quartiers, il faut atteindre exactement le centre.
 - **FINAL-003** — Une seule carte finale comprend six questions, une par catégorie. Ordre quelconque, une seule tentative par question.
-- **FINAL-004** — Trois bonnes réponses suffisent pour gagner ; l'épreuve s'arrête immédiatement au troisième succès ou à la quatrième erreur.
+- **FINAL-004** — L'épreuve se termine après les six réponses. Au moins trois bonnes réponses sont nécessaires pour gagner.
 - **FINAL-005** — Après échec, les six quartiers sont conservés, le tour se termine et le joueur doit quitter le centre puis y revenir avec un déplacement admissible pour une nouvelle tentative avec une nouvelle carte.
 - **FINAL-006** — Source numérique : les six questions sont constituées en une carte au début de l'épreuve. Source physique : les six questions de la même carte réelle. La source reste fixe pour cette épreuve.
 

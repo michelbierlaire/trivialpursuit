@@ -414,8 +414,8 @@ export function transition(
     if (stage.phase === "final-await-verdict") {
       const results = { ...stage.results, [category]: correct };
       const values = Object.values(results);
-      if (values.filter((v) => v).length === 3) return win();
-      if (values.filter((v) => !v).length === 4)
+      if (values.length === categories.length) {
+        if (values.filter(Boolean).length >= 3) return win();
         return accepted(
           {
             players: replace({ ...updated, finalBlocked: true }),
@@ -424,6 +424,7 @@ export function transition(
           },
           [event],
         );
+      }
       return accepted(
         {
           players: replace(updated),

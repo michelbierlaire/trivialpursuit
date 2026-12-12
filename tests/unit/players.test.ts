@@ -39,6 +39,8 @@ it("projects predetermined counts, final answers, source, difficulty and game hi
     ["arts", true],
     ["science", true],
     ["history", true],
+    ["geography", false],
+    ["entertainment", true],
   ] as const) {
     const r = finalAnswer(s, cat, correct);
     s = r.state;
@@ -57,17 +59,17 @@ it("projects predetermined counts, final answers, source, difficulty and game hi
     gamesWon: 1,
     gamesCompleted: 1,
     gamesAbandoned: 1,
-    total: { correct: 9, incorrect: 2, rate: 9 / 11 },
+    total: { correct: 10, incorrect: 3, rate: 10 / 13 },
     byCategory: {
       arts: { correct: 2, incorrect: 1, rate: 2 / 3 },
       sports: { correct: 1, incorrect: 1, rate: 0.5 },
     },
     byDifficulty: {
       1: { correct: 0, incorrect: 0, rate: null },
-      2: { correct: 9, incorrect: 1, rate: 0.9 },
+      2: { correct: 10, incorrect: 2, rate: 10 / 12 },
     },
     bySource: {
-      digital: { correct: 9, incorrect: 1, rate: 0.9 },
+      digital: { correct: 10, incorrect: 2, rate: 10 / 12 },
       physical: { correct: 0, incorrect: 1, rate: 0 },
     },
   });
@@ -80,7 +82,7 @@ it("projects predetermined counts, final answers, source, difficulty and game hi
       h.answers.incorrect,
     ]),
   ).toEqual([
-    ["game-1", 100, "won", 9, 1],
+    ["game-1", 100, "won", 10, 2],
     ["game-2", 200, "abandoned", 0, 1],
   ]);
   expect(projectStatistics("unknown", events)).toMatchObject({

@@ -201,7 +201,14 @@ it("validates every snapshot in a complete classic physical game, including fina
   }
   apply({ type: "roll", die: 4 });
   apply({ type: "move", destination: "C" });
-  for (const category of ["history", "arts", "science"] as const) {
+  for (const category of [
+    "history",
+    "arts",
+    "science",
+    "sports",
+    "geography",
+    "entertainment",
+  ] as const) {
     apply({ type: "choose-category", category });
     apply({ type: "verdict", correct: true });
   }

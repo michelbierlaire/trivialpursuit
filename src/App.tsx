@@ -10,7 +10,7 @@ import {
 } from "./questions/bank";
 import type { ReportReason } from "./questions/bank";
 import { useRef, useState } from "react";
-import { boardForVersion } from "./engine/board";
+import { boardForVersion, categories } from "./engine/board";
 import { createGame, transition } from "./engine/game";
 import type { Command } from "./engine/game";
 import { rollDie } from "./engine/random";
@@ -31,6 +31,7 @@ import type { SetupResult } from "./screens/Setup";
 import { GameScreen } from "./screens/GameScreen";
 import { Statistics } from "./screens/Statistics";
 import { Modal } from "./components/Modal";
+import { useTurnAnnouncement } from "./components/useTurnAnnouncement";
 import "./styles/game.css";
 
 const randomWord = () => crypto.getRandomValues(new Uint32Array(1))[0]!;
@@ -57,6 +58,7 @@ export function App({
 } = {}) {
   const [session, setSession] = useState(initialWorkspace);
   const current = useRef(session);
+  const [muted, setMuted] = useState(false);
   const [overlay, setOverlay] = useState<Overlay>(null);
   const [saving, setSaving] = useState(false);
   const [failure, setFailure] = useState<{
@@ -223,12 +225,21 @@ export function App({
     if (
       command?.type === "verdict" &&
       state.stage.phase === "final-await-verdict" &&
-      next.stage.phase === "await-roll"
-    )
-      notice = "Épreuve finale échouée";
+      (next.stage.phase === "await-roll" || next.stage.phase === "game-over")
+    ) {
+      const correct =
+        Object.values(state.stage.results).filter(Boolean).length +
+        Number(command.correct);
+      const score = `${correct} bonne${correct > 1 ? "s" : ""} réponse${correct > 1 ? "s" : ""} sur ${categories.length}.`;
+      notice =
+        next.stage.phase === "await-roll"
+          ? `Épreuve finale échouée. ${score}`
+          : score;
+    }
     update(withGame({ ...old, notice, library }, next, events));
   }
   const game = activeGame(session);
+  useTurnAnnouncement(game, muted);
   const mandatory =
     game &&
     [
@@ -240,6 +251,16 @@ export function App({
       "final-await-category",
       "final-await-verdict",
     ].includes(game.stage.phase);
+  const silenceControl = (
+    <button
+      className="subtle"
+      aria-pressed={muted}
+      onClick={() => setMuted((value) => !value)}
+    >
+      Mode silencieux{" "}
+      <span aria-hidden="true">· {muted ? "Activé" : "Désactivé"}</span>
+    </button>
+  );
   return (
     <div
       className="app-shell"
@@ -259,6 +280,7 @@ export function App({
           </div>
         </div>
         <nav aria-label="Outils">
+          {!mandatory && silenceControl}
           <button
             className="header-button"
             onClick={() => {
@@ -310,6 +332,8 @@ export function App({
             board={boardForVersion(game.boardVersion)}
             dispatch={dispatch}
             notice={session.notice}
+            muted={muted}
+            silenceControl={silenceControl}
             blocked={Boolean(overlay || saving || failure)}
             onReport={(id, reason: ReportReason) =>
               update({
@@ -444,9 +468,9 @@ export function App({
             </p>
             <p>
               <strong>Mode classique :</strong> reviens au centre avec les six
-              quartiers et donne trois bonnes réponses sur les six questions de
-              la même carte, dans n'importe quel ordre. Quatre erreurs font
-              perdre l'épreuve ; il faut quitter le centre puis y revenir.
+              quartiers et réponds aux six questions de la même carte, dans
+              n'importe quel ordre. Il faut au moins trois bonnes réponses pour
+              gagner. En cas d'échec, quitte le centre puis reviens-y.
             </p>
             <p>
               Les réponses se valident manuellement, sans annulation. Plusieurs

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { categories } from "../engine/board";
 import type { Board as BoardData, Category } from "../engine/board";
 import type { Command, GameState, DigitalQuestion } from "../engine/game";
@@ -12,6 +13,8 @@ export function GameScreen({
   board,
   dispatch,
   notice,
+  muted,
+  silenceControl,
   blocked,
   onReport,
   reports,
@@ -24,6 +27,8 @@ export function GameScreen({
   board: BoardData;
   dispatch: (command: Command) => void;
   notice: string;
+  muted: boolean;
+  silenceControl: ReactNode;
   blocked: boolean;
   onReport: (id: string, reason: ReportReason) => void;
   reports: readonly Report[];
@@ -54,19 +59,14 @@ export function GameScreen({
     return (
       <div className="category-buttons">
         {categories.map((c) => {
-          const verdict = results?.[c];
+          const answered = results?.[c] !== undefined;
           return (
             <button
               key={c}
               aria-label={
-                categoryInfo[c].label +
-                (verdict === undefined
-                  ? ""
-                  : verdict
-                    ? " — Réussie"
-                    : " — Échouée")
+                categoryInfo[c].label + (answered ? " — Répondue" : "")
               }
-              disabled={blocked || verdict !== undefined}
+              disabled={blocked || answered}
               onClick={() => dispatch({ type: "choose-category", category: c })}
             >
               <span
@@ -80,9 +80,7 @@ export function GameScreen({
                 {categoryInfo[c].symbol}
               </span>
               {categoryInfo[c].label}
-              {verdict !== undefined && (
-                <span> — {verdict ? "Réussie" : "Échouée"}</span>
-              )}
+              {answered && <span> — Répondue</span>}
             </button>
           );
         })}
@@ -113,7 +111,7 @@ export function GameScreen({
         <p className="question-instruction" data-testid="question-prompt">
           {q.prompt}
         </p>
-        {!revealed && (
+        {!revealed && !muted && (
           <QuestionSpeech key={q.id} prompt={q.prompt} disabled={blocked} />
         )}
         {!revealed ? (
@@ -251,6 +249,7 @@ export function GameScreen({
                     remporte la partie.
                   </p>
                 )}
+                {stage.outcome === "won" && notice && <p>{notice}</p>}
                 <button className="primary" onClick={onNew}>
                   Nouvelle partie
                 </button>
@@ -422,6 +421,7 @@ export function GameScreen({
       </div>
       {stage.phase === "await-category" && (
         <Modal title="Choisir une catégorie">
+          {silenceControl}
           <p>{active.name}, choisis librement un thème.</p>
           {categoryButtons()}
           {sourceSwitch()}
@@ -429,6 +429,7 @@ export function GameScreen({
       )}
       {stage.phase === "await-question" && !blocked && (
         <Modal title="Question indisponible">
+          {silenceControl}
           <p>
             Aucune question numérique admissible pour cette catégorie et cette
             difficulté. La difficulté ne sera pas modifiée.
@@ -440,6 +441,7 @@ export function GameScreen({
       )}
       {(stage.phase === "await-reveal" || stage.phase === "await-verdict") && (
         <Modal title={categoryInfo[stage.question.category].label}>
+          {silenceControl}
           <p className="eyebrow">
             {active.name} ·{" "}
             {stage.question.source === "physical"
@@ -469,21 +471,20 @@ export function GameScreen({
               : categoryInfo[stage.category].label
           }
         >
+          {silenceControl}
           <p className="eyebrow">{active.name} · Épreuve finale</p>
           <div className="final-score">
             <strong>
-              {Object.values(stage.results).filter(Boolean).length}/3 bonnes
-              réponses
+              {Object.keys(stage.results).length}/{categories.length} questions
+              répondues
             </strong>
-            <span>
-              {Object.values(stage.results).filter((v) => !v).length}/4 erreurs
-            </span>
           </div>
           <p>
             {stage.card.source === "physical"
               ? "Utilisez la même carte physique pour les six catégories."
               : "Les six questions numériques ont été réservées sur une seule carte."}{" "}
-            Trois bonnes réponses suffisent, dans n’importe quel ordre.
+            Réponds aux six questions dans l’ordre de ton choix. Il faut au
+            moins trois bonnes réponses pour gagner.
           </p>
           {stage.phase === "final-await-category" ? (
             categoryButtons(stage.results)

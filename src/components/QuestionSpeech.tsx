@@ -1,10 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-function localFrenchVoice(speech: SpeechSynthesis | undefined) {
-  return speech
-    ?.getVoices()
-    .find((voice) => voice.localService && /^fr(?:-|$)/i.test(voice.lang));
-}
+import { localFrenchVoice } from "./speech";
 
 export function QuestionSpeech({
   prompt,
@@ -48,7 +44,7 @@ export function QuestionSpeech({
     setVoice(selectedVoice);
     if (!selectedVoice) {
       setHelp(true);
-      setMessage("Aucune voix française locale détectée.");
+      setMessage("Aucune voix française féminine compatible détectée.");
       return;
     }
     const next = new SpeechSynthesisUtterance(text);
@@ -97,7 +93,8 @@ export function QuestionSpeech({
         <div className="small">
           <p>
             Connecte l’appareil à Internet, puis télécharge une voix française
-            dans les réglages d’accessibilité. Reviens ici pour tester la voix.
+            féminine, par exemple Amélie, dans les réglages d’accessibilité.
+            Reviens ici pour tester la voix.
           </p>
           <ul>
             <li>

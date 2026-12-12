@@ -248,8 +248,7 @@ export function validateWorkspace(value: unknown): Workspace {
               ([c, r]) =>
                 categories.some((x) => x === c) && typeof r === "boolean",
             ) &&
-            Object.values(s.results).filter(Boolean).length < 3 &&
-            Object.values(s.results).filter((r) => !r).length < 4,
+            Object.keys(s.results).length < categories.length,
         );
         if (
           s.phase === "final-await-verdict" ||

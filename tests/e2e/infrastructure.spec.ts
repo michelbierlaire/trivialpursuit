@@ -92,6 +92,8 @@ test("complete classic game on a real browser with a physical final card", async
     ["Histoire", false],
     ["Sciences et nature", true],
     ["Arts et littérature", true],
+    ["Géographie", false],
+    ["Divertissement", false],
   ] as const) {
     await dialog.getByRole("button", { name: cat, exact: true }).click();
     await verdict(page, correct);

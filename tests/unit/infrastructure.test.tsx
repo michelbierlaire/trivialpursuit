@@ -204,7 +204,7 @@ test("complete classic game with final-card categories in an arbitrary order", (
   expect(
     (
       screen.getByRole("button", {
-        name: /Sports et loisirs — Réussie/,
+        name: /Sports et loisirs — Répondue/,
       }) as HTMLButtonElement
     ).disabled,
   ).toBe(true);
@@ -213,7 +213,7 @@ test("complete classic game with final-card categories in an arbitrary order", (
   expect(
     (
       screen.getByRole("button", {
-        name: /Histoire — Échouée/,
+        name: /Histoire — Répondue/,
       }) as HTMLButtonElement
     ).disabled,
   ).toBe(true);
@@ -221,6 +221,15 @@ test("complete classic game with final-card categories in an arbitrary order", (
   answer(true);
   click("Arts et littérature");
   answer(true);
+  expect(screen.getByRole("dialog").textContent).toContain(
+    "4/6 questions répondues",
+  );
+  expect(screen.queryByRole("heading", { name: "Victoire !" })).toBeNull();
+  click("Géographie");
+  answer(true);
+  click("Divertissement");
+  answer(false);
+  expect(screen.getByText("4 bonnes réponses sur 6.")).toBeTruthy();
   expect(screen.getByRole("heading", { name: "Victoire !" })).toBeTruthy();
   expect(screen.getByText(/Joueur 1 remporte la partie/)).toBeTruthy();
   expect(screen.queryByRole("button", { name: /Lancer le dé/ })).toBeNull();
@@ -244,6 +253,17 @@ test("failed final ends turn, retains six quarters and displays leave-center res
     click(category);
     answer(false);
   }
+  expect(screen.getByRole("dialog").textContent).toContain(
+    "4/6 questions répondues",
+  );
+  expect(screen.getByTestId("active-player").textContent).toContain("Joueur 1");
+  click("Géographie");
+  answer(true);
+  click("Divertissement");
+  answer(true);
+  expect(
+    screen.getByText(/Épreuve finale échouée.*2 bonnes réponses sur 6/),
+  ).toBeTruthy();
   expect(screen.getByTestId("active-player").textContent).toContain("Joueur 2");
   expect(screen.getByTestId("player-a0").textContent).toContain("6/6");
   expect(screen.getByText(/doit quitter le centre/i)).toBeTruthy();
@@ -409,7 +429,7 @@ test("a failed save cannot commit a roll twice and retry preserves the original 
   expect(attempts).toBe(2);
 });
 
-const frenchVoice = { lang: "fr-FR", localService: true };
+const frenchVoice = { name: "Amélie", lang: "fr-FR", localService: true };
 
 function mockSpeech(voices: (typeof frenchVoice)[] = [frenchVoice]) {
   const speech = Object.assign(new EventTarget(), {
@@ -427,6 +447,58 @@ function mockSpeech(voices: (typeof frenchVoice)[] = [frenchVoice]) {
   return speech;
 }
 
+test("announces a new player in a French feminine voice and silences later turns on demand", () => {
+  const speech = mockSpeech([{ ...frenchVoice, name: "Thomas" }, frenchVoice]);
+  renderGame([0, 0]);
+  expect(
+    screen
+      .getByRole("button", { name: "Mode silencieux" })
+      .getAttribute("aria-pressed"),
+  ).toBe("false");
+  change("Nom du joueur 1", "Alice");
+  change("Nom du joueur 2", "Bob");
+  begin();
+  expect(speech.speak).toHaveBeenCalledExactlyOnceWith(
+    expect.objectContaining({
+      text: "À toi de jouer, Alice !",
+      voice: frenchVoice,
+    }),
+  );
+  land("S(0,1)");
+  expect(speech.speak).toHaveBeenCalledTimes(1);
+  answer(false);
+  expect(speech.speak).toHaveBeenLastCalledWith(
+    expect.objectContaining({
+      text: "À toi de jouer, Bob !",
+      voice: frenchVoice,
+    }),
+  );
+  click("Mode silencieux");
+  expect(speech.cancel).toHaveBeenCalled();
+  land("S(0,1)");
+  answer(false);
+  expect(speech.speak).toHaveBeenCalledTimes(2);
+});
+
+test("silencing an open digital question stops its reading", () => {
+  const speech = mockSpeech();
+  renderGame([0]);
+  select("Source des questions", "digital");
+  begin();
+  land("S(0,1)");
+  click("Écouter la question");
+  const dialog = within(screen.getByRole("dialog"));
+  fireEvent.click(dialog.getByRole("button", { name: "Mode silencieux" }));
+  expect(speech.cancel).toHaveBeenCalled();
+  expect(
+    dialog.queryByRole("button", { name: "Écouter la question" }),
+  ).toBeNull();
+  fireEvent.click(dialog.getByRole("button", { name: "Mode silencieux" }));
+  expect(
+    dialog.getByRole("button", { name: "Écouter la question" }),
+  ).toBeTruthy();
+});
+
 test("reads only the question with a local French voice and stops on request or reveal", () => {
   const speech = mockSpeech();
   renderGame([0]);
@@ -434,7 +506,8 @@ test("reads only the question with a local French voice and stops on request or 
   begin();
   land("S(0,1)");
 
-  expect(speech.speak).not.toHaveBeenCalled();
+  expect(speech.speak).toHaveBeenCalledTimes(1);
+  speech.speak.mockClear();
   click("Écouter la question");
   expect(speech.speak).toHaveBeenCalledExactlyOnceWith(
     expect.objectContaining({
@@ -454,8 +527,9 @@ test("reads only the question with a local French voice and stops on request or 
 
 test("offers installation help and tests a French voice after it becomes available", () => {
   const speech = mockSpeech([
-    { lang: "fr-FR", localService: false },
-    { lang: "en-GB", localService: true },
+    { ...frenchVoice, localService: false },
+    { ...frenchVoice, lang: "en-GB" },
+    { ...frenchVoice, name: "Thomas" },
   ]);
   renderGame([0]);
   select("Source des questions", "digital");
@@ -471,7 +545,7 @@ test("offers installation help and tests a French voice after it becomes availab
   click("Tester la voix");
   expect(
     within(screen.getByRole("dialog")).getByRole("status").textContent,
-  ).toMatch(/aucune voix française locale/i);
+  ).toMatch(/aucune voix française féminine/i);
   expect(speech.speak).not.toHaveBeenCalled();
 
   speech.getVoices.mockReturnValue([frenchVoice]);
@@ -501,7 +575,7 @@ test("digital question reveals the answer only on demand and permits manual adju
   expect(screen.getByText("Source · Cartes physiques")).toBeTruthy();
 });
 
-test("digital final locks the source and preserves an unused card while revealing three selected questions", () => {
+test("digital final locks the source and preserves an unused card while revealing all six questions", () => {
   const speech = mockSpeech();
   renderGame();
   begin();
@@ -523,6 +597,9 @@ test("digital final locks the source and preserves an unused card while revealin
     "Sports et loisirs",
     "Arts et littérature",
     "Sciences et nature",
+    "Histoire",
+    "Géographie",
+    "Divertissement",
   ]) {
     click(c);
     expect(screen.queryByTestId("question-answer")).toBeNull();
@@ -537,7 +614,7 @@ test("digital final locks the source and preserves an unused card while revealin
   }
   expect(screen.getByRole("heading", { name: "Victoire !" })).toBeTruthy();
   click("Questions");
-  expect(screen.getByRole("dialog").textContent).toContain("3 déjà posées");
+  expect(screen.getByRole("dialog").textContent).toContain("6 déjà posées");
 });
 
 test("an exhausted category explicitly offers the physical source, without changing difficulty", () => {

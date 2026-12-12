@@ -419,7 +419,7 @@ describe("Rejections and source switching (RULE-006, Q-001)", () => {
   });
 });
 describe("Classic final card (FINAL-002–006)", () => {
-  it("all 64 answer sequences, any order, stop at third correct or fourth incorrect", () => {
+  it("all 64 answer sequences are decided after the sixth verdict", () => {
     const start = apply(enterFinal().state, {
       type: "provide-card",
       card: card(),
@@ -433,17 +433,13 @@ describe("Classic final card (FINAL-002–006)", () => {
       "entertainment",
     ] as const;
     for (let mask = 0; mask < 64; mask++) {
-      let s = start,
-        correct = 0,
-        incorrect = 0,
-        attempts = 0;
+      let s = start;
+      let correct = 0;
       for (let i = 0; i < 6; i++) {
         const outcome = Boolean(mask & (1 << i));
         if (outcome) correct++;
-        else incorrect++;
         const r = finalAnswer(s, order[i]!, outcome);
         s = r.state;
-        attempts++;
         expect(r.events[0]).toMatchObject({
           type: "answer",
           category: order[i],
@@ -451,8 +447,10 @@ describe("Classic final card (FINAL-002–006)", () => {
           final: true,
           source: "physical",
         });
-        if (correct === 3 || incorrect === 4) break;
-        expect(s.stage.phase).toBe("final-await-category");
+        if (i < 5) {
+          expect(s.stage.phase).toBe("final-await-category");
+          expect(r.events).toHaveLength(1);
+        }
       }
       expect(s.players[0]?.quarters).toEqual(categories);
       expect(
@@ -460,8 +458,8 @@ describe("Classic final card (FINAL-002–006)", () => {
           (sum, c) => sum + c.correct + c.incorrect,
           0,
         ),
-      ).toBe(6 + attempts);
-      if (correct === 3) {
+      ).toBe(12);
+      if (correct >= 3) {
         expect(s.stage).toEqual({
           phase: "game-over",
           outcome: "won",
@@ -479,7 +477,7 @@ describe("Classic final card (FINAL-002–006)", () => {
       type: "provide-card",
       card: card(),
     }).state;
-    for (const c of categories.slice(0, 4)) s = finalAnswer(s, c, false).state;
+    for (const c of categories) s = finalAnswer(s, c, false).state;
     expect(s.players[0]?.position).toBe("C");
     expect(s.players[0]?.finalBlocked).toBe(true);
     s = answer(move(s, 1, "S(0,1)"), false).state; // Bob
@@ -563,7 +561,7 @@ it("rejects reused card attempt ID and permits a new card after a failed final",
     type: "provide-card",
     card: card(),
   }).state;
-  for (const c of categories.slice(0, 4)) s = finalAnswer(s, c, false).state;
+  for (const c of categories) s = finalAnswer(s, c, false).state;
   s = answer(move(s, 1, "S(0,1)"), false).state;
   s = answer(move(s, 1, "S(0,1)"), true).state;
   s = move(s, 1, "C");

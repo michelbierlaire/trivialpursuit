@@ -22,7 +22,7 @@ export const categoryInfo: Readonly<
   arts: {
     label: "Arts et littérature",
     symbol: "A",
-    color: "#855944",
+    color: "#704990",
     ink: "#fff",
   },
   science: {

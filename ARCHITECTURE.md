@@ -91,7 +91,7 @@ For every behavior: derive acceptance tests from requirements; write tests first
 | UI | React Testing Library plus Playwright: semantic actions, accessibility and visual states. |
 | E2E | Playwright Chromium/WebKit: complete games, storage restoration, offline cache and update scenarios. Real iPad manual acceptance is distinct. |
 
-Exhaustively verify every (vertex,die) pair (55×6 = 330) against an independent walk oracle, all 64 length-six binary final sequences with early stopping, category uniqueness/order and failure restrictions. Include invalid transitions and duplicate commands. Compare expected results derived from the specification, not implementation.
+Exhaustively verify every (vertex,die) pair (55×6 = 330) against an independent walk oracle, all 64 length-six binary final sequences with the result decided after the sixth answer, category uniqueness/order and failure restrictions. Include invalid transitions and duplicate commands. Compare expected results derived from the specification, not implementation.
 
 ### Initial test specification (approved 2026-12-09)
 
