@@ -129,6 +129,7 @@ describe("versioned workspace backup", () => {
   });
   it.each([
     { schemaVersion: 2 },
+    { boardVersion: 99 },
     { activeIndex: 5 },
     { revision: -1 },
     { eventSequence: 99 },

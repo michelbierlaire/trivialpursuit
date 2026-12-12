@@ -2,7 +2,7 @@
 
 An independent French-language trivia board game for iPad, designed for offline local multiplayer. An original game identity is planned; this repository is not affiliated with Hasbro.
 
-**Status:** phase 6 pilot (physical and digital question sources, 120 original French questions, durable local saves). Test deployment and physical iPad acceptance are separate from automated checks.
+**Status:** phase 6 pilot (physical and digital question sources, 480 original French questions, durable local saves). Test deployment and physical iPad acceptance are separate from automated checks.
 
 ## Project reference
 
@@ -51,8 +51,16 @@ The service worker precaches the production build under its own URL scope. Secur
 
 The Pages deployment is a test build and includes the digital question pilot.
 
+## Disposition du plateau
+
+Le fichier `data/boards/board-v2.json` décrit le plateau de 73 cases. Les six secteurs se lisent dans le sens horaire en partant de la station du haut. Dans chaque secteur, `station` donne la catégorie du triangle, `arc` énumère les cases qui suivent ce triangle jusqu’à la station suivante et `branche` énumère les cases du centre vers le triangle. Les listes excluent le centre et les triangles. `reroll` désigne une case Relancer sur l’anneau.
+
+Les identifiants des catégories sont `geography`, `entertainment`, `history`, `arts`, `science` et `sports`. Le moteur vérifie la présence d’une station et du même nombre de cases ordinaires pour chaque catégorie.
+
+Pour modifier un plateau déjà publié, copie son fichier vers la version suivante, puis importe et enregistre la copie dans `layouts` dans `src/engine/board.ts`. Les nouvelles parties utilisent la version la plus élevée. Conserve les fichiers précédents pour les parties sauvegardées.
+
 ## Digital pilot
 
 Select **Banque numérique** at setup or switch sources between questions. Read the question aloud, reveal the answer, then validate it manually. The final uses one card with six reserved questions, of which three must be answered correctly. The **Questions** menu imports additional version-1 JSON packs (see the bundled example in `data/questions/pilot-fr.json`), exports reports and resets the question history without deleting games or reports. No network access is needed to play; documentary reference links are optional and require connectivity.
 
-The original pilot language is French: 20 questions per category, with 6 easy, 8 intermediate and 6 difficult. Source metadata accompanies each question. The difficulty labels are editorial estimates; user play-testing and independent editorial review are required before the 600-question stable release. Content redistribution license remains to be agreed.
+The original pilot language is French: 80 questions per category, with 24 easy, 32 intermediate and 24 difficult. Source metadata accompanies each question. The difficulty labels are editorial estimates; user play-testing and independent editorial review are required before the 600-question stable release. Content redistribution license remains to be agreed.

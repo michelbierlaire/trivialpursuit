@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   createBoard,
+  buildBoardFromLayout,
   validateBoard,
   neighborsOf,
   categories,
@@ -157,5 +158,69 @@ describe("Board validation", () => {
   ];
   it.each(invalid)("rejects %s", (_name, bad) => {
     expect(() => validateBoard(bad)).toThrow();
+  });
+});
+
+describe("board layout files", () => {
+  const layout = {
+    sectors: categories.map((station, index) => ({
+      station,
+      arc: [1, 2, 3, 4, 5, 6].map((offset) =>
+        offset === 2 || offset === 5
+          ? "reroll"
+          : categories[(index + offset) % 6]!,
+      ),
+      branche: [1, 2, 3, 4, 5].map(
+        (step) => categories[(index + step + 2) % 6]!,
+      ),
+    })),
+  };
+
+  it("reconstructs the original 73-space layout, including order and coordinates", () => {
+    expect(buildBoardFromLayout(layout)).toEqual(createBoard(2));
+  });
+
+  it("reads the category order from the file", () => {
+    const sectors = layout.sectors.map(({ station, arc, branche }) => ({
+      station,
+      arc: [...arc].reverse(),
+      branche: [...branche].reverse(),
+    }));
+    const board = buildBoardFromLayout({ sectors });
+    expect(board.vertices.find((v) => v.id === "S(0,1)")?.category).toBe(
+      "entertainment",
+    );
+    expect(board.vertices.find((v) => v.id === "R1")?.category).toBe(
+      "geography",
+    );
+    expect(board.edges).toEqual(createBoard(2).edges);
+  });
+
+  it.each([
+    null,
+    { sectors: [] },
+    {
+      sectors: [
+        { ...layout.sectors[0], station: "unknown" },
+        ...layout.sectors.slice(1),
+      ],
+    },
+    {
+      sectors: [
+        { ...layout.sectors[0], branche: ["reroll"] },
+        ...layout.sectors.slice(1),
+      ],
+    },
+    {
+      sectors: [
+        {
+          ...layout.sectors[0],
+          arc: ["unknown", ...layout.sectors[0]!.arc.slice(1)],
+        },
+        ...layout.sectors.slice(1),
+      ],
+    },
+  ])("rejects malformed layout %j", (invalid) => {
+    expect(() => buildBoardFromLayout(invalid)).toThrow(/layout/);
   });
 });

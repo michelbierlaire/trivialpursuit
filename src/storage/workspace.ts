@@ -1,4 +1,4 @@
-import { boardForVersion, categories } from "../engine/board";
+import { boardForVersion, categories, isBoardVersion } from "../engine/board";
 import { createGame } from "../engine/game";
 import type { GameState, GameEvent } from "../engine/game";
 import { legalDestinations } from "../engine/movement";
@@ -120,7 +120,7 @@ export function validateWorkspace(value: unknown): Workspace {
       g.schemaVersion === 1 &&
         (g.boardVersion === undefined ||
           g.boardVersion === 1 ||
-          (!legacy && g.boardVersion === 2)) &&
+          (!legacy && isBoardVersion(g.boardVersion))) &&
         (g.source === "physical" || (!legacy && g.source === "digital")) &&
         integer(g.revision) &&
         integer(g.eventSequence) &&

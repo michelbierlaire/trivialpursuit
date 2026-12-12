@@ -1,0 +1,62 @@
+{
+  "sectors": [
+    {
+      "station": "geography",
+      "arc": [
+        "entertainment",
+        "reroll",
+	"history",
+        "arts",
+        "reroll",
+        "science",
+      ],
+      "branche": ["arts", "sports", "history", "science", "entertainment"]
+    },
+    {
+      "station": "sports",
+      "arc": ["science", "reroll", "entertainment", "geography", "reroll", "arts"],
+      "branche": ["history", "arts", "science", "sports", "geography"]
+    },
+    {
+      "station": "entertainment",
+      "arc": [
+        "history",
+        "reroll",
+        "science",
+        "sports",
+        "reroll",
+        "entertainment"
+      ],
+      "branche": ["science", "sports", "geography", "entertainment", "history"]
+    },
+    {
+      "station": "history",
+      "arc": ["arts", "reroll", "sports", "geography", "reroll", "history"],
+      "branche": ["sports", "geography", "entertainment", "history", "arts"]
+    },
+    {
+      "station": "arts",
+      "arc": [
+        "science",
+        "reroll",
+        "geography",
+        "entertainment",
+        "reroll",
+        "arts"
+      ],
+      "branche": ["geography", "entertainment", "history", "arts", "science"]
+    },
+    {
+      "station": "science",
+      "arc": [
+        "sports",
+        "reroll",
+        "entertainment",
+        "history",
+        "reroll",
+        "science"
+      ],
+      "branche": ["entertainment", "history", "arts", "science", "sports"]
+    },
+  ]
+}

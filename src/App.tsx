@@ -10,7 +10,11 @@ import {
 } from "./questions/bank";
 import type { ReportReason } from "./questions/bank";
 import { useRef, useState } from "react";
-import { boardForVersion, categories } from "./engine/board";
+import {
+  boardForVersion,
+  categories,
+  currentBoardVersion,
+} from "./engine/board";
 import { createGame, transition } from "./engine/game";
 import type { Command } from "./engine/game";
 import { rollDie } from "./engine/random";
@@ -112,7 +116,7 @@ export function App({
     if (locked.current || activeGame(current.current)) return;
     const created = createGame({
       id: idSource(),
-      boardVersion: 2,
+      boardVersion: currentBoardVersion,
       startedAt: Date.now(),
       mode: result.mode,
       difficulty: result.difficulty,

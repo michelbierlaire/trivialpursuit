@@ -15,27 +15,27 @@ import {
 } from "../../src/questions/bank";
 
 describe("offline question library", () => {
-  it("contains 120 unique original French questions balanced by category and difficulty", () => {
-    expect(bundledPack.questions).toHaveLength(120);
-    expect(new Set(bundledPack.questions.map((q) => q.id)).size).toBe(120);
+  it("contains 480 unique original French questions balanced by category and difficulty", () => {
+    expect(bundledPack.questions).toHaveLength(480);
+    expect(new Set(bundledPack.questions.map((q) => q.id)).size).toBe(480);
     for (const category of categories) {
       const rows = bundledPack.questions.filter((q) => q.category === category);
       expect(
         [1, 2, 3].map((d) => rows.filter((q) => q.difficulty === d).length),
-      ).toEqual([6, 8, 6]);
+      ).toEqual([24, 32, 24]);
     }
     expect(validateLibrary(emptyLibrary())).toEqual(emptyLibrary());
   });
   it("uses unseen eligible questions first, then the oldest, never another difficulty", () => {
     let library = emptyLibrary();
     const ids = [];
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 24; i++) {
       const q = drawQuestion(library, "science", 1, new Set(), () => 0)!;
       expect(q.difficulty).toBe(1);
       ids.push(q.id);
       library = recordUsage(library, q.id);
     }
-    expect(new Set(ids).size).toBe(6);
+    expect(new Set(ids).size).toBe(24);
     expect(drawQuestion(library, "science", 1, new Set(), () => 0)?.id).toBe(
       ids[0],
     );
@@ -90,7 +90,9 @@ describe("offline question library", () => {
   it("rejects invalid packs and conflicts, accepts an identical import idempotently", () => {
     const library = emptyLibrary();
     expect(importPack(library, bundledPack)).toEqual(library);
-    expect(() => importPack(library, { ...bundledPack, version: 2 })).toThrow();
+    expect(() =>
+      importPack(library, { ...bundledPack, version: bundledPack.version + 1 }),
+    ).toThrow();
     expect(() =>
       importPack(library, {
         ...bundledPack,
