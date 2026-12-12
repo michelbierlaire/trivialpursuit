@@ -109,7 +109,7 @@ test("legal destinations, shared cells and oral adjudication without an answer d
   begin();
   expect(screen.getAllByTestId("pawn")).toHaveLength(2);
   click(/Lancer le dé/);
-  expect(screen.getByTestId("die").textContent).toContain("1");
+  expect(screen.getByRole("img", { name: "Dé : 1" })).toBeTruthy();
   expect(screen.getAllByRole("button", { name: /^Aller à / })).toHaveLength(6);
   expect(screen.getAllByRole("button", { name: /^Case / })).toHaveLength(6);
   const cell = screen.getByRole("button", { name: /^Case 1 —/ });
@@ -388,7 +388,6 @@ test("a failed save cannot commit a roll twice and retry preserves the original 
   const { emptyWorkspace, withGame } =
     await import("../../src/storage/workspace");
   const { createGame } = await import("../../src/engine/game");
-  const { waitFor } = await import("@testing-library/react");
   const started = createGame({
     id: "g",
     startedAt: 1,
@@ -422,9 +421,9 @@ test("a failed save cannot commit a roll twice and retry preserves the original 
   fireEvent.click(button);
   await screen.findByText("Enregistrement impossible");
   expect(rolls).toBe(1);
-  expect(screen.getByTestId("die").textContent).toBe("—");
+  expect(screen.getByRole("img", { name: "Dé non lancé" })).toBeTruthy();
   fireEvent.click(await screen.findByRole("button", { name: "Réessayer" }));
-  await waitFor(() => expect(screen.getByTestId("die").textContent).toBe("4"));
+  await screen.findByRole("img", { name: "Dé : 4" });
   expect(rolls).toBe(1);
   expect(attempts).toBe(2);
 });
@@ -480,6 +479,28 @@ test("announces a new player in a French feminine voice and silences later turns
   expect(speech.speak).toHaveBeenCalledTimes(2);
 });
 
+test("announces the first player immediately while the new game is being saved", async () => {
+  const speech = mockSpeech();
+  let finishSave!: () => void;
+  const repository = {
+    load: async () => emptyWorkspace(),
+    commit: () =>
+      new Promise<{ ok: true }>((resolve) => {
+        finishSave = () => resolve({ ok: true });
+      }),
+  };
+  render(<App repository={repository} idSource={() => "game"} />);
+  change("Nom du joueur 1", "Alice");
+  begin();
+
+  expect(speech.speak).toHaveBeenCalledExactlyOnceWith(
+    expect.objectContaining({ text: "À toi de jouer, Alice !" }),
+  );
+  finishSave();
+  await screen.findByTestId("board");
+  expect(speech.speak).toHaveBeenCalledTimes(1);
+});
+
 test("silencing an open digital question stops its reading", () => {
   const speech = mockSpeech();
   renderGame([0]);
@@ -497,6 +518,16 @@ test("silencing an open digital question stops its reading", () => {
   expect(
     dialog.getByRole("button", { name: "Écouter la question" }),
   ).toBeTruthy();
+});
+
+test.each([1, 2, 3, 4, 5, 6])("draws %i pips on the die", (face) => {
+  renderGame([face - 1]);
+  begin();
+  expect(screen.getByRole("img", { name: "Dé non lancé" })).toBeTruthy();
+  click(/Lancer le dé/);
+  const die = screen.getByRole("img", { name: `Dé : ${face}` });
+  expect(die.querySelectorAll("circle")).toHaveLength(face);
+  expect(die.textContent).toBe("");
 });
 
 test("reads only the question with a local French voice and stops on request or reveal", () => {

@@ -119,6 +119,7 @@ export function App({
       source: result.source,
       participants: result.participants,
     });
+    announceFirstPlayer(created.state);
     const old = current.current;
     update(
       withGame(
@@ -239,7 +240,7 @@ export function App({
     update(withGame({ ...old, notice, library }, next, events));
   }
   const game = activeGame(session);
-  useTurnAnnouncement(game, muted);
+  const announceFirstPlayer = useTurnAnnouncement(game, muted);
   const mandatory =
     game &&
     [

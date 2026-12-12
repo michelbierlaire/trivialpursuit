@@ -8,6 +8,17 @@ import type { Report, ReportReason } from "../questions/bank";
 import { Modal } from "../components/Modal";
 import { QuestionSpeech } from "../components/QuestionSpeech";
 
+// Positions in a 3 × 3 grid, numbered from the top left.
+const diePips = [
+  [],
+  [4],
+  [0, 8],
+  [0, 4, 8],
+  [0, 2, 6, 8],
+  [0, 2, 4, 6, 8],
+  [0, 2, 3, 5, 6, 8],
+] as const;
+
 export function GameScreen({
   state,
   board,
@@ -261,14 +272,33 @@ export function GameScreen({
                 <div className="turn-status">
                   <div
                     className="die"
-                    data-testid="die"
+                    role="img"
                     aria-label={
                       stage.phase === "await-destination"
                         ? `Dé : ${stage.die}`
                         : "Dé non lancé"
                     }
                   >
-                    {stage.phase === "await-destination" ? stage.die : "—"}
+                    {stage.phase === "await-destination" ? (
+                      <svg
+                        viewBox="0 0 36 36"
+                        width="36"
+                        height="36"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        {diePips[stage.die]!.map((position) => (
+                          <circle
+                            key={position}
+                            cx={6 + (position % 3) * 12}
+                            cy={6 + Math.floor(position / 3) * 12}
+                            r="4"
+                          />
+                        ))}
+                      </svg>
+                    ) : (
+                      "—"
+                    )}
                   </div>
                   <div>
                     {stage.phase === "await-destination" ? (

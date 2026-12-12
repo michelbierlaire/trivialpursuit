@@ -158,10 +158,10 @@ test("restores a pending move, verdict and statistics with the network disabled"
     page.getByText("Prêt hors connexion", { exact: true }),
   ).toBeVisible();
   await page.getByRole("button", { name: /Lancer le dé/ }).click();
-  await expect(page.getByTestId("die")).toHaveText("6");
+  await expect(page.getByRole("img", { name: "Dé : 6" })).toBeVisible();
   await context.setOffline(true);
   await page.reload();
-  await expect(page.getByTestId("die")).toHaveText("6");
+  await expect(page.getByRole("img", { name: "Dé : 6" })).toBeVisible();
   await page.locator('[data-destination="R0"]').click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.reload();
