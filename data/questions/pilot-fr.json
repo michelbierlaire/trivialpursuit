@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "pilot-fr",
-  "version": 4,
+  "version": 5,
   "title": "Culture générale — banque pilote",
   "language": "fr",
   "license": "Contenu original, licence de redistribution à confirmer",
@@ -934,7 +934,7 @@
       "difficulty": 2,
       "prompt": "Quel pays lança le cuirassé HMS Dreadnought en 1906 ?",
       "answer": "Le Royaume-Uni",
-      "variants": ["Grande-Bretagne", "Angleterre"],
+      "variants": ["Grande-Bretagne"],
       "references": [
         {
           "url": "https://www.cfr.org/education/learn/timelines/essential-events-between-1900-and-1945",
@@ -1076,13 +1076,19 @@
     {
       "category": "history",
       "difficulty": 3,
-      "prompt": "Quels sont les trois types d’écriture présents sur la pierre de Rosette ?",
-      "answer": "Hiéroglyphes, démotique et grec ancien",
-      "variants": ["Hiéroglyphique, démotique, grec (ordre indifférent)"],
+      "prompt": "Quelles écritures sont gravées sur les trois registres de la pierre de Rosette ?",
+      "answer": "Les hiéroglyphes égyptiens, le démotique et l’écriture grecque",
+      "variants": [
+        "Hiéroglyphes, démotique et grec ancien (ordre indifférent)"
+      ],
       "references": [
         {
           "url": "https://www.britishmuseum.org/sites/default/files/2024-06/Museum_explorers_Ancient_Egypt.pdf#page=9",
           "title": "British Museum — Ancient Egypt"
+        },
+        {
+          "url": "https://www.britishmuseum.org/sites/default/files/2022-10/Hieroglyphs_unlocking_ancient_Egypt_large_print_guide_The_British_Museum.pdf#page=22",
+          "title": "British Museum — Les trois écritures de la pierre de Rosette"
         }
       ],
       "tags": ["Antiquité"],
@@ -1490,7 +1496,7 @@
     {
       "category": "science",
       "difficulty": 1,
-      "prompt": "Quel est le plus grand animal actuellement vivant sur Terre ?",
+      "prompt": "Quel est, en masse, le plus grand animal vivant aujourd’hui ?",
       "answer": "La baleine bleue",
       "variants": ["Rorqual bleu", "Baleine bleue"],
       "references": [
@@ -2606,7 +2612,7 @@
     {
       "category": "entertainment",
       "difficulty": 1,
-      "prompt": "Quelle chanteuse interprète La Vie en rose dans son enregistrement de 1946 ?",
+      "prompt": "Quelle chanteuse a enregistré La Vie en rose en 1946 ?",
       "answer": "Édith Piaf",
       "variants": [],
       "references": [
@@ -3488,7 +3494,7 @@
     {
       "category": "arts",
       "difficulty": 2,
-      "prompt": "Dans quel roman de Jules Verne le capitaine Nemo commande-t-il le Nautilus lors d’un voyage raconté par le professeur Aronnax ?",
+      "prompt": "Dans quel roman de Jules Verne le professeur Aronnax raconte-t-il son voyage à bord du Nautilus ?",
       "answer": "Vingt Mille Lieues sous les mers",
       "variants": [],
       "references": [
@@ -3866,7 +3872,7 @@
     {
       "category": "science",
       "difficulty": 3,
-      "prompt": "Quelle planète est orbitée par Triton ?",
+      "prompt": "Autour de quelle planète gravite Triton ?",
       "answer": "Neptune",
       "variants": [],
       "references": [
@@ -4280,7 +4286,7 @@
     {
       "category": "sports",
       "difficulty": 3,
-      "prompt": "En fleuret, quelle arme de l’escrime sportive partage avec lui le principe de priorité de l’attaque ?",
+      "prompt": "Outre le fleuret, quelle arme de l’escrime sportive applique une convention de priorité lors des touches simultanées ?",
       "answer": "Le sabre",
       "variants": [],
       "references": [
@@ -4658,7 +4664,7 @@
     {
       "category": "geography",
       "difficulty": 3,
-      "prompt": "Quelle capitale africaine est située sur le golfe de Tadjourah, à l’entrée de la mer Rouge ?",
+      "prompt": "Quelle capitale africaine se trouve au débouché du golfe de Tadjourah, sur le golfe d’Aden ?",
       "answer": "Djibouti",
       "variants": [],
       "references": [
@@ -4928,7 +4934,7 @@
     {
       "category": "entertainment",
       "difficulty": 2,
-      "prompt": "Quel groupe britannique a publié l’album Rumours en 1977 ?",
+      "prompt": "Quel groupe anglo-américain a publié l’album Rumours en 1977 ?",
       "answer": "Fleetwood Mac",
       "variants": [],
       "references": [
@@ -5288,13 +5294,17 @@
     {
       "category": "history",
       "difficulty": 2,
-      "prompt": "Quel pays a quitté la Société des Nations en 1933 après le rapport Lytton sur la Mandchourie ?",
+      "prompt": "Quel pays a notifié son retrait de la Société des Nations en mars 1933 après le rapport Lytton sur la Mandchourie ?",
       "answer": "Le Japon",
       "variants": [],
       "references": [
         {
           "url": "https://fr.wikipedia.org/wiki/Soci%C3%A9t%C3%A9_des_Nations",
           "title": "Wikipédia — Société des Nations"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/GPO-CRECB-1935-pt1-v79/pdf/GPO-CRECB-1935-pt1-v79-16-1.pdf#page=29",
+          "title": "Congressional Record — Notification du retrait japonais"
         }
       ],
       "tags": ["history"],
@@ -6206,13 +6216,13 @@
     {
       "category": "sports",
       "difficulty": 1,
-      "prompt": "Quelle épreuve cycliste a un classement général dont le leader porte un maillot jaune ?",
-      "answer": "Le Tour de France",
-      "variants": [],
+      "prompt": "Quel monument parisien domine l’avenue où se termine traditionnellement le Tour de France ?",
+      "answer": "L’arc de triomphe de l’Étoile",
+      "variants": ["L’Arc de triomphe"],
       "references": [
         {
-          "url": "https://fr.wikipedia.org/wiki/Maillot_jaune",
-          "title": "Wikipédia — Maillot jaune"
+          "url": "https://fr.wikipedia.org/wiki/Arc_de_triomphe_de_l%27%C3%89toile",
+          "title": "Wikipédia — Arc de triomphe de l'Étoile"
         }
       ],
       "tags": ["sports"],
@@ -6620,13 +6630,13 @@
     {
       "category": "geography",
       "difficulty": 2,
-      "prompt": "Dans quel pays se trouvent les ruines de Pétra ?",
-      "answer": "La Jordanie",
+      "prompt": "Quel pays a pour capitale Erevan ?",
+      "answer": "L’Arménie",
       "variants": [],
       "references": [
         {
-          "url": "https://fr.wikipedia.org/wiki/P%C3%A9tra",
-          "title": "Wikipédia — Pétra"
+          "url": "https://fr.wikipedia.org/wiki/Erevan",
+          "title": "Wikipédia — Erevan"
         }
       ],
       "tags": ["geography"],
@@ -6728,13 +6738,13 @@
     {
       "category": "geography",
       "difficulty": 2,
-      "prompt": "Quelle ville est le siège des institutions de l’Union africaine ?",
+      "prompt": "Dans quelle ville siège la Commission de l’Union africaine ?",
       "answer": "Addis-Abeba",
       "variants": ["Addis Abeba"],
       "references": [
         {
-          "url": "https://fr.wikipedia.org/wiki/Union_africaine",
-          "title": "Wikipédia — Union africaine"
+          "url": "https://au.int/en/auc",
+          "title": "Union africaine — La Commission"
         }
       ],
       "tags": ["geography"],
@@ -6980,7 +6990,7 @@
     {
       "category": "entertainment",
       "difficulty": 2,
-      "prompt": "Quel acteur interprète le capitaine de l’équipe de rugby dans Invictus ?",
+      "prompt": "Quel acteur interprète François Pienaar, le capitaine des Springboks, dans Invictus ?",
       "answer": "Matt Damon",
       "variants": [],
       "references": [
@@ -7286,7 +7296,7 @@
     {
       "category": "history",
       "difficulty": 1,
-      "prompt": "Quelle reine d’Égypte a été la dernière souveraine de la dynastie des Ptolémées ?",
+      "prompt": "Quelle reine d’Égypte a régné avec son fils Césarion à la fin de la dynastie des Ptolémées ?",
       "answer": "Cléopâtre VII",
       "variants": ["Cléopâtre"],
       "references": [
@@ -7502,13 +7512,13 @@
     {
       "category": "history",
       "difficulty": 3,
-      "prompt": "Quel ministre de Louis XIV a créé la manufacture royale des Gobelins en 1662 ?",
+      "prompt": "Quel ministre de Louis XIV a regroupé des ateliers parisiens de tapisserie sur le site des Gobelins en 1662 ?",
       "answer": "Jean-Baptiste Colbert",
       "variants": ["Colbert"],
       "references": [
         {
-          "url": "https://fr.wikipedia.org/wiki/Manufacture_des_Gobelins",
-          "title": "Wikipédia — Manufacture des Gobelins"
+          "url": "https://www.mobiliernational.culture.gouv.fr/fr/nous-connaitre/les-manufactures/manufacture-des-gobelins",
+          "title": "Mobilier national — Manufacture des Gobelins"
         }
       ],
       "tags": ["history"],
@@ -7628,13 +7638,13 @@
     {
       "category": "arts",
       "difficulty": 1,
-      "prompt": "Quel compositeur a écrit l’opéra La Flûte enchantée ?",
-      "answer": "Wolfgang Amadeus Mozart",
-      "variants": ["Mozart"],
+      "prompt": "Quel écrivain français a créé le personnage d’Arsène Lupin ?",
+      "answer": "Maurice Leblanc",
+      "variants": ["Leblanc"],
       "references": [
         {
-          "url": "https://fr.wikipedia.org/wiki/La_Fl%C3%BBte_enchant%C3%A9e",
-          "title": "Wikipédia — La Flûte enchantée"
+          "url": "https://fr.wikipedia.org/wiki/Ars%C3%A8ne_Lupin",
+          "title": "Wikipédia — Arsène Lupin"
         }
       ],
       "tags": ["arts"],
@@ -7736,8 +7746,8 @@
     {
       "category": "arts",
       "difficulty": 2,
-      "prompt": "Quel ensemble de quatre concertos de Vivaldi évoque les saisons ?",
-      "answer": "Les Quatre Saisons",
+      "prompt": "Quel instrument est soliste dans les concertos des Quatre Saisons de Vivaldi ?",
+      "answer": "Le violon",
       "variants": [],
       "references": [
         {
@@ -8511,8 +8521,8 @@
       "category": "sports",
       "difficulty": 2,
       "prompt": "Chez quelle écurie Michael Schumacher a-t-il remporté ses cinq titres mondiaux consécutifs de Formule 1 de 2000 à 2004 ?",
-      "answer": "Une Ferrari",
-      "variants": ["Ferrari", "Scuderia Ferrari"],
+      "answer": "La Scuderia Ferrari",
+      "variants": ["Ferrari"],
       "references": [
         {
           "url": "https://fr.wikipedia.org/wiki/Michael_Schumacher",
@@ -8650,6 +8660,2170 @@
       "verifiedAt": "2026-12-12",
       "provenance": "Question originale avec référence documentaire, à relire avant publication stable.",
       "id": "pilot-fr-480"
+    },
+    {
+      "category": "geography",
+      "difficulty": 1,
+      "prompt": "Quel pays a Amsterdam pour capitale constitutionnelle ?",
+      "answer": "Les Pays-Bas",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Amsterdam",
+          "title": "Wikipédia — Amsterdam"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-481"
+    },
+    {
+      "category": "geography",
+      "difficulty": 1,
+      "prompt": "Quel océan sépare le Brésil du Sénégal ?",
+      "answer": "L’océan Atlantique",
+      "variants": ["L’Atlantique"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Oc%C3%A9an_Atlantique",
+          "title": "Wikipédia — Océan Atlantique"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-482"
+    },
+    {
+      "category": "geography",
+      "difficulty": 1,
+      "prompt": "Dans quel pays se trouve la ville de Marrakech ?",
+      "answer": "Le Maroc",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Marrakech",
+          "title": "Wikipédia — Marrakech"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-483"
+    },
+    {
+      "category": "geography",
+      "difficulty": 1,
+      "prompt": "Quel fleuve traverse Londres ?",
+      "answer": "La Tamise",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Tamise",
+          "title": "Wikipédia — Tamise"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-484"
+    },
+    {
+      "category": "geography",
+      "difficulty": 1,
+      "prompt": "Quel pays scandinave comprend les villes de Malmö et Göteborg ?",
+      "answer": "La Suède",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Su%C3%A8de",
+          "title": "Wikipédia — Suède"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-485"
+    },
+    {
+      "category": "geography",
+      "difficulty": 1,
+      "prompt": "Dans quelle ville italienne peut-on traverser le pont du Rialto ?",
+      "answer": "Venise",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Pont_du_Rialto",
+          "title": "Wikipédia — Pont du Rialto"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-486"
+    },
+    {
+      "category": "geography",
+      "difficulty": 2,
+      "prompt": "Quel pays a pour capitale Ljubljana ?",
+      "answer": "La Slovénie",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Ljubljana",
+          "title": "Wikipédia — Ljubljana"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-487"
+    },
+    {
+      "category": "geography",
+      "difficulty": 2,
+      "prompt": "Quelle mer sépare la péninsule italienne de la Sardaigne ?",
+      "answer": "La mer Tyrrhénienne",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Mer_Tyrrh%C3%A9nienne",
+          "title": "Wikipédia — Mer Tyrrhénienne"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-488"
+    },
+    {
+      "category": "geography",
+      "difficulty": 2,
+      "prompt": "Quel fleuve forme une partie de la frontière entre la Suisse et l’Allemagne en amont de Bâle ?",
+      "answer": "Le Rhin",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Haut-Rhin_(hydrologie)",
+          "title": "Wikipédia — Haut-Rhin (hydrologie)"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-489"
+    },
+    {
+      "category": "geography",
+      "difficulty": 2,
+      "prompt": "Dans quel canton suisse se trouve la ville de Bellinzone ?",
+      "answer": "Le Tessin",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Bellinzone",
+          "title": "Wikipédia — Bellinzone"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-490"
+    },
+    {
+      "category": "geography",
+      "difficulty": 2,
+      "prompt": "Quelle grande île méditerranéenne a Ajaccio pour ville principale ?",
+      "answer": "La Corse",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Ajaccio",
+          "title": "Wikipédia — Ajaccio"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-491"
+    },
+    {
+      "category": "geography",
+      "difficulty": 2,
+      "prompt": "Quel pays sud-américain possède un littoral sur les océans Pacifique et Atlantique, via la mer des Caraïbes ?",
+      "answer": "La Colombie",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/G%C3%A9ographie_de_la_Colombie",
+          "title": "Wikipédia — Géographie de la Colombie"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-492"
+    },
+    {
+      "category": "geography",
+      "difficulty": 2,
+      "prompt": "Quel pays d’Amérique du Sud administre les Galápagos ?",
+      "answer": "L’Équateur",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/%C3%8Eles_Gal%C3%A1pagos",
+          "title": "Wikipédia — Îles Galápagos"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-493"
+    },
+    {
+      "category": "geography",
+      "difficulty": 2,
+      "prompt": "Dans quel pays se trouve le lac de Côme ?",
+      "answer": "L’Italie",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Lac_de_C%C3%B4me",
+          "title": "Wikipédia — Lac de Côme"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-494"
+    },
+    {
+      "category": "geography",
+      "difficulty": 3,
+      "prompt": "Quel lac est partagé entre le Rwanda et la République démocratique du Congo, près de Goma ?",
+      "answer": "Le lac Kivu",
+      "variants": ["Kivu"],
+      "references": [
+        {
+          "url": "https://www.rema.gov.rw/our-work-1/projects/ldcf-iii-7",
+          "title": "Rwanda Environment Management Authority — Lake Kivu"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-495"
+    },
+    {
+      "category": "geography",
+      "difficulty": 3,
+      "prompt": "Quelle ville est la capitale du Belize ?",
+      "answer": "Belmopan",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Belmopan",
+          "title": "Wikipédia — Belmopan"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-496"
+    },
+    {
+      "category": "geography",
+      "difficulty": 3,
+      "prompt": "Quelle ville est la capitale du Monténégro ?",
+      "answer": "Podgorica",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Podgorica",
+          "title": "Wikipédia — Podgorica"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-497"
+    },
+    {
+      "category": "geography",
+      "difficulty": 3,
+      "prompt": "L’île chilienne de Rapa Nui est mieux connue sous quel autre nom français ?",
+      "answer": "L’île de Pâques",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/%C3%8Ele_de_P%C3%A2ques",
+          "title": "Wikipédia — Île de Pâques"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-498"
+    },
+    {
+      "category": "geography",
+      "difficulty": 3,
+      "prompt": "Quel détroit sépare la péninsule Malaise de l’île de Sumatra ?",
+      "answer": "Le détroit de Malacca",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/D%C3%A9troit_de_Malacca",
+          "title": "Wikipédia — Détroit de Malacca"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-499"
+    },
+    {
+      "category": "geography",
+      "difficulty": 3,
+      "prompt": "Dans quelle grande baie se jette le fleuve Churchill qui traverse le Manitoba ?",
+      "answer": "La baie d’Hudson",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Churchill_(fleuve_du_Manitoba)",
+          "title": "Wikipédia — Churchill (fleuve du Manitoba)"
+        }
+      ],
+      "tags": ["geography"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-500"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 1,
+      "prompt": "Qui joue le rôle de Forrest Gump dans le film de Robert Zemeckis ?",
+      "answer": "Tom Hanks",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Forrest_Gump",
+          "title": "Wikipédia — Forrest Gump"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-501"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 1,
+      "prompt": "Quel chanteur interprète Ne me quitte pas dans son premier enregistrement de 1959 ?",
+      "answer": "Jacques Brel",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Ne_me_quitte_pas",
+          "title": "Wikipédia — Ne me quitte pas"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-502"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 1,
+      "prompt": "Dans quel film d’animation un poisson-clown appelé Marin part-il à la recherche de son fils ?",
+      "answer": "Le Monde de Nemo",
+      "variants": ["Finding Nemo"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Le_Monde_de_Nemo",
+          "title": "Wikipédia — Le Monde de Nemo"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-503"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 1,
+      "prompt": "Quel acteur joue Néo dans Matrix, sorti en 1999 ?",
+      "answer": "Keanu Reeves",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Matrix_(film)",
+          "title": "Wikipédia — Matrix (film)"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-504"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 1,
+      "prompt": "Quel chanteur était la voix principale de Queen lors de l’enregistrement original de We Are the Champions ?",
+      "answer": "Freddie Mercury",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/We_Are_the_Champions",
+          "title": "Wikipédia — We Are the Champions"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-505"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 1,
+      "prompt": "Dans Les Simpson, quel personnage joue du saxophone et est la sœur de Bart ?",
+      "answer": "Lisa Simpson",
+      "variants": ["Lisa"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Lisa_Simpson",
+          "title": "Wikipédia — Lisa Simpson"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-506"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 2,
+      "prompt": "Quel acteur français incarne l’agent Josselin Beaumont dans Le Professionnel de Georges Lautner ?",
+      "answer": "Jean-Paul Belmondo",
+      "variants": ["Belmondo"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Le_Professionnel",
+          "title": "Wikipédia — Le Professionnel"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-507"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 2,
+      "prompt": "Quel film français de Michel Hazanavicius a remporté l’Oscar du meilleur film en 2012 ?",
+      "answer": "The Artist",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/The_Artist_(film)",
+          "title": "Wikipédia — The Artist (film)"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-508"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 2,
+      "prompt": "Quel chanteur a publié l’album Histoire de Melody Nelson en 1971 ?",
+      "answer": "Serge Gainsbourg",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Histoire_de_Melody_Nelson",
+          "title": "Wikipédia — Histoire de Melody Nelson"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-509"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 2,
+      "prompt": "Quel acteur interprète le docteur Gregory House dans la série Dr House ?",
+      "answer": "Hugh Laurie",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Dr_House",
+          "title": "Wikipédia — Dr House"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-510"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 2,
+      "prompt": "Quel réalisateur a signé Les Dents de la mer ?",
+      "answer": "Steven Spielberg",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Les_Dents_de_la_mer",
+          "title": "Wikipédia — Les Dents de la mer"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-511"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 2,
+      "prompt": "Quelle chanteuse interprète Rolling in the Deep ?",
+      "answer": "Adele",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Rolling_in_the_Deep",
+          "title": "Wikipédia — Rolling in the Deep"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-512"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 2,
+      "prompt": "Quel cinéaste a réalisé Les Temps modernes, sorti en 1936 ?",
+      "answer": "Charlie Chaplin",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Les_Temps_modernes_(film)",
+          "title": "Wikipédia — Les Temps modernes (film)"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-513"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 2,
+      "prompt": "Quel acteur interprète Salieri dans Amadeus de Miloš Forman ?",
+      "answer": "F. Murray Abraham",
+      "variants": ["Murray Abraham"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Amadeus_(film)",
+          "title": "Wikipédia — Amadeus (film)"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-514"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 3,
+      "prompt": "Qui interprète Hans Beckert dans M le maudit de Fritz Lang ?",
+      "answer": "Peter Lorre",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://www.criterion.com/films/558-m",
+          "title": "The Criterion Collection — M"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-515"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 3,
+      "prompt": "Quel cinéaste a réalisé Le Samouraï avec Alain Delon ?",
+      "answer": "Jean-Pierre Melville",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Le_Samoura%C3%AF_(film)",
+          "title": "Wikipédia — Le Samouraï (film)"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-516"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 3,
+      "prompt": "Quel film de Federico Fellini met en scène les personnages de Gelsomina et Zampanò ?",
+      "answer": "La strada",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/La_strada",
+          "title": "Wikipédia — La strada"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-517"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 3,
+      "prompt": "Quelle chanteuse a interprété le générique du film Goldfinger dans sa version originale ?",
+      "answer": "Shirley Bassey",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Goldfinger_(chanson)",
+          "title": "Wikipédia — Goldfinger (chanson)"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-518"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 3,
+      "prompt": "Quel réalisateur a signé Les Ailes du désir, sorti en 1987 ?",
+      "answer": "Wim Wenders",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Les_Ailes_du_d%C3%A9sir",
+          "title": "Wikipédia — Les Ailes du désir"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-519"
+    },
+    {
+      "category": "entertainment",
+      "difficulty": 3,
+      "prompt": "Quel réalisateur a signé La Diagonale du fou, oscarisé en 1985 ?",
+      "answer": "Richard Dembo",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/La_Diagonale_du_fou",
+          "title": "Wikipédia — La Diagonale du fou"
+        },
+        {
+          "url": "https://www.oscars.org/oscars/ceremonies/1985",
+          "title": "Academy of Motion Picture Arts and Sciences — Oscars 1985"
+        }
+      ],
+      "tags": ["entertainment"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-520"
+    },
+    {
+      "category": "history",
+      "difficulty": 1,
+      "prompt": "En quelle année la monarchie française a-t-elle été abolie et la Première République proclamée ?",
+      "answer": "1792",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Premi%C3%A8re_R%C3%A9publique_(France)",
+          "title": "Wikipédia — Première République (France)"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-521"
+    },
+    {
+      "category": "history",
+      "difficulty": 1,
+      "prompt": "Quel pays a lancé le satellite Spoutnik 1 en 1957 ?",
+      "answer": "L’Union soviétique",
+      "variants": ["L’URSS"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Spoutnik_1",
+          "title": "Wikipédia — Spoutnik 1"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-522"
+    },
+    {
+      "category": "history",
+      "difficulty": 1,
+      "prompt": "Dans quelle ville italienne Jules César a-t-il été assassiné en 44 av. J.-C. ?",
+      "answer": "Rome",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Assassinat_de_Jules_C%C3%A9sar",
+          "title": "Wikipédia — Assassinat de Jules César"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-523"
+    },
+    {
+      "category": "history",
+      "difficulty": 1,
+      "prompt": "Quel homme politique britannique est devenu Premier ministre en mai 1940 ?",
+      "answer": "Winston Churchill",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Winston_Churchill",
+          "title": "Wikipédia — Winston Churchill"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-524"
+    },
+    {
+      "category": "history",
+      "difficulty": 1,
+      "prompt": "Quel roi de Macédoine a conquis l’Empire perse au IVe siècle av. J.-C. ?",
+      "answer": "Alexandre le Grand",
+      "variants": ["Alexandre III"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Alexandre_le_Grand",
+          "title": "Wikipédia — Alexandre le Grand"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-525"
+    },
+    {
+      "category": "history",
+      "difficulty": 1,
+      "prompt": "Quel monument de New York a été inauguré le 28 octobre 1886 en présence du président Grover Cleveland ?",
+      "answer": "La statue de la Liberté",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Statue_de_la_Libert%C3%A9",
+          "title": "Wikipédia — Statue de la Liberté"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-526"
+    },
+    {
+      "category": "history",
+      "difficulty": 2,
+      "prompt": "Quel pays est devenu une république à la suite du référendum du 2 juin 1946 ?",
+      "answer": "L’Italie",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/R%C3%A9f%C3%A9rendum_institutionnel_italien_de_1946",
+          "title": "Wikipédia — Référendum institutionnel italien de 1946"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-527"
+    },
+    {
+      "category": "history",
+      "difficulty": 2,
+      "prompt": "Dans quelle ville suisse a été créée la Croix-Rouge en 1863 ?",
+      "answer": "Genève",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Comit%C3%A9_international_de_la_Croix-Rouge",
+          "title": "Wikipédia — Comité international de la Croix-Rouge"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-528"
+    },
+    {
+      "category": "history",
+      "difficulty": 2,
+      "prompt": "Quel attentat contre un président américain a eu lieu au théâtre Ford en avril 1865 ?",
+      "answer": "L’assassinat d’Abraham Lincoln",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Assassinat_d%27Abraham_Lincoln",
+          "title": "Wikipédia — Assassinat d'Abraham Lincoln"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-529"
+    },
+    {
+      "category": "history",
+      "difficulty": 2,
+      "prompt": "Quel pays est sorti vainqueur de la guerre des Malouines en 1982 ?",
+      "answer": "Le Royaume-Uni",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Guerre_des_Malouines",
+          "title": "Wikipédia — Guerre des Malouines"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-530"
+    },
+    {
+      "category": "history",
+      "difficulty": 2,
+      "prompt": "De quel nouvel État Otto von Bismarck est-il devenu chancelier en 1871 ?",
+      "answer": "L’Empire allemand",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Empire_allemand",
+          "title": "Wikipédia — Empire allemand"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-531"
+    },
+    {
+      "category": "history",
+      "difficulty": 2,
+      "prompt": "Quelle ville accueillit en 1920 le siège de la Société des Nations ?",
+      "answer": "Genève",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Soci%C3%A9t%C3%A9_des_Nations",
+          "title": "Wikipédia — Société des Nations"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-532"
+    },
+    {
+      "category": "history",
+      "difficulty": 2,
+      "prompt": "Quel traité de 1919 a fixé les conditions de paix entre l’Allemagne et les Alliés après la Première Guerre mondiale ?",
+      "answer": "Le traité de Versailles",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Trait%C3%A9_de_Versailles",
+          "title": "Wikipédia — Traité de Versailles"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-533"
+    },
+    {
+      "category": "history",
+      "difficulty": 2,
+      "prompt": "En quelle année la conférence de Bandung a-t-elle réuni des États d’Afrique et d’Asie en Indonésie ?",
+      "answer": "1955",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Conf%C3%A9rence_de_Bandung",
+          "title": "Wikipédia — Conférence de Bandung"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-534"
+    },
+    {
+      "category": "history",
+      "difficulty": 3,
+      "prompt": "Quel empereur de Russie a fondé Saint-Pétersbourg en 1703 ?",
+      "answer": "Pierre le Grand",
+      "variants": ["Pierre Ier"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Pierre_Ier_le_Grand",
+          "title": "Wikipédia — Pierre Ier le Grand"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-535"
+    },
+    {
+      "category": "history",
+      "difficulty": 3,
+      "prompt": "Quel économiste britannique a dirigé la délégation du Royaume-Uni à la conférence de Bretton Woods en 1944 ?",
+      "answer": "John Maynard Keynes",
+      "variants": ["Keynes"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Accords_de_Bretton_Woods",
+          "title": "Wikipédia — Accords de Bretton Woods"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-536"
+    },
+    {
+      "category": "history",
+      "difficulty": 3,
+      "prompt": "Quelle dynastie impériale chinoise a été renversée par la révolution de 1911 ?",
+      "answer": "La dynastie Qing",
+      "variants": ["Les Qing"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/R%C3%A9volution_chinoise_de_1911",
+          "title": "Wikipédia — Révolution chinoise de 1911"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-537"
+    },
+    {
+      "category": "history",
+      "difficulty": 3,
+      "prompt": "Quelle cité-État grecque a dirigé la ligue du Péloponnèse lors de la guerre contre Athènes ?",
+      "answer": "Sparte",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Ligue_du_P%C3%A9loponn%C3%A8se",
+          "title": "Wikipédia — Ligue du Péloponnèse"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-538"
+    },
+    {
+      "category": "history",
+      "difficulty": 3,
+      "prompt": "Quel président du Mexique était en fonction lors de l’exécution de l’empereur Maximilien en 1867 ?",
+      "answer": "Benito Juárez",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Benito_Ju%C3%A1rez",
+          "title": "Wikipédia — Benito Juárez"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-539"
+    },
+    {
+      "category": "history",
+      "difficulty": 3,
+      "prompt": "Quelle ville sicilienne les Athéniens ont-ils vainement assiégée lors de leur expédition de 415 à 413 av. J.-C. ?",
+      "answer": "Syracuse",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Exp%C3%A9dition_de_Sicile",
+          "title": "Wikipédia — Expédition de Sicile"
+        }
+      ],
+      "tags": ["history"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-540"
+    },
+    {
+      "category": "arts",
+      "difficulty": 1,
+      "prompt": "Quel auteur a écrit Le Cid ?",
+      "answer": "Pierre Corneille",
+      "variants": ["Corneille"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Le_Cid_(Corneille)",
+          "title": "Wikipédia — Le Cid (Corneille)"
+        }
+      ],
+      "tags": ["arts"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-541"
+    },
+    {
+      "category": "arts",
+      "difficulty": 1,
+      "prompt": "Qui a écrit les romans mettant en scène Harry Potter ?",
+      "answer": "J. K. Rowling",
+      "variants": ["Joanne Rowling"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/J._K._Rowling",
+          "title": "Wikipédia — J. K. Rowling"
+        }
+      ],
+      "tags": ["arts"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-542"
+    },
+    {
+      "category": "arts",
+      "difficulty": 1,
+      "prompt": "Quel architecte est associé à la Sagrada Família de Barcelone ?",
+      "answer": "Antoni Gaudí",
+      "variants": ["Gaudí"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia",
+          "title": "Wikipédia — Sagrada Família"
+        }
+      ],
+      "tags": ["arts"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-543"
+    },
+    {
+      "category": "arts",
+      "difficulty": 1,
+      "prompt": "Quel compositeur a écrit la Marche turque qui termine la sonate pour piano K. 331 ?",
+      "answer": "Wolfgang Amadeus Mozart",
+      "variants": ["Mozart"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Sonate_pour_piano_n%C2%BA_11_de_Mozart",
+          "title": "Wikipédia — Sonate pour piano nº 11 de Mozart"
+        }
+      ],
+      "tags": ["arts"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-544"
+    },
+    {
+      "category": "arts",
+      "difficulty": 1,
+      "prompt": "Quel personnage de Cervantès accompagne Don Quichotte comme écuyer ?",
+      "answer": "Sancho Panza",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Sancho_Panza",
+          "title": "Wikipédia — Sancho Panza"
+        }
+      ],
+      "tags": ["arts"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-545"
+    },
+    {
+      "category": "arts",
+      "difficulty": 1,
+      "prompt": "Quel artiste de la Renaissance a sculpté le David en marbre exposé à la galerie de l’Académie de Florence ?",
+      "answer": "Michel-Ange",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/David_(Michel-Ange)",
+          "title": "Wikipédia — David (Michel-Ange)"
+        }
+      ],
+      "tags": ["arts"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-546"
+    },
+    {
+      "category": "arts",
+      "difficulty": 2,
+      "prompt": "Quelle romancière française a publié La Princesse de Clèves en 1678 ?",
+      "answer": "Madame de La Fayette",
+      "variants": ["Marie-Madeleine de La Fayette"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/La_Princesse_de_Cl%C3%A8ves",
+          "title": "Wikipédia — La Princesse de Clèves"
+        }
+      ],
+      "tags": ["arts"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-547"
+    },
+    {
+      "category": "arts",
+      "difficulty": 2,
+      "prompt": "Quel auteur américain a écrit Les Aventures de Tom Sawyer ?",
+      "answer": "Mark Twain",
+      "variants": ["Samuel Clemens"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Les_Aventures_de_Tom_Sawyer",
+          "title": "Wikipédia — Les Aventures de Tom Sawyer"
+        }
+      ],
+      "tags": ["arts"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-548"
+    },
+    {
+      "category": "arts",
+      "difficulty": 2,
+      "prompt": "Quel peintre a représenté deux personnages devant une ferme dans American Gothic ?",
+      "answer": "Grant Wood",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/American_Gothic_(peinture)",
+          "title": "Wikipédia — American Gothic (peinture)"
+        }
+      ],
+      "tags": ["arts"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-549"
+    },
+    {
+      "category": "arts",
+      "difficulty": 2,
+      "prompt": "Quel compositeur a écrit le ballet Le Sacre du printemps ?",
+      "answer": "Igor Stravinsky",
+      "variants": ["Stravinski"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Le_Sacre_du_printemps",
+          "title": "Wikipédia — Le Sacre du printemps"
+        }
+      ],
+      "tags": ["arts"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-550"
+    },
+    {
+      "category": "arts",
+      "difficulty": 2,
+      "prompt": "Quel auteur a écrit Si c’est un homme, témoignage sur sa déportation à Auschwitz ?",
+      "answer": "Primo Levi",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Si_c%27est_un_homme",
+          "title": "Wikipédia — Si c'est un homme"
+        }
+      ],
+      "tags": ["arts"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-551"
+    },
+    {
+      "category": "arts",
+      "difficulty": 2,
+      "prompt": "Quel peintre français est l’auteur de La Danse, dont une grande version se trouve à l’Ermitage ?",
+      "answer": "Henri Matisse",
+      "variants": ["Matisse"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/La_Danse_(Matisse)",
+          "title": "Wikipédia — La Danse (Matisse)"
+        }
+      ],
+      "tags": ["arts"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-552"
+    },
+    {
+      "category": "arts",
+      "difficulty": 2,
+      "prompt": "Qui a écrit Une chambre à soi ?",
+      "answer": "Virginia Woolf",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Une_chambre_%C3%A0_soi",
+          "title": "Wikipédia — Une chambre à soi"
+        }
+      ],
+      "tags": ["arts"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-553"
+    },
+    {
+      "category": "arts",
+      "difficulty": 2,
+      "prompt": "Quel peintre français a réalisé la toile Un dimanche après-midi à l’île de la Grande Jatte ?",
+      "answer": "Georges Seurat",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Un_dimanche_apr%C3%A8s-midi_%C3%A0_l%27%C3%8Ele_de_la_Grande_Jatte",
+          "title": "Wikipédia — Un dimanche après-midi à l'Île de la Grande Jatte"
+        }
+      ],
+      "tags": ["arts"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-554"
+    },
+    {
+      "category": "arts",
+      "difficulty": 3,
+      "prompt": "Quel compositeur tchèque a écrit l’opéra Rusalka ?",
+      "answer": "Antonín Dvořák",
+      "variants": ["Antonin Dvorak"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Rusalka_(op%C3%A9ra)",
+          "title": "Wikipédia — Rusalka (opéra)"
+        }
+      ],
+      "tags": ["arts"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-555"
+    },
+    {
+      "category": "arts",
+      "difficulty": 3,
+      "prompt": "Qui a écrit Le Guépard, roman publié à titre posthume en 1958 ?",
+      "answer": "Giuseppe Tomasi di Lampedusa",
+      "variants": ["Tomasi di Lampedusa"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Le_Gu%C3%A9pard_(roman)",
+          "title": "Wikipédia — Le Guépard (roman)"
+        }
+      ],
+      "tags": ["arts"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-556"
+    },
+    {
+      "category": "arts",
+      "difficulty": 3,
+      "prompt": "Quel auteur irlandais a écrit le roman Ulysse, publié intégralement en 1922 ?",
+      "answer": "James Joyce",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Ulysse_(roman)",
+          "title": "Wikipédia — Ulysse (roman)"
+        }
+      ],
+      "tags": ["arts"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-557"
+    },
+    {
+      "category": "arts",
+      "difficulty": 3,
+      "prompt": "Quel compositeur français a écrit la Pavane op. 50 ?",
+      "answer": "Gabriel Fauré",
+      "variants": ["Fauré"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Pavane_(Faur%C3%A9)",
+          "title": "Wikipédia — Pavane (Fauré)"
+        }
+      ],
+      "tags": ["arts"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-558"
+    },
+    {
+      "category": "arts",
+      "difficulty": 3,
+      "prompt": "Quel auteur a écrit L’Homme sans qualités ?",
+      "answer": "Robert Musil",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/L%27Homme_sans_qualit%C3%A9s",
+          "title": "Wikipédia — L'Homme sans qualités"
+        }
+      ],
+      "tags": ["arts"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-559"
+    },
+    {
+      "category": "arts",
+      "difficulty": 3,
+      "prompt": "Quel artiste japonais a créé l’estampe connue sous le nom de La Grande Vague de Kanagawa ?",
+      "answer": "Hokusai",
+      "variants": ["Katsushika Hokusai"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/La_Grande_Vague_de_Kanagawa",
+          "title": "Wikipédia — La Grande Vague de Kanagawa"
+        }
+      ],
+      "tags": ["arts"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-560"
+    },
+    {
+      "category": "science",
+      "difficulty": 1,
+      "prompt": "Combien de dents compte normalement une dentition de lait complète ?",
+      "answer": "20",
+      "variants": ["Vingt"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Dent_temporaire",
+          "title": "Wikipédia — Dent temporaire"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-561"
+    },
+    {
+      "category": "science",
+      "difficulty": 1,
+      "prompt": "Quel gaz produit par le corps élimine-t-on en expirant ?",
+      "answer": "Le dioxyde de carbone",
+      "variants": ["Le gaz carbonique"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Respiration_humaine",
+          "title": "Wikipédia — Respiration humaine"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-562"
+    },
+    {
+      "category": "science",
+      "difficulty": 1,
+      "prompt": "Quel nom porte un animal qui se nourrit principalement de plantes ?",
+      "answer": "Un herbivore",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Herbivore",
+          "title": "Wikipédia — Herbivore"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-563"
+    },
+    {
+      "category": "science",
+      "difficulty": 1,
+      "prompt": "Quel nom donne-t-on à une roche en fusion après sa sortie d’un volcan ?",
+      "answer": "La lave",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Lave",
+          "title": "Wikipédia — Lave"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-564"
+    },
+    {
+      "category": "science",
+      "difficulty": 1,
+      "prompt": "Quel gaz léger utilise-t-on dans les ballons de fête pour les faire flotter sans employer d’hydrogène ?",
+      "answer": "L’hélium",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/H%C3%A9lium",
+          "title": "Wikipédia — Hélium"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-565"
+    },
+    {
+      "category": "science",
+      "difficulty": 1,
+      "prompt": "Comment s’appelle l’enveloppe rigide qui protège le cerveau chez les vertébrés qui en possèdent une ?",
+      "answer": "Le crâne",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Cr%C3%A2ne",
+          "title": "Wikipédia — Crâne"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-566"
+    },
+    {
+      "category": "science",
+      "difficulty": 2,
+      "prompt": "Quel animal marin est le seul vivant dans le genre Monodon et porte une longue défense spiralée ?",
+      "answer": "Le narval",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Narval",
+          "title": "Wikipédia — Narval"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-567"
+    },
+    {
+      "category": "science",
+      "difficulty": 2,
+      "prompt": "Quelle scientifique a reçu le prix Nobel de chimie en 1911 pour ses travaux sur le radium et le polonium ?",
+      "answer": "Marie Curie",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Marie_Curie",
+          "title": "Wikipédia — Marie Curie"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-568"
+    },
+    {
+      "category": "science",
+      "difficulty": 2,
+      "prompt": "Quelle partie du tube digestif comprend le duodénum, le jéjunum et l’iléon ?",
+      "answer": "L’intestin grêle",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Intestin_gr%C3%AAle",
+          "title": "Wikipédia — Intestin grêle"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-569"
+    },
+    {
+      "category": "science",
+      "difficulty": 2,
+      "prompt": "Quel métal entre principalement, avec l’étain, dans la composition du bronze traditionnel ?",
+      "answer": "Le cuivre",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Bronze",
+          "title": "Wikipédia — Bronze"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-570"
+    },
+    {
+      "category": "science",
+      "difficulty": 2,
+      "prompt": "Quel phénomène explique le changement apparent de direction d’un rayon lumineux quand il passe de l’air à l’eau ?",
+      "answer": "La réfraction",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/R%C3%A9fraction",
+          "title": "Wikipédia — Réfraction"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-571"
+    },
+    {
+      "category": "science",
+      "difficulty": 2,
+      "prompt": "Quelle particule électriquement neutre compose le noyau atomique avec les protons dans la plupart des atomes ?",
+      "answer": "Le neutron",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Neutron",
+          "title": "Wikipédia — Neutron"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-572"
+    },
+    {
+      "category": "science",
+      "difficulty": 2,
+      "prompt": "Quel nom porte la couche la plus basse de l’atmosphère terrestre, où se produisent la plupart des phénomènes météorologiques ?",
+      "answer": "La troposphère",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Troposph%C3%A8re",
+          "title": "Wikipédia — Troposphère"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-573"
+    },
+    {
+      "category": "science",
+      "difficulty": 2,
+      "prompt": "Combien de chromosomes contient habituellement le noyau d’une cellule humaine diploïde ?",
+      "answer": "46",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Chromosome_humain",
+          "title": "Wikipédia — Chromosome humain"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-574"
+    },
+    {
+      "category": "science",
+      "difficulty": 3,
+      "prompt": "Quel élément chimique porte le numéro atomique 75 ?",
+      "answer": "Le rhénium",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Rh%C3%A9nium",
+          "title": "Wikipédia — Rhénium"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-575"
+    },
+    {
+      "category": "science",
+      "difficulty": 3,
+      "prompt": "Dans quel pays se trouve l’observatoire du Paranal où est installé le Very Large Telescope ?",
+      "answer": "Le Chili",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://cdn3.eso.org/public/news/eso9502/",
+          "title": "ESO — Sélection du site de Paranal"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-576"
+    },
+    {
+      "category": "science",
+      "difficulty": 3,
+      "prompt": "Quel physicien a donné son nom à la constante qui relie l’énergie d’un photon à sa fréquence ?",
+      "answer": "Max Planck",
+      "variants": ["Planck"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Constante_de_Planck",
+          "title": "Wikipédia — Constante de Planck"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-577"
+    },
+    {
+      "category": "science",
+      "difficulty": 3,
+      "prompt": "Quel satellite de Jupiter est le plus petit des quatre satellites galiléens ?",
+      "answer": "Europe",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Europe_(lune)",
+          "title": "Wikipédia — Europe (lune)"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-578"
+    },
+    {
+      "category": "science",
+      "difficulty": 3,
+      "prompt": "Quel nom porte la perte d’eau sous forme de vapeur qui se fait à travers les stomates des feuilles ?",
+      "answer": "La transpiration végétale",
+      "variants": ["La transpiration"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Transpiration_v%C3%A9g%C3%A9tale",
+          "title": "Wikipédia — Transpiration végétale"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-579"
+    },
+    {
+      "category": "science",
+      "difficulty": 3,
+      "prompt": "Quel scientifique a proposé en 1912 une théorie de la dérive des continents, avant la tectonique des plaques ?",
+      "answer": "Alfred Wegener",
+      "variants": ["Wegener"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/D%C3%A9rive_des_continents",
+          "title": "Wikipédia — Dérive des continents"
+        }
+      ],
+      "tags": ["science"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-580"
+    },
+    {
+      "category": "sports",
+      "difficulty": 1,
+      "prompt": "Comment appelle-t-on, au football, un tir au but accordé après une faute sanctionnée dans la surface de réparation ?",
+      "answer": "Un penalty",
+      "variants": ["Un coup de pied de réparation"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Penalty",
+          "title": "Wikipédia — Penalty"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-581"
+    },
+    {
+      "category": "sports",
+      "difficulty": 1,
+      "prompt": "Dans quel sport pose-t-on normalement une selle sur un cheval pour franchir des obstacles lors d’un concours ?",
+      "answer": "L’équitation",
+      "variants": ["Le saut d’obstacles"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Saut_d%27obstacles",
+          "title": "Wikipédia — Saut d'obstacles"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-582"
+    },
+    {
+      "category": "sports",
+      "difficulty": 1,
+      "prompt": "Dans quel sport de la NFL marque-t-on un touchdown qui vaut six points ?",
+      "answer": "Le football américain",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Football_am%C3%A9ricain",
+          "title": "Wikipédia — Football américain"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-583"
+    },
+    {
+      "category": "sports",
+      "difficulty": 1,
+      "prompt": "Quel équipement utilise le skieur de fond pour se propulser avec les bras ?",
+      "answer": "Des bâtons",
+      "variants": ["Les bâtons"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Ski_de_fond",
+          "title": "Wikipédia — Ski de fond"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-584"
+    },
+    {
+      "category": "sports",
+      "difficulty": 1,
+      "prompt": "Quel joueur français a marqué deux buts de la tête en finale de la Coupe du monde de football 1998 ?",
+      "answer": "Zinédine Zidane",
+      "variants": ["Zidane"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Finale_de_la_Coupe_du_monde_de_football_1998",
+          "title": "Wikipédia — Finale de la Coupe du monde de football 1998"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-585"
+    },
+    {
+      "category": "sports",
+      "difficulty": 1,
+      "prompt": "Quel nom donne-t-on au coup de tennis joué du côté opposé au coup droit ?",
+      "answer": "Le revers",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Revers_(tennis)",
+          "title": "Wikipédia — Revers (tennis)"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-586"
+    },
+    {
+      "category": "sports",
+      "difficulty": 2,
+      "prompt": "Quelle ville a accueilli les premiers Jeux olympiques d’été organisés en Asie, en 1964 ?",
+      "answer": "Tokyo",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Jeux_olympiques_d%27%C3%A9t%C3%A9_de_1964",
+          "title": "Wikipédia — Jeux olympiques d'été de 1964"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-587"
+    },
+    {
+      "category": "sports",
+      "difficulty": 2,
+      "prompt": "Quelle joueuse a réalisé le Grand Chelem en tennis et remporté l’or olympique en simple en 1988 ?",
+      "answer": "Steffi Graf",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Steffi_Graf",
+          "title": "Wikipédia — Steffi Graf"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-588"
+    },
+    {
+      "category": "sports",
+      "difficulty": 2,
+      "prompt": "Quel sportif américain a remporté huit médailles d’or en natation aux Jeux de Pékin en 2008 ?",
+      "answer": "Michael Phelps",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Michael_Phelps",
+          "title": "Wikipédia — Michael Phelps"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-589"
+    },
+    {
+      "category": "sports",
+      "difficulty": 2,
+      "prompt": "Au volley-ball en salle, combien de joueurs d’une même équipe sont sur le terrain en jeu normal ?",
+      "answer": "Six",
+      "variants": ["6"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Volley-ball",
+          "title": "Wikipédia — Volley-ball"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-590"
+    },
+    {
+      "category": "sports",
+      "difficulty": 2,
+      "prompt": "Quel sportif donne son nom à une technique de saut en hauteur avec franchissement de la barre sur le dos ?",
+      "answer": "Dick Fosbury",
+      "variants": ["Fosbury"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Fosbury-flop",
+          "title": "Wikipédia — Fosbury-flop"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-591"
+    },
+    {
+      "category": "sports",
+      "difficulty": 2,
+      "prompt": "Quel nom donne-t-on à un score de deux coups sous le par sur un trou de golf ?",
+      "answer": "Un eagle",
+      "variants": ["Eagle"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Par_(golf)",
+          "title": "Wikipédia — Par (golf)"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-592"
+    },
+    {
+      "category": "sports",
+      "difficulty": 2,
+      "prompt": "Quel pays a remporté la Coupe du monde masculine de football en 2010 ?",
+      "answer": "L’Espagne",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Coupe_du_monde_de_football_2010",
+          "title": "Wikipédia — Coupe du monde de football 2010"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-593"
+    },
+    {
+      "category": "sports",
+      "difficulty": 2,
+      "prompt": "Quel nom porte la montée du circuit de Spa-Francorchamps qui suit le virage de l’Eau Rouge ?",
+      "answer": "Le Raidillon",
+      "variants": ["Le Raidillon de l’Eau Rouge"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Circuit_de_Spa-Francorchamps",
+          "title": "Wikipédia — Circuit de Spa-Francorchamps"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-594"
+    },
+    {
+      "category": "sports",
+      "difficulty": 3,
+      "prompt": "Dans quelle ville le tennis est-il redevenu un sport à médailles olympiques en 1988 ?",
+      "answer": "Séoul",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://www.olympedia.org/editions/22/sports/TEN",
+          "title": "Olympedia — Tennis aux Jeux de 1988"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-595"
+    },
+    {
+      "category": "sports",
+      "difficulty": 3,
+      "prompt": "Quelle navigatrice française a remporté la Route du Rhum au classement général en 1990 ?",
+      "answer": "Florence Arthaud",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Route_du_Rhum_1990",
+          "title": "Wikipédia — Route du Rhum 1990"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-596"
+    },
+    {
+      "category": "sports",
+      "difficulty": 3,
+      "prompt": "Quel Autrichien a remporté la descente masculine aux Jeux olympiques d’Innsbruck en 1976 ?",
+      "answer": "Franz Klammer",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Ski_alpin_aux_Jeux_olympiques_de_1976",
+          "title": "Wikipédia — Ski alpin aux Jeux olympiques de 1976"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-597"
+    },
+    {
+      "category": "sports",
+      "difficulty": 3,
+      "prompt": "Quel joueur d’échecs a battu Boris Spassky à Reykjavik en 1972 ?",
+      "answer": "Bobby Fischer",
+      "variants": ["Robert James Fischer"],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Championnat_du_monde_d%27%C3%A9checs_1972",
+          "title": "Wikipédia — Championnat du monde d'échecs 1972"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-598"
+    },
+    {
+      "category": "sports",
+      "difficulty": 3,
+      "prompt": "En escrime, laquelle des trois armes permet de marquer en touchant avec le tranchant de la lame ?",
+      "answer": "Le sabre",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Sabre_(escrime)",
+          "title": "Wikipédia — Sabre (escrime)"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-599"
+    },
+    {
+      "category": "sports",
+      "difficulty": 3,
+      "prompt": "En 1980, quel pays a remporté le match surnommé « Miracle sur glace » contre l’URSS à Lake Placid ?",
+      "answer": "Les États-Unis",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Miracle_sur_glace",
+          "title": "Wikipédia — Miracle sur glace"
+        }
+      ],
+      "tags": ["sports"],
+      "language": "fr",
+      "verifiedAt": "2026-12-12",
+      "provenance": "Question originale avec référence documentaire.",
+      "id": "pilot-fr-600"
     }
   ]
 }

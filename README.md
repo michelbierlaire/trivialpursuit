@@ -2,7 +2,7 @@
 
 An independent French-language trivia board game for iPad, designed for offline local multiplayer. An original game identity is planned; this repository is not affiliated with Hasbro.
 
-**Status:** phase 6 pilot (physical and digital question sources, 480 original French questions, durable local saves). Test deployment and physical iPad acceptance are separate from automated checks.
+**Status:** phase 6 pilot (physical and digital question sources, 600 original French questions, durable local saves). Test deployment and physical iPad acceptance are separate from automated checks.
 
 ## Project reference
 
@@ -63,4 +63,4 @@ Pour modifier un plateau déjà publié, copie son fichier vers la version suiva
 
 Select **Banque numérique** at setup or switch sources between questions. Read the question aloud, reveal the answer, then validate it manually. The final uses one card with six reserved questions, of which three must be answered correctly. The **Questions** menu imports additional version-1 JSON packs (see the bundled example in `data/questions/pilot-fr.json`), exports reports and resets the question history without deleting games or reports. No network access is needed to play; documentary reference links are optional and require connectivity.
 
-The original pilot language is French: 80 questions per category, with 24 easy, 32 intermediate and 24 difficult. Source metadata accompanies each question. The difficulty labels are editorial estimates; user play-testing and independent editorial review are required before the 600-question stable release. Content redistribution license remains to be agreed.
+The original pilot language is French: 100 questions per category, with 30 easy, 40 intermediate and 30 difficult. Source metadata accompanies each question. The difficulty labels are editorial estimates; user play-testing and independent editorial review are required before the 600-question stable release. Content redistribution license remains to be agreed.
