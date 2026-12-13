@@ -15,14 +15,14 @@ import {
 } from "../../src/questions/bank";
 
 describe("offline question library", () => {
-  it("contains 600 unique original French questions balanced by category and difficulty", () => {
-    expect(bundledPack.questions).toHaveLength(600);
-    expect(new Set(bundledPack.questions.map((q) => q.id)).size).toBe(600);
+  it("contains 605 unique French questions with the expected category and difficulty counts", () => {
+    expect(bundledPack.questions).toHaveLength(605);
+    expect(new Set(bundledPack.questions.map((q) => q.id)).size).toBe(605);
     for (const category of categories) {
       const rows = bundledPack.questions.filter((q) => q.category === category);
       expect(
         [1, 2, 3].map((d) => rows.filter((q) => q.difficulty === d).length),
-      ).toEqual([30, 40, 30]);
+      ).toEqual(category === "arts" ? [31, 42, 32] : [30, 40, 30]);
     }
     expect(validateLibrary(emptyLibrary())).toEqual(emptyLibrary());
   });

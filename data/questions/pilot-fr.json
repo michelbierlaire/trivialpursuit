@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "pilot-fr",
-  "version": 5,
+  "version": 6,
   "title": "Culture générale — banque pilote",
   "language": "fr",
   "license": "Contenu original, licence de redistribution à confirmer",
@@ -10824,6 +10824,96 @@
       "verifiedAt": "2026-12-12",
       "provenance": "Question originale avec référence documentaire.",
       "id": "pilot-fr-600"
+    },
+    {
+      "category": "arts",
+      "difficulty": 1,
+      "prompt": "Quelles sont les deux principales disciplines artistiques de Patricia Laurent ?",
+      "answer": "La céramique et la peinture",
+      "variants": ["La peinture et la céramique"],
+      "references": [
+        {
+          "url": "https://patricialaurent.art/fr/index.html",
+          "title": "Patricia Laurent — Présentation"
+        }
+      ],
+      "tags": ["arts", "patricia-laurent"],
+      "language": "fr",
+      "verifiedAt": "2026-12-13",
+      "provenance": "Question originale rédigée à partir du site de Patricia Laurent.",
+      "id": "pilot-fr-601"
+    },
+    {
+      "category": "arts",
+      "difficulty": 2,
+      "prompt": "Dans quelle ville vaudoise Patricia Laurent a-t-elle exposé en 2026 ?",
+      "answer": "Orbe",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://patricialaurent.art/fr/presse/index.html",
+          "title": "Patricia Laurent — Presse"
+        }
+      ],
+      "tags": ["arts", "patricia-laurent"],
+      "language": "fr",
+      "verifiedAt": "2026-12-13",
+      "provenance": "Question originale rédigée à partir du site de Patricia Laurent.",
+      "id": "pilot-fr-602"
+    },
+    {
+      "category": "arts",
+      "difficulty": 2,
+      "prompt": "Quel instrument a donné son nom à un plat en céramique réalisé par Patricia Laurent en 2020 ?",
+      "answer": "Le violon",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://patricialaurent.art/fr/oeuvres/violon.html",
+          "title": "Patricia Laurent — Violon"
+        }
+      ],
+      "tags": ["arts", "patricia-laurent"],
+      "language": "fr",
+      "verifiedAt": "2026-12-13",
+      "provenance": "Question originale rédigée à partir du site de Patricia Laurent.",
+      "id": "pilot-fr-603"
+    },
+    {
+      "category": "arts",
+      "difficulty": 3,
+      "prompt": "Quel pays figure dans le titre d’une petite statuette en terre cuite réalisée par Patricia Laurent en 2021 ?",
+      "answer": "La Bolivie",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://patricialaurent.art/fr/oeuvres/lama.html",
+          "title": "Patricia Laurent — Il était une fois en Bolivie…"
+        }
+      ],
+      "tags": ["arts", "patricia-laurent"],
+      "language": "fr",
+      "verifiedAt": "2026-12-13",
+      "provenance": "Question originale rédigée à partir du site de Patricia Laurent.",
+      "id": "pilot-fr-604"
+    },
+    {
+      "category": "arts",
+      "difficulty": 3,
+      "prompt": "Dans son œuvre « Élégance », quel métal Patricia Laurent a-t-elle utilisé pour la structure qui porte la céramique noire ?",
+      "answer": "L’acier",
+      "variants": [],
+      "references": [
+        {
+          "url": "https://patricialaurent.art/fr/collection/index.html",
+          "title": "Patricia Laurent — Collection — Élégance"
+        }
+      ],
+      "tags": ["arts", "patricia-laurent"],
+      "language": "fr",
+      "verifiedAt": "2026-12-13",
+      "provenance": "Question originale rédigée à partir du site de Patricia Laurent.",
+      "id": "pilot-fr-605"
     }
   ]
 }
