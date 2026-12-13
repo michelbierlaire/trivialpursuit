@@ -61,7 +61,7 @@ Les centres des cases périphériques Rk sont régulièrement espacés sur un ce
 | RULE-003 | Une station dont le quartier est déjà acquis est traitée comme case ordinaire. |
 | RULE-004 | Une case Relancer donne un nouveau lancer sans question. |
 | RULE-005 | Au centre sans tous les quartiers, le joueur choisit librement une catégorie ; résultat comme pour une question ordinaire. |
-| RULE-006 | Aucun retour en arrière/annulation d'une action validée. Protéger contre les doubles appuis et les actions hors phase. |
+| RULE-006 | Le dernier verdict peut être inversé avant l’action de jeu suivante. Le nouveau verdict recalcule le tour, les quartiers, les statistiques et l’issue de la partie. Protéger contre les doubles appuis et les actions hors phase. |
 | RULE-007 | Aucun chronomètre obligatoire. Réponse orale et arbitrage manuel, également en solo. |
 
 Précisions de déplacement validées le 9 décembre 2026 : le chemin peut traverser le centre sans s'arrêter. Seule la destination déclenche un effet : le passage par une station ou une case Relancer n'en déclenche aucun. Un demi-tour est le retour immédiat sur le sommet précédent pendant le même lancer ; lors de tout nouveau lancer, la direction initiale est libre, y compris l'arête empruntée à l'arrivée du lancer précédent. Les destinations distinctes sont les extrémités des parcours de longueur exactement d sans retour immédiat sur le sommet précédent. Ce n'est pas un calcul de plus court chemin.
@@ -98,7 +98,7 @@ Précision proposée : après un échec, la prochaine arrivée hors centre lève
 - **SAVE-003** — Une mise à jour ne doit pas perdre les sauvegardes ou interrompre une partie. En cas d'échec d'écriture, avertir immédiatement et proposer l'export.
 - **UX-001** — Plateau aussi grand que possible, panneau joueurs/commandes, surlignage des destinations, joueur actif clairement identifié, règles accessibles pendant la partie, taille du texte réglable.
 - **UX-002** — Affichage des statistiques locales par joueur et catégorie ; modification des noms sans modifier l'identité interne ; aucun envoi externe.
-- **UX-003** — Pas de commande d'annulation ; une validation destructive (suppression) requiert confirmation.
+- **UX-003** — Le bouton « Corriger la dernière réponse » reste disponible avant l’action de jeu suivante, y compris à la fin de la partie. La suppression d’une sauvegarde requiert confirmation.
 - **OFF-001** — Indiquer explicitement quand l'installation hors ligne est complète ; tester démarrage, partie complète et reprise en mode avion sur un iPad réel. Le stockage du navigateur n'est pas garanti contre une purge : export/import indispensable.
 
 ## 6.1. Profils et statistiques (validés)

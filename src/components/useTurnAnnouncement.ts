@@ -13,7 +13,7 @@ export function useTurnAnnouncement(game: GameState | null, muted: boolean) {
   const cancel = useRef<(() => void) | null>(null);
 
   const announce = useCallback(
-    (nextTurn: string, playerName: string) => {
+    (nextTurn: string, playerName: string, welcome = false) => {
       if (nextTurn === lastTurn.current) return;
       cancel.current?.();
       if (muted) {
@@ -27,7 +27,7 @@ export function useTurnAnnouncement(game: GameState | null, muted: boolean) {
       if (!voice) return;
 
       const message = new SpeechSynthesisUtterance(
-        `À toi de jouer, ${playerName} !`,
+        `${welcome ? "Bienvenue ! " : ""}À toi de jouer, ${playerName} !`,
       );
       message.lang = voice.lang;
       message.voice = voice;
@@ -58,6 +58,6 @@ export function useTurnAnnouncement(game: GameState | null, muted: boolean) {
 
   return (started: GameState) => {
     const first = started.players[started.activeIndex]!;
-    announce(JSON.stringify([started.id, first.id]), first.name);
+    announce(JSON.stringify([started.id, first.id]), first.name, true);
   };
 }

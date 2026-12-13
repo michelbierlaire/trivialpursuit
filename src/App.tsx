@@ -137,16 +137,32 @@ export function App({
       ),
     );
   }
-  function dispatch(command: Command | null) {
+  function dispatch(action: Command | "correct-verdict" | null) {
     const old = current.current,
-      state = activeGame(old);
+      currentGame = activeGame(old);
     if (
       locked.current ||
-      !state ||
-      state.id !== activeGame(session)?.id ||
-      state.revision !== activeGame(session)?.revision
+      !currentGame ||
+      currentGame.id !== activeGame(session)?.id ||
+      currentGame.revision !== activeGame(session)?.revision
     )
       return;
+    let state = currentGame;
+    let command: Command | null;
+    if (action === "correct-verdict") {
+      const before = old.verdictBefore;
+      if (before?.id !== currentGame.id) return;
+      const answer = old.events.find(
+        (event) =>
+          event.gameId === before.id &&
+          event.sequence === before.eventSequence + 1,
+      );
+      if (answer?.type !== "answer") return;
+      state = { ...before, revision: currentGame.revision };
+      command = { type: "verdict", correct: !answer.correct };
+    } else {
+      command = action;
+    }
     const board = boardForVersion(state.boardVersion);
     const actual =
       command?.type === "roll"
@@ -241,7 +257,28 @@ export function App({
           ? `Épreuve finale échouée. ${score}`
           : score;
     }
-    update(withGame({ ...old, notice, library }, next, events));
+    const previousEvents =
+      action === "correct-verdict"
+        ? old.events.filter(
+            (event) =>
+              event.gameId !== state.id ||
+              event.sequence <= state.eventSequence,
+          )
+        : old.events;
+    const verdictBefore =
+      action === "correct-verdict"
+        ? old.verdictBefore
+        : command?.type === "verdict"
+          ? state
+          : undefined;
+    update(
+      withGame(
+        { ...old, notice, library, events: previousEvents },
+        next,
+        events,
+        verdictBefore,
+      ),
+    );
   }
   const game = activeGame(session);
   const announceFirstPlayer = useTurnAnnouncement(game, muted);
@@ -348,6 +385,11 @@ export function App({
             }
             reports={session.library.reports}
             onRetry={() => dispatch(null)}
+            onCorrect={
+              session.verdictBefore?.id === game.id
+                ? () => dispatch("correct-verdict")
+                : undefined
+            }
             onBank={() => {
               setBankMessage("");
               setOverlay("bank");
@@ -478,8 +520,9 @@ export function App({
               gagner. En cas d'échec, quitte le centre puis reviens-y.
             </p>
             <p>
-              Les réponses se valident manuellement, sans annulation. Plusieurs
-              pions peuvent partager une case.
+              Les réponses se valident manuellement. Tu peux corriger le dernier
+              verdict avant de reprendre le jeu. Plusieurs pions peuvent
+              partager une case.
             </p>
           </div>
         </Modal>

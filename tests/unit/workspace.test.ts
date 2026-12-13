@@ -219,6 +219,41 @@ it("validates every snapshot in a complete classic physical game, including fina
   });
 });
 
+it("preserves a verdict checkpoint in a backup and rejects a mismatched checkpoint", () => {
+  let w = initial;
+  for (const command of [
+    { type: "roll", die: 4 },
+    { type: "move", destination: "R0" },
+    {
+      type: "provide-question",
+      question: { source: "physical", category: "geography" },
+    },
+  ] satisfies Command[]) {
+    const state = activeGame(w)!;
+    const result = transition(board, state, {
+      ...command,
+      expectedRevision: state.revision,
+    });
+    if (!result.ok) throw Error(result.reason);
+    w = withGame(w, result.state, result.events);
+  }
+  const before = activeGame(w)!;
+  const result = transition(board, before, {
+    type: "verdict",
+    correct: true,
+    expectedRevision: before.revision,
+  });
+  if (!result.ok) throw Error(result.reason);
+  const recorded = withGame(w, result.state, result.events, before);
+  expect(parseBackup(encodeBackup(recorded)).verdictBefore).toEqual(before);
+  expect(() =>
+    validateWorkspace({
+      ...recorded,
+      verdictBefore: { ...before, eventSequence: before.eventSequence + 1 },
+    }),
+  ).toThrow();
+});
+
 it("migrates existing version-one physical backups without losing games", () => {
   const { library: _, ...old } = initial;
   void _;

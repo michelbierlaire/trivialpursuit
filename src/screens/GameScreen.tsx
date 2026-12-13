@@ -31,6 +31,7 @@ export function GameScreen({
   reports,
   onBank,
   onRetry,
+  onCorrect,
   onNew,
   onAbandon,
 }: {
@@ -45,6 +46,7 @@ export function GameScreen({
   reports: readonly Report[];
   onBank: () => void;
   onRetry: () => void;
+  onCorrect?: () => void;
   onNew: () => void;
   onAbandon: () => void;
 }) {
@@ -64,6 +66,11 @@ export function GameScreen({
     stage.phase === "final-await-category" ||
     stage.phase === "final-await-reveal" ||
     stage.phase === "final-await-verdict";
+  const correction = onCorrect && (
+    <button className="subtle" disabled={blocked} onClick={onCorrect}>
+      Corriger la dernière réponse
+    </button>
+  );
   function categoryButtons(
     results?: Readonly<Partial<Record<Category, boolean>>>,
   ) {
@@ -248,6 +255,7 @@ export function GameScreen({
         </section>
         <aside className="control-panel">
           <div className="turn-card" aria-live="polite">
+            {!mandatory && correction}
             {stage.phase === "game-over" ? (
               <>
                 <p className="eyebrow">Fin de partie</p>
@@ -517,7 +525,10 @@ export function GameScreen({
             moins trois bonnes réponses pour gagner.
           </p>
           {stage.phase === "final-await-category" ? (
-            categoryButtons(stage.results)
+            <>
+              {categoryButtons(stage.results)}
+              {correction}
+            </>
           ) : stage.card.source === "digital" ? (
             digitalPrompt(
               stage.card.questions.find((q) => q.category === stage.category)!,

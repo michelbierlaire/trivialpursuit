@@ -1,5 +1,5 @@
 import { boardForVersion, categories, isBoardVersion } from "../engine/board";
-import { createGame } from "../engine/game";
+import { createGame, transition } from "../engine/game";
 import type { GameState, GameEvent } from "../engine/game";
 import { legalDestinations } from "../engine/movement";
 import type { PlayerProfile } from "../players/profiles";
@@ -17,6 +17,7 @@ export interface Workspace {
   readonly profiles: readonly PlayerProfile[];
   readonly preferences: { readonly largeText: boolean };
   readonly notice: string;
+  readonly verdictBefore?: GameState;
 }
 export const emptyWorkspace = (): Workspace => ({
   schemaVersion: 2,
@@ -35,9 +36,13 @@ export function withGame(
   w: Workspace,
   g: GameState,
   events: readonly GameEvent[],
+  verdictBefore?: GameState,
 ): Workspace {
+  const { verdictBefore: _, ...previous } = w;
+  void _;
   return {
-    ...w,
+    ...previous,
+    ...(verdictBefore ? { verdictBefore } : {}),
     activeGameId: g.id,
     games: w.games.some((x) => x.id === g.id)
       ? w.games.map((x) => (x.id === g.id ? g : x))
@@ -51,6 +56,7 @@ export function removeGame(w: Workspace, id: string): Workspace {
     games: w.games.filter((g) => g.id !== id),
     events: w.events.filter((e) => e.gameId !== id),
     ...(w.activeGameId === id ? { activeGameId: null, notice: "" } : {}),
+    ...(w.verdictBefore?.id === id ? { verdictBefore: undefined } : {}),
   };
 }
 function requireValid(condition: unknown): asserts condition {
@@ -269,6 +275,46 @@ export function validateWorkspace(value: unknown): Workspace {
       default:
         throw Error("État de partie incompatible");
     }
+  }
+  if (w.verdictBefore !== undefined) {
+    const before = w.verdictBefore;
+    requireValid(
+      before &&
+        (before.stage?.phase === "await-verdict" ||
+          before.stage?.phase === "final-await-verdict") &&
+        integer(before.revision) &&
+        integer(before.eventSequence),
+    );
+    const after = w.games.find((g) => g.id === before.id);
+    requireValid(after && before.revision < after.revision);
+    const tail = events.filter(
+      (e) => e.gameId === before.id && e.sequence > before.eventSequence,
+    );
+    const answer = tail[0];
+    requireValid(answer?.type === "answer");
+    const prefix = events.filter(
+      (e) => e.gameId !== before.id || e.sequence <= before.eventSequence,
+    );
+    validateWorkspace({
+      ...w,
+      verdictBefore: undefined,
+      games: w.games.map((g) => (g.id === before.id ? before : g)),
+      events: prefix,
+    });
+    const replay = transition(
+      boardForVersion(before.boardVersion),
+      { ...before, revision: after.revision - 1 },
+      {
+        type: "verdict",
+        correct: answer.correct,
+        expectedRevision: after.revision - 1,
+      },
+    );
+    requireValid(
+      replay.ok &&
+        JSON.stringify(replay.state) === JSON.stringify(after) &&
+        JSON.stringify(replay.events) === JSON.stringify(tail),
+    );
   }
   return { ...w, events };
 }

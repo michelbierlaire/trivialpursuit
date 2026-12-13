@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { localFrenchVoice } from "./speech";
 
@@ -31,6 +31,44 @@ export function QuestionSpeech({
     };
   }, [speech]);
 
+  const attempted = useRef(false);
+  const speak = useCallback(
+    (text: string, selectedVoice: SpeechSynthesisVoice) => {
+      const next = new SpeechSynthesisUtterance(text);
+      next.lang = selectedVoice.lang;
+      next.voice = selectedVoice;
+      function finish() {
+        if (utterance.current !== next) return false;
+        utterance.current = null;
+        setReading(false);
+        return true;
+      }
+      next.onend = finish;
+      next.onerror = () => {
+        if (finish()) setMessage("La lecture a échoué. Réessaie.");
+      };
+      utterance.current = next;
+      setMessage("");
+      setReading(true);
+      speech.speak(next);
+    },
+    [speech],
+  );
+
+  useEffect(() => {
+    if (disabled || !voice || typeof SpeechSynthesisUtterance === "undefined")
+      return;
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled || attempted.current || utterance.current) return;
+      attempted.current = true;
+      speak(prompt, voice);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [disabled, prompt, speak, voice]);
+
   if (!speech || typeof SpeechSynthesisUtterance === "undefined") return null;
 
   function stop() {
@@ -47,23 +85,8 @@ export function QuestionSpeech({
       setMessage("Aucune voix française féminine compatible détectée.");
       return;
     }
-    const next = new SpeechSynthesisUtterance(text);
-    next.lang = selectedVoice.lang;
-    next.voice = selectedVoice;
-    function finish() {
-      if (utterance.current !== next) return false;
-      utterance.current = null;
-      setReading(false);
-      return true;
-    }
-    next.onend = finish;
-    next.onerror = () => {
-      if (finish()) setMessage("La lecture a échoué. Réessaie.");
-    };
-    utterance.current = next;
-    setMessage("");
-    setReading(true);
-    speech.speak(next);
+    attempted.current = true;
+    speak(text, selectedVoice);
   }
 
   return (
@@ -78,7 +101,7 @@ export function QuestionSpeech({
           disabled={disabled}
           onClick={() => read(prompt)}
         >
-          Écouter la question
+          Réécouter la question
         </button>
       ) : (
         <button

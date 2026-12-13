@@ -185,6 +185,27 @@ test("center category selection, station award and reroll", () => {
   expect(screen.getByTestId("active-player").textContent).toContain("Joueur 2");
 });
 
+test("correcting a station verdict restores the player, wedge and answer counts until the next roll", () => {
+  renderGame([5, 0]);
+  change("Nom du joueur 1", "Alice");
+  change("Nom du joueur 2", "Bob");
+  begin();
+  land("R0");
+  answer(true);
+  const correct = "Corriger la dernière réponse";
+  expect(screen.getByTestId("player-a0").textContent).toContain("1/6");
+  click(correct);
+  expect(screen.getByTestId("active-player").textContent).toContain("Bob");
+  expect(screen.getByTestId("player-a0").textContent).toContain("0/6");
+  expect(screen.getByTestId("player-a0").textContent).toContain("0/1");
+  click(correct);
+  expect(screen.getByTestId("active-player").textContent).toContain("Alice");
+  expect(screen.getByTestId("player-a0").textContent).toContain("1/6");
+  expect(screen.getByTestId("player-a0").textContent).toContain("1/1");
+  click(/Lancer le dé/);
+  expect(screen.queryByRole("button", { name: correct })).toBeNull();
+});
+
 test("complete classic game with final-card categories in an arbitrary order", () => {
   renderGame();
   begin();
@@ -267,6 +288,46 @@ test("failed final ends turn, retains six quarters and displays leave-center res
   expect(screen.getByTestId("active-player").textContent).toContain("Joueur 2");
   expect(screen.getByTestId("player-a0").textContent).toContain("6/6");
   expect(screen.getByText(/doit quitter le centre/i)).toBeTruthy();
+  // Flipping this verdict makes the score 1/6. The attempt remains lost.
+  click("Corriger la dernière réponse");
+  expect(screen.getByText(/1 bonne réponse sur 6/)).toBeTruthy();
+});
+
+test("correcting the sixth final verdict changes the outcome at the threshold", () => {
+  renderGame();
+  begin();
+  for (let i = 0; i < 6; i++) {
+    if (i > 0) land("R" + (7 * i - 2));
+    land("R" + 7 * i);
+    answer(true);
+  }
+  land("C");
+  for (const category of [
+    "Géographie",
+    "Arts et littérature",
+    "Histoire",
+    "Sports et loisirs",
+    "Sciences et nature",
+    "Divertissement",
+  ]) {
+    click(category);
+    expect(
+      screen.queryByRole("button", { name: "Corriger la dernière réponse" }),
+    ).toBeNull();
+    answer(
+      ["Géographie", "Arts et littérature", "Divertissement"].includes(
+        category,
+      ),
+    );
+  }
+  expect(screen.getByRole("heading", { name: "Victoire !" })).toBeTruthy();
+  click("Corriger la dernière réponse");
+  expect(screen.queryByRole("heading", { name: "Victoire !" })).toBeNull();
+  expect(
+    screen.getByText(/Épreuve finale échouée.*2 bonnes réponses sur 6/),
+  ).toBeTruthy();
+  click("Corriger la dernière réponse");
+  expect(screen.getByRole("heading", { name: "Victoire !" })).toBeTruthy();
 });
 
 test("quick victory and session profile statistics, rename and use existing profile in next game", () => {
@@ -459,7 +520,7 @@ test("announces a new player in a French feminine voice and silences later turns
   begin();
   expect(speech.speak).toHaveBeenCalledExactlyOnceWith(
     expect.objectContaining({
-      text: "À toi de jouer, Alice !",
+      text: "Bienvenue ! À toi de jouer, Alice !",
       voice: frenchVoice,
     }),
   );
@@ -494,29 +555,29 @@ test("announces the first player immediately while the new game is being saved",
   begin();
 
   expect(speech.speak).toHaveBeenCalledExactlyOnceWith(
-    expect.objectContaining({ text: "À toi de jouer, Alice !" }),
+    expect.objectContaining({ text: "Bienvenue ! À toi de jouer, Alice !" }),
   );
   finishSave();
   await screen.findByTestId("board");
   expect(speech.speak).toHaveBeenCalledTimes(1);
 });
 
-test("silencing an open digital question stops its reading", () => {
+test("silencing an open digital question stops its reading", async () => {
   const speech = mockSpeech();
   renderGame([0]);
   select("Source des questions", "digital");
   begin();
   land("S(0,1)");
-  click("Écouter la question");
+  await screen.findByRole("button", { name: "Arrêter la lecture" });
   const dialog = within(screen.getByRole("dialog"));
   fireEvent.click(dialog.getByRole("button", { name: "Mode silencieux" }));
   expect(speech.cancel).toHaveBeenCalled();
   expect(
-    dialog.queryByRole("button", { name: "Écouter la question" }),
+    dialog.queryByRole("button", { name: "Réécouter la question" }),
   ).toBeNull();
   fireEvent.click(dialog.getByRole("button", { name: "Mode silencieux" }));
   expect(
-    dialog.getByRole("button", { name: "Écouter la question" }),
+    await dialog.findByRole("button", { name: "Arrêter la lecture" }),
   ).toBeTruthy();
 });
 
@@ -530,17 +591,16 @@ test.each([1, 2, 3, 4, 5, 6])("draws %i pips on the die", (face) => {
   expect(die.textContent).toBe("");
 });
 
-test("reads only the question with a local French voice and stops on request or reveal", () => {
+test("reads only the question automatically and stops on request or reveal", async () => {
   const speech = mockSpeech();
   renderGame([0]);
   select("Source des questions", "digital");
   begin();
   land("S(0,1)");
 
-  expect(speech.speak).toHaveBeenCalledTimes(1);
-  speech.speak.mockClear();
-  click("Écouter la question");
-  expect(speech.speak).toHaveBeenCalledExactlyOnceWith(
+  await screen.findByRole("button", { name: "Arrêter la lecture" });
+  expect(speech.speak).toHaveBeenCalledTimes(2);
+  expect(speech.speak).toHaveBeenLastCalledWith(
     expect.objectContaining({
       text: screen.getByTestId("question-prompt").textContent,
       lang: "fr-FR",
@@ -551,7 +611,7 @@ test("reads only the question with a local French voice and stops on request or 
   click("Arrêter la lecture");
   expect(speech.cancel).toHaveBeenCalledTimes(1);
 
-  click("Écouter la question");
+  click("Réécouter la question");
   click("Révéler la réponse");
   expect(speech.cancel).toHaveBeenCalledTimes(2);
 });
@@ -568,7 +628,7 @@ test("offers installation help and tests a French voice after it becomes availab
   land("S(0,1)");
 
   expect(
-    screen.queryByRole("button", { name: "Écouter la question" }),
+    screen.queryByRole("button", { name: "Réécouter la question" }),
   ).toBeNull();
   click("Configurer une voix française hors connexion");
   expect(screen.getByRole("link", { name: /^iPad/ })).toBeTruthy();
@@ -606,7 +666,7 @@ test("digital question reveals the answer only on demand and permits manual adju
   expect(screen.getByText("Source · Cartes physiques")).toBeTruthy();
 });
 
-test("digital final locks the source and preserves an unused card while revealing all six questions", () => {
+test("digital final locks the source and preserves an unused card while revealing all six questions", async () => {
   const speech = mockSpeech();
   renderGame();
   begin();
@@ -634,7 +694,7 @@ test("digital final locks the source and preserves an unused card while revealin
   ]) {
     click(c);
     expect(screen.queryByTestId("question-answer")).toBeNull();
-    click("Écouter la question");
+    await screen.findByRole("button", { name: "Arrêter la lecture" });
     expect(speech.speak).toHaveBeenLastCalledWith(
       expect.objectContaining({
         text: screen.getByTestId("question-prompt").textContent,
