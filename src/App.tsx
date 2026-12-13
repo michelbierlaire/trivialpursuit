@@ -257,6 +257,19 @@ export function App({
           ? `Épreuve finale échouée. ${score}`
           : score;
     }
+    if (action === "correct-verdict" && command?.type === "verdict") {
+      const feedback = "Dernière réponse corrigée.";
+      if (next.stage.phase === "final-await-category") {
+        notice = feedback;
+      } else {
+        const verdict = command.correct
+          ? "Réponse correcte."
+          : "Réponse incorrecte.";
+        notice = notice
+          ? `${feedback} ${verdict} ${notice}`
+          : `${feedback} ${verdict}`;
+      }
+    }
     const previousEvents =
       action === "correct-verdict"
         ? old.events.filter(

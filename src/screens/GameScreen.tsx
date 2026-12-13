@@ -528,6 +528,7 @@ export function GameScreen({
             <>
               {categoryButtons(stage.results)}
               {correction}
+              {notice && <p role="status">{notice}</p>}
             </>
           ) : stage.card.source === "digital" ? (
             digitalPrompt(

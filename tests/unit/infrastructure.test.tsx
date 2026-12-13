@@ -195,10 +195,16 @@ test("correcting a station verdict restores the player, wedge and answer counts 
   const correct = "Corriger la dernière réponse";
   expect(screen.getByTestId("player-a0").textContent).toContain("1/6");
   click(correct);
+  expect(
+    screen.getByText("Dernière réponse corrigée. Réponse incorrecte."),
+  ).toBeTruthy();
   expect(screen.getByTestId("active-player").textContent).toContain("Bob");
   expect(screen.getByTestId("player-a0").textContent).toContain("0/6");
   expect(screen.getByTestId("player-a0").textContent).toContain("0/1");
   click(correct);
+  expect(
+    screen.getByText("Dernière réponse corrigée. Réponse correcte."),
+  ).toBeTruthy();
   expect(screen.getByTestId("active-player").textContent).toContain("Alice");
   expect(screen.getByTestId("player-a0").textContent).toContain("1/6");
   expect(screen.getByTestId("player-a0").textContent).toContain("1/1");
@@ -222,6 +228,11 @@ test("complete classic game with final-card categories in an arbitrary order", (
   );
   click("Sports et loisirs");
   answer(true);
+  click("Corriger la dernière réponse");
+  expect(
+    within(screen.getByRole("dialog")).getByRole("status").textContent,
+  ).toBe("Dernière réponse corrigée.");
+  click("Corriger la dernière réponse");
   expect(
     (
       screen.getByRole("button", {
